@@ -1,0 +1,120 @@
+.carrito-page {
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #222;
+}
+
+.carrito-page h1 {
+    color: #c62828;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.carrito-description {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.carrito-vacio {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    background-color: white;
+}
+
+.carrito-vacio h2 {
+    color: #c62828;
+    margin-top: 0;
+}
+
+.carrito-link {
+    display: inline-block;
+    background-color: #c62828;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.carrito-link:hover {
+    background-color: #a61f1f;
+}
+
+.carrito-lista {
+    display: grid;
+    gap: 18px;
+    max-width: 750px;
+}
+
+.carrito-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 18px;
+    background-color: white;
+}
+
+.carrito-card h2 {
+    color: #c62828;
+    margin-top: 0;
+}
+
+.carrito-card p {
+    margin: 8px 0;
+}
+
+.boton-eliminar,
+.boton-vaciar,
+.boton-confirmar {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-eliminar {
+    background-color: #8b0000;
+    color: white;
+    margin-top: 10px;
+}
+
+.boton-eliminar:hover {
+    background-color: #6f0000;
+}
+
+.carrito-resumen {
+    margin-top: 30px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 18px;
+    max-width: 500px;
+    background-color: #fff5f5;
+}
+
+.carrito-resumen h2 {
+    color: #c62828;
+    margin-top: 0;
+}
+
+.boton-vaciar {
+    background-color: white;
+    color: #c62828;
+    border: 1px solid #c62828;
+    margin-right: 10px;
+}
+
+.boton-vaciar:hover {
+    background-color: #ffe5e5;
+}
+
+.boton-confirmar {
+    background-color: #c62828;
+    color: white;
+}
+
+.boton-confirmar:hover {
+    background-color: #a61f1f;
+}
