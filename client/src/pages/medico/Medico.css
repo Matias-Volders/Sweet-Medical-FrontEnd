@@ -1,21 +1,25 @@
 .medico-page {
-    min-height: 100vh;
     background-color: #ffffff;
     color: #222;
     font-family: Arial, sans-serif;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
 .medico-page h1 {
     color: #c62828;
-    font-size: 34px;
+    font-size: 30px;
+    margin-top: 0;
     margin-bottom: 12px;
 }
 
 .medico-description {
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.6;
     max-width: 750px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    color: #444;
 }
 
 .medico-grid {
@@ -73,7 +77,9 @@
     margin-top: 15px;
 }
 
-button {
+/* ── Botones acotados al scope de médico ── */
+.acciones .boton-primario,
+.acciones button:not([class]) {
     background-color: #c62828;
     color: white;
     border: none;
@@ -81,27 +87,41 @@ button {
     border-radius: 7px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
-button:hover {
+.acciones .boton-primario:hover,
+.acciones button:not([class]):hover {
     background-color: #a61f1f;
 }
 
-.boton-secundario {
+.acciones .boton-secundario {
     background-color: #ffffff;
     color: #c62828;
     border: 1px solid #c62828;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
 }
 
-.boton-secundario:hover {
+.acciones .boton-secundario:hover {
     background-color: #ffeaea;
 }
 
-.boton-peligro {
+.acciones .boton-peligro {
     background-color: #8b0000;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
 }
 
-.boton-peligro:hover {
+.acciones .boton-peligro:hover {
     background-color: #6f0000;
 }
 
@@ -122,10 +142,30 @@ button:hover {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 7px;
+    font-size: 15px;
+}
+
+.medico-form button {
+    background-color: #c62828;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.medico-form button:hover {
+    background-color: #a61f1f;
 }
 
 @media (max-width: 850px) {
     .medico-grid {
         grid-template-columns: 1fr;
+    }
+
+    .medico-page {
+        padding: 20px 16px;
     }
 }

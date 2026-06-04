@@ -1,21 +1,25 @@
 .paciente-page {
-    min-height: 100vh;
     background-color: #ffffff;
     color: #222;
     font-family: Arial, sans-serif;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
 .paciente-page h1 {
     color: #c62828;
-    font-size: 34px;
+    font-size: 30px;
+    margin-top: 0;
     margin-bottom: 12px;
 }
 
 .paciente-description {
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.6;
     max-width: 750px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    color: #444;
 }
 
 .paciente-grid {
@@ -74,6 +78,39 @@
     margin-top: 15px;
 }
 
+/* ── Botones acotados al scope de paciente ── */
+.acciones .boton-primario,
+.acciones button:not([class]) {
+    background-color: #c62828;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.acciones .boton-primario:hover,
+.acciones button:not([class]):hover {
+    background-color: #a61f1f;
+}
+
+.acciones .boton-peligro {
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.acciones .boton-peligro:hover {
+    background-color: #6f0000;
+}
+
 .paciente-form {
     display: flex;
     flex-direction: column;
@@ -91,6 +128,7 @@
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 7px;
+    font-size: 15px;
 }
 
 .paciente-form button {
@@ -101,22 +139,19 @@
     border-radius: 7px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 .paciente-form button:hover {
     background-color: #a61f1f;
 }
 
-.boton-peligro {
-    background-color: #8b0000;
-}
-
-.boton-peligro:hover {
-    background-color: #6f0000;
-}
-
 @media (max-width: 850px) {
     .paciente-grid {
         grid-template-columns: 1fr;
+    }
+
+    .paciente-page {
+        padding: 20px 16px;
     }
 }
