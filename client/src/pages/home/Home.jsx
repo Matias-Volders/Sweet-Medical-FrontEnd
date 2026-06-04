@@ -31,7 +31,7 @@ function Home() {
 
                 <div className="home-card">
                     <div className="home-card-header">
-                        <span className="home-card-icon">🩺</span>
+                        <span className="home-card-icon"></span>
                         <div>
                             <h2>Próximo turno disponible</h2>
                             <p>Consulta clínica general</p>
@@ -64,7 +64,7 @@ function Home() {
 
                 <div className="home-features">
                     <article className="home-feature">
-                        <span className="home-feature-icon">🔎</span>
+                        <span className="home-feature-icon"></span>
                         <h3>Buscar turnos</h3>
                         <p>
                             Filtrá por médico, especialidad, sede, fecha y cobertura para
@@ -73,7 +73,7 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon">📋</span>
+                        <span className="home-feature-icon"></span>
                         <h3>Preseleccionar</h3>
                         <p>
                             Agregá turnos a una preselección similar a un carrito y revisalos
@@ -82,7 +82,7 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon">💬</span>
+                        <span className="home-feature-icon"></span>
                         <h3>Recibir avisos</h3>
                         <p>
                             Visualizá mensajes de confirmación, errores y notificaciones

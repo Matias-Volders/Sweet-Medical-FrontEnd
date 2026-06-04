@@ -9,7 +9,7 @@
 .home h1 {
     font-size: 36px;
     margin-bottom: 15px;
-    color: #c62828;
+    color: #a81313 ;
 }
 
 .home p {
@@ -23,7 +23,7 @@
     display: inline-block;
     margin-right: 10px;
     padding: 10px 16px;
-    background-color: #c62828;
+    background-color: #a81313 ;
     color: white;
     text-decoration: none;
     border-radius: 8px;
@@ -31,5 +31,5 @@
 }
 
 .home a:hover {
-    background-color: #a61f1f;
+    background-color: #a81313 ;
 }
