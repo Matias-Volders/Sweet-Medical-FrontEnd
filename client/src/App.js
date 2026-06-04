@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
 import Header from "./components/headers/Header";
+import { CarritoProvider } from "./context/CarritoContext";
 
 import Home from "./pages/home/Home";
 
@@ -11,32 +12,38 @@ import MedicoDisponibilidad from "./pages/medico/disponibilidad/MedicoDisponibil
 import MedicoHistorial from "./pages/medico/historial/MedicoHistorial";
 
 import Paciente from "./pages/paciente/Paciente";
-import PacienteTurnos from "./pages/paciente/turno/PacienteTurnos";
 import PacienteBuscar from "./pages/paciente/buscar/PacienteBuscar";
+import PacienteTurnos from "./pages/paciente/turno/PacienteTurnos";
 import PacienteHistorial from "./pages/paciente/historial/PacienteHistorial";
+
+import Carrito from "./pages/carrito/Carrito";
 
 function App() {
     return (
         <BrowserRouter>
-            <div className="App">
-                <Header />
+            <CarritoProvider>
+                <div className="App">
+                    <Header />
 
-                <main className="main-content">
-                    <Routes>
-                        <Route path="/" element={<Home />} />
+                    <main className="main-content">
+                        <Routes>
+                            <Route path="/" element={<Home />} />
 
-                        <Route path="/medico" element={<Medico />} />
-                        <Route path="/medico/turnos" element={<MedicoTurnos />} />
-                        <Route path="/medico/disponibilidad" element={<MedicoDisponibilidad />} />
-                        <Route path="/medico/historial" element={<MedicoHistorial />} />
+                            <Route path="/medico" element={<Medico />} />
+                            <Route path="/medico/turnos" element={<MedicoTurnos />} />
+                            <Route path="/medico/disponibilidad" element={<MedicoDisponibilidad />} />
+                            <Route path="/medico/historial" element={<MedicoHistorial />} />
 
-                        <Route path="/paciente" element={<Paciente />} />
-                        <Route path="/paciente/turnos" element={<PacienteTurnos />} />
-                        <Route path="/paciente/buscar" element={<PacienteBuscar />} />
-                        <Route path="/paciente/historial" element={<PacienteHistorial />} />
-                    </Routes>
-                </main>
-            </div>
+                            <Route path="/paciente" element={<Paciente />} />
+                            <Route path="/paciente/buscar" element={<PacienteBuscar />} />
+                            <Route path="/paciente/turnos" element={<PacienteTurnos />} />
+                            <Route path="/paciente/historial" element={<PacienteHistorial />} />
+
+                            <Route path="/carrito" element={<Carrito />} />
+                        </Routes>
+                    </main>
+                </div>
+            </CarritoProvider>
         </BrowserRouter>
     );
 }

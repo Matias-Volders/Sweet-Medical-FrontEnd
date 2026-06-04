@@ -1,61 +1,120 @@
-import "../Paciente.css";
+import { Link } from "react-router-dom";
+import { useCarrito } from "../../../context/CarritoContext";
+import "./PacienteBuscar.css";
 
 function PacienteBuscar() {
+    const { agregarTurno, estaEnCarrito } = useCarrito();
+
+    const turnosDisponibles = [
+        {
+            id: 1,
+            servicio: "Consulta clínica",
+            medico: "Dra. Laura Martínez",
+            fecha: "12/06/2026",
+            horario: "10:30 hs",
+            sede: "Palermo",
+            costo: 3500,
+        },
+        {
+            id: 2,
+            servicio: "Cardiología",
+            medico: "Dr. Juan Pérez",
+            fecha: "13/06/2026",
+            horario: "15:00 hs",
+            sede: "Recoleta",
+            costo: 5000,
+        },
+        {
+            id: 3,
+            servicio: "Traumatología",
+            medico: "Dr. Roberto Gómez",
+            fecha: "18/06/2026",
+            horario: "09:00 hs",
+            sede: "Caballito",
+            costo: 4200,
+        },
+    ];
+
+    const manejarBusqueda = (e) => {
+        e.preventDefault();
+    };
+
     return (
-        <section className="paciente-page">
+        <section className="paciente-buscar-page">
             <h1>Buscar turnos</h1>
 
-            <p className="paciente-description">
-                Filtrá por médico, especialidad, sede o fecha para encontrar el turno
-                que necesitás. Tu cobertura se aplica automáticamente.
+            <p>
+                Completá los filtros para encontrar turnos disponibles según tus
+                necesidades.
             </p>
 
-            <form className="paciente-form">
-                <label>Especialidad / Práctica</label>
-                <input type="text" placeholder="Ej: Cardiología, Ecografía..." />
+            <form className="buscar-form" onSubmit={manejarBusqueda}>
+                <div className="form-group">
+                    <label>Especialidad</label>
+                    <input type="text" placeholder="Ej: Cardiología" />
+                </div>
 
-                <label>Sede</label>
-                <input type="text" placeholder="Ej: Palermo, Recoleta..." />
+                <div className="form-group">
+                    <label>Médico</label>
+                    <input type="text" placeholder="Nombre del médico" />
+                </div>
 
-                <label>Fecha desde</label>
-                <input type="date" />
+                <div className="form-group">
+                    <label>Sede</label>
+                    <input type="text" placeholder="Ej: Palermo" />
+                </div>
 
-                <label>Fecha hasta</label>
-                <input type="date" />
+                <div className="form-group">
+                    <label>Fecha</label>
+                    <input type="date" />
+                </div>
 
-                <button type="submit">Buscar turnos</button>
+                <button type="submit">Buscar</button>
             </form>
 
-            <div className="buscar-lista">
-                <h2>Resultados</h2>
+            <div className="resultados">
+                <div className="resultados-header">
+                    <h2>Resultados disponibles</h2>
 
-                <div className="buscar-card">
-                    <h2>Consulta clínica</h2>
-                    <p><strong>Médico:</strong> Dra. Laura Martínez</p>
-                    <p><strong>Fecha:</strong> 12/06/2026</p>
-                    <p><strong>Horario:</strong> 10:30 hs</p>
-                    <p><strong>Sede:</strong> Palermo</p>
-                    <p><strong>Costo estimado:</strong> $3.500</p>
-                    <p><strong>Cobertura:</strong> Total</p>
-
-                    <div className="acciones">
-                        <button>Preseleccionar</button>
-                    </div>
+                    <Link to="/carrito" className="ver-carrito-link">
+                        Ver carrito
+                    </Link>
                 </div>
 
-                <div className="buscar-card">
-                    <h2>Cardiología</h2>
-                    <p><strong>Médico:</strong> Dr. Carlos Pérez</p>
-                    <p><strong>Fecha:</strong> 14/06/2026</p>
-                    <p><strong>Horario:</strong> 15:00 hs</p>
-                    <p><strong>Sede:</strong> Recoleta</p>
-                    <p><strong>Costo estimado:</strong> $8.000</p>
-                    <p><strong>Cobertura:</strong> Parcial</p>
+                {turnosDisponibles.map((turno) => (
+                    <div className="turno-card" key={turno.id}>
+                        <h3>{turno.servicio}</h3>
 
-                    <div className="acciones">
-                        <button>Preseleccionar</button>
+                        <p>
+                            <strong>Médico:</strong> {turno.medico}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong> {turno.fecha}
+                        </p>
+
+                        <p>
+                            <strong>Horario:</strong> {turno.horario}
+                        </p>
+
+                        <p>
+                            <strong>Sede:</strong> {turno.sede}
+                        </p>
+
+                        <p>
+                            <strong>Costo estimado:</strong> ${turno.costo}
+                        </p>
+
+                        <button
+                            disabled={estaEnCarrito(turno.id)}
+                            onClick={() => agregarTurno(turno)}
+                        >
+                            {estaEnCarrito(turno.id)
+                                ? "Ya preseleccionado"
+                                : "Preseleccionar turno"}
+                        </button>
                     </div>
-                </div>
+                ))}
             </div>
         </section>
     );

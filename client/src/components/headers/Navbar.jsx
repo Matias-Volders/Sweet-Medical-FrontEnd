@@ -8,6 +8,7 @@ function Navbar() {
             <Link to="/buscar">Buscar turnos</Link>
             <Link to="/medico">Médico</Link>
             <Link to="/paciente">Paciente</Link>
+            <Link to="/carrito">Carrito</Link>
             <Link to="/perfil">Perfil</Link>
             <Link to="/login">Login</Link>
         </nav>
