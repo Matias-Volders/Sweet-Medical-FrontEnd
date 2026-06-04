@@ -1,0 +1,50 @@
+.header {
+    background-color: #c62828;
+    color: white;
+    padding: 18px 32px;
+    border-bottom: 3px solid #a61f1f;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo-icon {
+    background-color: white;
+    color: #c62828;
+    font-size: 22px;
+    font-weight: bold;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-logo h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-logo p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: #ffe5e5;
+}
+
+@media (max-width: 800px) {
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
