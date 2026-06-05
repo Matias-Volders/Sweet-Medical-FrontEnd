@@ -1,14 +1,15 @@
 .header {
-    background-color: #c62828;
+    background-color: #00897b;
     color: white;
-    padding: 18px 32px;
-    border-bottom: 3px solid #a61f1f;
+    padding: 12px 32px;
+    border-bottom: 3px solid #00695c;
 }
 
 .header-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 100%;
     gap: 40px;
 }
 
@@ -19,16 +20,11 @@
 }
 
 .header-logo-icon {
-    background-color: white;
-    color: #c62828;
-    font-size: 22px;
-    font-weight: bold;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 0;
+    background-color: transparent;
+    object-fit: contain;
 }
 
 .header-logo h1 {
@@ -39,7 +35,7 @@
 .header-logo p {
     margin: 2px 0 0;
     font-size: 14px;
-    color: #ffe5e5;
+    color: #b2dfdb;
 }
 
 @media (max-width: 800px) {
