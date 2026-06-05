@@ -35,7 +35,7 @@ function App() {
                             <Route path="/medico/historial" element={<MedicoHistorial />} />
 
                             <Route path="/paciente" element={<Paciente />} />
-                            <Route path="/paciente/buscar" element={<PacienteBuscar />} />
+                            <Route path="/buscar-turnos" element={<PacienteBuscar />} />
                             <Route path="/paciente/turnos" element={<PacienteTurnos />} />
                             <Route path="/paciente/historial" element={<PacienteHistorial />} />
 

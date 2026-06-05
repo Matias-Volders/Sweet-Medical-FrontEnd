@@ -19,7 +19,7 @@ function Home() {
                     </p>
 
                     <div className="home-actions">
-                        <Link to="/buscar" className="home-button home-button-primary">
+                        <Link to="/buscar-turnos" className="home-button home-button-primary">
                             Buscar turnos
                         </Link>
 

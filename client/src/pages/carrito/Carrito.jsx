@@ -18,7 +18,7 @@ function Carrito() {
                     <h2>No hay turnos preseleccionados</h2>
                     <p>Volvé a la búsqueda para agregar turnos al carrito.</p>
 
-                    <Link to="/paciente/buscar" className="carrito-link">
+                    <Link to="/buscar-turnos" className="carrito-link">
                         Buscar turnos
                     </Link>
                 </div>

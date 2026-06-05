@@ -12,7 +12,7 @@ function Paciente() {
             </p>
 
             <div className="paciente-grid">
-                <Link to="/paciente/buscar" className="paciente-card">
+                <Link to="/buscar-turnos" className="paciente-card">
                     <h2>Buscar turnos</h2>
                     <p>Buscá turnos disponibles filtrando por médico, especialidad, sede y fecha.</p>
                 </Link>
