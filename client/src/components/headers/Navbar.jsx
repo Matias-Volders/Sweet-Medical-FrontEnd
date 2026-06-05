@@ -5,7 +5,7 @@ function Navbar() {
     return (
         <nav className="navbar">
             <Link to="/">Inicio</Link>
-            <Link to="/buscar">Buscar turnos</Link>
+            <Link to="/buscar-turnos">Buscar turnos</Link>
             <Link to="/medico">Médico</Link>
             <Link to="/paciente">Paciente</Link>
             <Link to="/carrito">Carrito</Link>
