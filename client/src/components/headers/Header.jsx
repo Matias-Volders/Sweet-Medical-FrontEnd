@@ -6,7 +6,7 @@ function Header() {
         <header className="header">
             <div className="header-container">
                 <div className="header-logo">
-                    <span className="header-logo-icon">✚</span>
+                    <img src="/logo.png" alt="Sweet Medical logo" className="header-logo-icon" />
                     <div>
                         <h1>Sweet Medical</h1>
                         <p>Plataforma de turnos médicos</p>

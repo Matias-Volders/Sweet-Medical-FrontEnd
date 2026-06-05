@@ -1,35 +1,38 @@
 .home {
-    min-height: 100vh;
     padding: 40px;
     background-color: #ffffff;
-    color: #222;
+    color: #1a1a2e;
     font-family: Arial, sans-serif;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
 .home h1 {
     font-size: 36px;
     margin-bottom: 15px;
-    color: #a81313 ;
+    color: #00897b;
 }
 
 .home p {
     font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: 20px;
     max-width: 650px;
+    color: #546e7a;
 }
 
 .home a {
     display: inline-block;
     margin-right: 10px;
     padding: 10px 16px;
-    background-color: #a81313 ;
+    background-color: #00897b;
     color: white;
     text-decoration: none;
     border-radius: 8px;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 .home a:hover {
-    background-color: #a81313 ;
+    background-color: #00695c;
 }

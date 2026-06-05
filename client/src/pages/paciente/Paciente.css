@@ -1,6 +1,6 @@
 .paciente-page {
     background-color: #ffffff;
-    color: #222;
+    color: #1a1a2e;
     font-family: Arial, sans-serif;
     border-radius: 12px;
     padding: 32px;
@@ -8,7 +8,7 @@
 }
 
 .paciente-page h1 {
-    color: #c62828;
+    color: #00897b;
     font-size: 30px;
     margin-top: 0;
     margin-bottom: 12px;
@@ -19,7 +19,7 @@
     line-height: 1.6;
     max-width: 750px;
     margin-bottom: 28px;
-    color: #444;
+    color: #546e7a;
 }
 
 .paciente-grid {
@@ -29,22 +29,22 @@
 }
 
 .paciente-card {
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 22px;
     text-decoration: none;
-    color: #222;
+    color: #1a1a2e;
     background-color: #fff;
     transition: 0.2s;
 }
 
 .paciente-card:hover {
-    border-color: #c62828;
-    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.15);
+    border-color: #00897b;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
 }
 
 .paciente-card h2 {
-    color: #c62828;
+    color: #00897b;
     margin-top: 0;
 }
 
@@ -59,7 +59,7 @@
 .turno-paciente-card,
 .historial-card,
 .buscar-card {
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 18px;
     background-color: #fff;
@@ -67,7 +67,7 @@
 
 .turno-paciente-card h2,
 .buscar-card h2 {
-    color: #c62828;
+    color: #00897b;
     margin-top: 0;
 }
 
@@ -78,10 +78,9 @@
     margin-top: 15px;
 }
 
-/* ── Botones acotados al scope de paciente ── */
 .acciones .boton-primario,
 .acciones button:not([class]) {
-    background-color: #c62828;
+    background-color: #00897b;
     color: white;
     border: none;
     padding: 10px 14px;
@@ -93,11 +92,11 @@
 
 .acciones .boton-primario:hover,
 .acciones button:not([class]):hover {
-    background-color: #a61f1f;
+    background-color: #00695c;
 }
 
 .acciones .boton-peligro {
-    background-color: #8b0000;
+    background-color: #e53935;
     color: white;
     border: none;
     padding: 10px 14px;
@@ -108,7 +107,7 @@
 }
 
 .acciones .boton-peligro:hover {
-    background-color: #6f0000;
+    background-color: #b71c1c;
 }
 
 .paciente-form {
@@ -121,18 +120,26 @@
 
 .paciente-form label {
     font-weight: bold;
+    color: #546e7a;
 }
 
 .paciente-form input,
 .paciente-form select {
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #e0e0e0;
     border-radius: 7px;
     font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.paciente-form input:focus,
+.paciente-form select:focus {
+    outline: none;
+    border-color: #00897b;
 }
 
 .paciente-form button {
-    background-color: #c62828;
+    background-color: #00897b;
     color: white;
     border: none;
     padding: 10px 14px;
@@ -143,7 +150,7 @@
 }
 
 .paciente-form button:hover {
-    background-color: #a61f1f;
+    background-color: #00695c;
 }
 
 @media (max-width: 850px) {
