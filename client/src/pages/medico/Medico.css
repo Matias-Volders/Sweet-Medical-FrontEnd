@@ -77,53 +77,6 @@
     margin-top: 15px;
 }
 
-.acciones .boton-primario,
-.acciones button:not([class]) {
-    background-color: #00897b;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-.acciones .boton-primario:hover,
-.acciones button:not([class]):hover {
-    background-color: #00695c;
-}
-
-.acciones .boton-secundario {
-    background-color: #ffffff;
-    color: #00897b;
-    border: 1px solid #00897b;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-.acciones .boton-secundario:hover {
-    background-color: #e0f2f1;
-}
-
-.acciones .boton-peligro {
-    background-color: #e53935;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-.acciones .boton-peligro:hover {
-    background-color: #b71c1c;
-}
-
 .medico-form {
     display: flex;
     flex-direction: column;
@@ -150,21 +103,6 @@
 .medico-form select:focus {
     outline: none;
     border-color: #00897b;
-}
-
-.medico-form button {
-    background-color: #00897b;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-.medico-form button:hover {
-    background-color: #00695c;
 }
 
 @media (max-width: 850px) {

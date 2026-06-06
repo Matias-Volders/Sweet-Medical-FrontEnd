@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext";
 import "./Carrito.css";
+import Button from "../../components/button/Button";
 
 function Carrito() {
     const { turnosSeleccionados, eliminarTurno, vaciarCarrito } = useCarrito();
@@ -49,12 +50,12 @@ function Carrito() {
                                     <strong>Costo estimado:</strong> ${turno.costo}
                                 </p>
 
-                                <button
-                                    className="boton-eliminar"
+                                <Button
+                                    tipo="cancelar"
                                     onClick={() => eliminarTurno(turno.id)}
                                 >
                                     Eliminar
-                                </button>
+                                </Button>
                             </div>
                         ))}
                     </div>
@@ -66,13 +67,13 @@ function Carrito() {
                             <strong>Cantidad de turnos:</strong> {turnosSeleccionados.length}
                         </p>
 
-                        <button className="boton-vaciar" onClick={vaciarCarrito}>
+                        <Button tipo="simple" onClick={vaciarCarrito}>
                             Vaciar carrito
-                        </button>
+                        </Button>
 
-                        <button className="boton-confirmar">
+                        <Button tipo="confirmar">
                             Confirmar preselección
-                        </button>
+                        </Button>
                     </div>
                 </>
             )}

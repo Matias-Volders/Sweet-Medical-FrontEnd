@@ -1,4 +1,5 @@
 import "../Medico.css";
+import Button from "../../../components/button/Button";
 
 function MedicoHistorial() {
     return (
@@ -13,7 +14,7 @@ function MedicoHistorial() {
                 <label>Buscar paciente</label>
                 <input type="text" placeholder="Nombre, apellido o DNI" />
 
-                <button type="submit">Buscar historial</button>
+                <Button tipo="confirmar" >Buscar historial</Button>
             </form>
 
             <div className="historial-lista">

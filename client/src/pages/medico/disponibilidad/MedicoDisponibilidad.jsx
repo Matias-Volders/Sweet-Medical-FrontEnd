@@ -1,4 +1,5 @@
 import "../Medico.css";
+import Button from "../../../components/button/Button";
 
 function MedicoDisponibilidad() {
     return (
@@ -28,7 +29,7 @@ function MedicoDisponibilidad() {
                 <label>Sede</label>
                 <input type="text" placeholder="Ej: Palermo" />
 
-                <button type="submit">Guardar disponibilidad</button>
+                <Button tipo="confirmar">Guardar disponibilidad</Button>
             </form>
 
             <div className="disponibilidad-lista">

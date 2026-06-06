@@ -65,26 +65,6 @@
     margin: 8px 0;
 }
 
-.boton-eliminar,
-.boton-vaciar,
-.boton-confirmar {
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.boton-eliminar {
-    background-color: #8b0000;
-    color: white;
-    margin-top: 10px;
-}
-
-.boton-eliminar:hover {
-    background-color: #6f0000;
-}
-
 .carrito-resumen {
     margin-top: 30px;
     border: 1px solid #ddd;
@@ -97,24 +77,4 @@
 .carrito-resumen h2 {
     color: #c62828;
     margin-top: 0;
-}
-
-.boton-vaciar {
-    background-color: white;
-    color: #c62828;
-    border: 1px solid #c62828;
-    margin-right: 10px;
-}
-
-.boton-vaciar:hover {
-    background-color: #ffe5e5;
-}
-
-.boton-confirmar {
-    background-color: #c62828;
-    color: white;
-}
-
-.boton-confirmar:hover {
-    background-color: #a61f1f;
 }

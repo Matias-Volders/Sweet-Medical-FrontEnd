@@ -5,6 +5,7 @@ import useDebounce from "../../../hooks/useDebounce";
 import apiClient from "../../../utils/apiClient";
 import "./PacienteBuscar.css";
 import Paginacion from "../../../components/paginacion/Paginacion";
+import Button from "../../../components/button/Button";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
@@ -146,7 +147,7 @@ function PacienteBuscar() {
                     />
                 </div>
 
-                <button type="submit">Buscar</button>
+                <Button tipo="confirmar">Buscar</Button>
             </form>
 
             <div className="resultados">
@@ -160,6 +161,7 @@ function PacienteBuscar() {
 
                 {turnosDisponibles.map((turno) => (
                     <div className="turno-card" key={turno.id}>
+<<<<<<< HEAD
                         <h3>{turno.servicio?.nombre}</h3>
                         <p><strong>Médico:</strong> {turno.profesional?.nombre}</p>
                         <p><strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}</p>
@@ -167,13 +169,38 @@ function PacienteBuscar() {
                         <p><strong>Sede:</strong> {turno.sede}</p>
                         <p><strong>Costo estimado:</strong> ${turno.costo}</p>
                         <button
+=======
+                        <h3>{turno.servicio}</h3>
+
+                        <p>
+                            <strong>Médico:</strong> {turno.medico}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong> {turno.fecha}
+                        </p>
+
+                        <p>
+                            <strong>Horario:</strong> {turno.horario}
+                        </p>
+
+                        <p>
+                            <strong>Sede:</strong> {turno.sede}
+                        </p>
+
+                        <p>
+                            <strong>Costo estimado:</strong> ${turno.costo}
+                        </p>
+
+                        <Button tipo="confirmar"
+>>>>>>> 1dba79e6a52b916f303cae512cf96ec5a899b374
                             disabled={estaEnCarrito(turno.id)}
                             onClick={() => agregarTurno(turno)}
                         >
                             {estaEnCarrito(turno.id)
                                 ? "Ya preseleccionado"
                                 : "Preseleccionar turno"}
-                        </button>
+                        </Button>
                     </div>
                 ))}
                 <Paginacion
