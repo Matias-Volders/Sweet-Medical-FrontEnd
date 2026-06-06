@@ -1,42 +1,27 @@
+import { useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
+import apiClient from "../../../utils/apiClient";
 import "./PacienteBuscar.css";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
+    const [turnos, setTurnos] = useState([]);
+    const [especialidades, setEspecialidades] = useState([]);
+    const [practicas, setPracticas] = useState([]);
+    const [filtros, setFiltros] = useState({
+        servicioId: '',
+        fecha: '',
+    });
 
-    const turnosDisponibles = [
-        {
-            id: 1,
-            servicio: "Consulta clínica",
-            medico: "Dra. Laura Martínez",
-            fecha: "12/06/2026",
-            horario: "10:30 hs",
-            sede: "Palermo",
-            costo: 3500,
-        },
-        {
-            id: 2,
-            servicio: "Cardiología",
-            medico: "Dr. Juan Pérez",
-            fecha: "13/06/2026",
-            horario: "15:00 hs",
-            sede: "Recoleta",
-            costo: 5000,
-        },
-        {
-            id: 3,
-            servicio: "Traumatología",
-            medico: "Dr. Roberto Gómez",
-            fecha: "18/06/2026",
-            horario: "09:00 hs",
-            sede: "Caballito",
-            costo: 4200,
-        },
-    ];
+    useEffect(() => {
+        apiClient.get('servicios?tipo=ESPECIALIDAD').then(r => setEspecialidades(r.data));
+        apiClient.get('servicios?tipo=PRACTICA').then(r => setPracticas(r.data));
+    }, []);
 
     const manejarBusqueda = (e) => {
         e.preventDefault();
+        const res = await apiClient.get('/turnos/disponibles', { params: filtros });
     };
 
     return (
@@ -49,10 +34,26 @@ function PacienteBuscar() {
             </p>
 
             <form className="buscar-form" onSubmit={manejarBusqueda}>
-                <div className="form-group">
-                    <label>Especialidad</label>
-                    <input type="text" placeholder="Ej: Cardiología" />
-                </div>
+                <form className="buscar-form" onSubmit={manejarBusqueda}>
+                    <div className="form-group">
+                        <label>Especialidad</label>
+                        <select onChange={e => setFiltros({ ...filtros, servicioId: e.target.value })}>
+                            <option value="">Selecciona una especialidad</option>
+                            {especialidades.map(s => (
+                                <option key={s.id} value={s.id}>{s.nombre}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="form-group">
+                        <label>Práctica</label>
+                        <select onChange={e => setFiltros({ ...filtros, servicioId: e.target.value })}>
+                            <option value="">Selecciona una práctica</option>
+                            {practicas.map(s => (
+                                <option key={s.id} value={s.id}>{s.nombre}</option>
+                            ))}
+                        </select>
+                    </div>
 
                 <div className="form-group">
                     <label>Médico</label>
