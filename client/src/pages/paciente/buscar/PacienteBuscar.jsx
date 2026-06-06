@@ -1,28 +1,66 @@
 import { useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
+import useDebounce from "../../../hooks/useDebounce";
 import apiClient from "../../../utils/apiClient";
 import "./PacienteBuscar.css";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
     const [turnosDisponibles, setTurnosDisponibles] = useState([]);
-    const [especialidades, setEspecialidades] = useState([]);
-    const [practicas, setPracticas] = useState([]);
-    const [filtros, setFiltros] = useState({
-        servicioId: '',
-        fecha: '',
-    });
+    const [inputEspecialidad, setInputEspecialidad] = useState('');
+    const [inputPractica, setInputPractica] = useState('');
+    const [inputMedico, setMedico] = useState('')
+    const [inputSede, setSede] = useState('')
+    const [inputFecha, setFecha] = useState('')
+
+    const debouncedEspecialidad = useDebounce(inputEspecialidad);
+    const debouncedPractica = useDebounce(inputPractica);
+    const debouncedSede = useDebounce(inputSede);
+    const debouncedMedico = useDebounce(inputMedico);
+    const debouncedFecha = useDebounce(inputFecha);
+
+    const buscarTurnos = async (params = {}) => {
+        const res = await apiClient.get('/turnos/buscar', {
+            params: { ...params, estado: 'DISPONIBLE' }
+        });
+        setTurnosDisponibles(res.data.resultados);
+    };
 
     useEffect(() => {
-        apiClient.get('servicios?tipo=ESPECIALIDAD').then(r => setEspecialidades(r.data));
-        apiClient.get('servicios?tipo=PRACTICA').then(r => setPracticas(r.data));
-    }, []);
+        if (!debouncedEspecialidad) return;
+        buscarTurnos({nombreServicio: debouncedEspecialidad, tipoServicio: 'ESPECIALIDAD'})
+    }, [debouncedEspecialidad]);
 
-    const manejarBusqueda = (e) => {
+    useEffect(() => {
+        if (!debouncedPractica) return;
+        buscarTurnos({ nombreServicio: debouncedPractica, tipoServicio: 'PRACTICA'})
+    }, [debouncedPractica]);
+
+    useEffect(() => {
+        if (!debouncedSede) return;
+        buscarTurnos({ sede: debouncedSede})
+    }, [debouncedSede]);
+
+    useEffect(() => {
+        if (!debouncedMedico) return;
+        buscarTurnos({ medico: debouncedMedico})
+    }, [debouncedMedico]);
+
+    useEffect(() => {
+        if (!debouncedFecha) return;
+        buscarTurnos({ fechaDesde: debouncedFecha})
+    }, [debouncedFecha]);
+
+    const manejarBusqueda = async (e) => {
         e.preventDefault();
-        const res = await apiClient.get('/turnos/disponibles', { params: filtros });
-        setTurnosDisponibles(res.data);
+        const params = {};
+        if (inputEspecialidad) {params.nombreServicio = inputEspecialidad; params.tipoServicio = 'ESPECIALIDAD'; }
+        if (inputPractica) {params.nombreServicio = inputPractica; params.tipoServicio = 'PRACTICA'; }
+        if (inputSede) { params.sede = inputSede; }
+        if (inputMedico) { params.medico = inputMedico; }
+        if (inputFecha) { params.fechaDesede = inputFecha; }
+        buscarTurnos(params);
     };
 
     return (
@@ -37,37 +75,57 @@ function PacienteBuscar() {
             <form className="buscar-form" onSubmit={manejarBusqueda}>
                     <div className="form-group">
                         <label>Especialidad</label>
-                        <select onChange={e => setFiltros({ ...filtros, servicioId: e.target.value })}>
-                            <option value="">Selecciona una especialidad</option>
-                            {especialidades.map(s => (
-                                <option key={s.id} value={s.id}>{s.nombre}</option>
-                            ))}
-                        </select>
+                        <input
+                            type="text"
+                            placeholder="Cardiologìa"
+                            value={inputEspecialidad}
+                            onChange={e => setInputEspecialidad(e.target.value)}
+                        />
                     </div>
 
                     <div className="form-group">
                         <label>Práctica</label>
-                        <select onChange={e => setFiltros({ ...filtros, servicioId: e.target.value })}>
-                            <option value="">Selecciona una práctica</option>
-                            {practicas.map(s => (
-                                <option key={s.id} value={s.id}>{s.nombre}</option>
-                            ))}
-                        </select>
+                        <input
+                            type="text"
+                            placeholder="Electrocardiograma"
+                            value={inputPractica}
+                            onChange={e => setInputPractica(e.target.value)}
+                        />
                     </div>
 
                 <div className="form-group">
                     <label>Médico</label>
-                    <input type="text" placeholder="Nombre del médico" />
+                    <input
+                        type="text"
+                        placeholder="Nombre del médico"
+                        value={inputMedico}
+                        onChange={e => setMedico(e.target.value)}
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label>Paciente</label>
+                    <input type="text"
+                           placeholder="Nombre del médico"
+                    />
                 </div>
 
                 <div className="form-group">
                     <label>Sede</label>
-                    <input type="text" placeholder="Ej: Palermo" />
+                    <input
+                        type="text" placeholder="Ej: Palermo"
+                        value={inputSede}
+                        onChange={e => setSede(e.target.value)}
+                    />
                 </div>
 
                 <div className="form-group">
                     <label>Fecha</label>
-                    <input type="date" />
+                    <input
+                        type="date"
+                        value={inputFecha}
+                        onChange={e => setFecha(e.target.value)}
+                    />
                 </div>
 
                 <button type="submit">Buscar</button>
@@ -84,28 +142,12 @@ function PacienteBuscar() {
 
                 {turnosDisponibles.map((turno) => (
                     <div className="turno-card" key={turno.id}>
-                        <h3>{turno.servicio}</h3>
-
-                        <p>
-                            <strong>Médico:</strong> {turno.medico}
-                        </p>
-
-                        <p>
-                            <strong>Fecha:</strong> {turno.fecha}
-                        </p>
-
-                        <p>
-                            <strong>Horario:</strong> {turno.horario}
-                        </p>
-
-                        <p>
-                            <strong>Sede:</strong> {turno.sede}
-                        </p>
-
-                        <p>
-                            <strong>Costo estimado:</strong> ${turno.costo}
-                        </p>
-
+                        <h3>{turno.servicio?.nombre}</h3>
+                        <p><strong>Médico:</strong> {turno.profesional?.nombre}</p>
+                        <p><strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}</p>
+                        <p><strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}</p>
+                        <p><strong>Sede:</strong> {turno.sede}</p>
+                        <p><strong>Costo estimado:</strong> ${turno.costo}</p>
                         <button
                             disabled={estaEnCarrito(turno.id)}
                             onClick={() => agregarTurno(turno)}
