@@ -6,7 +6,7 @@ import "./PacienteBuscar.css";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
-    const [turnos, setTurnos] = useState([]);
+    const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [especialidades, setEspecialidades] = useState([]);
     const [practicas, setPracticas] = useState([]);
     const [filtros, setFiltros] = useState({
@@ -22,6 +22,7 @@ function PacienteBuscar() {
     const manejarBusqueda = (e) => {
         e.preventDefault();
         const res = await apiClient.get('/turnos/disponibles', { params: filtros });
+        setTurnosDisponibles(res.data);
     };
 
     return (
@@ -34,7 +35,6 @@ function PacienteBuscar() {
             </p>
 
             <form className="buscar-form" onSubmit={manejarBusqueda}>
-                <form className="buscar-form" onSubmit={manejarBusqueda}>
                     <div className="form-group">
                         <label>Especialidad</label>
                         <select onChange={e => setFiltros({ ...filtros, servicioId: e.target.value })}>
