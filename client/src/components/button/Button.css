@@ -45,3 +45,8 @@
 .app-button-cancelar:hover {
     background-color: #b71c1c;
 }
+
+.app-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}

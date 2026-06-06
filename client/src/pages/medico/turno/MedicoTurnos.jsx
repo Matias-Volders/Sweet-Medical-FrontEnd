@@ -1,4 +1,5 @@
 import "../Medico.css";
+import Button from "../../../components/button/Button";
 
 function MedicoTurnos() {
     return (
@@ -19,9 +20,9 @@ function MedicoTurnos() {
                     <p><strong>Estado:</strong> Confirmado</p>
 
                     <div className="acciones">
-                        <button>Marcar realizado</button>
-                        <button className="boton-secundario">Proponer cambio</button>
-                        <button className="boton-peligro">Cancelar</button>
+                        <Button tipo="confirmar">Marcar realizado</Button>
+                        <Button tipo="simple">Proponer cambio</Button>
+                        <Button tipo="cancelar">Cancelar</Button>
                     </div>
                 </div>
 
@@ -34,9 +35,9 @@ function MedicoTurnos() {
                     <p><strong>Estado:</strong> Pendiente</p>
 
                     <div className="acciones">
-                        <button>Marcar realizado</button>
-                        <button className="boton-secundario">Proponer cambio</button>
-                        <button className="boton-peligro">Cancelar</button>
+                        <Button tipo="confirmar">Marcar realizado</Button>
+                        <Button tipo="simple">Proponer cambio</Button>
+                        <Button tipo="cancelar">Cancelar</Button>
                     </div>
                 </div>
             </div>

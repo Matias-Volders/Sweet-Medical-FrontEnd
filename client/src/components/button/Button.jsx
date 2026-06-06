@@ -2,12 +2,12 @@ import "./Button.css";
 
 function Button({
     children,
-    variante = "simple",
+    tipo = "simple",
     ...props
 }) {
     return (
         <button
-            className={`app-button app-button-${variante}`}
+            className={`app-button app-button-${tipo}`}
             {...props}
         >
             {children}
