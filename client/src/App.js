@@ -17,6 +17,7 @@ import PacienteTurnos from "./pages/paciente/turno/PacienteTurnos";
 import PacienteHistorial from "./pages/paciente/historial/PacienteHistorial";
 
 import Carrito from "./pages/carrito/Carrito";
+import Login from "./pages/login/Login";
 
 function App() {
     return (
@@ -40,6 +41,7 @@ function App() {
                             <Route path="/paciente/historial" element={<PacienteHistorial />} />
 
                             <Route path="/carrito" element={<Carrito />} />
+                            <Route path="/login" element={<Login />} />
                         </Routes>
                     </main>
                 </div>
