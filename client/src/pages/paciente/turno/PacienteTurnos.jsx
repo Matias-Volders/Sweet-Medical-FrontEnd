@@ -1,4 +1,5 @@
 import "../Paciente.css";
+import Button from "../../../components/button/Button";
 
 function PacienteTurnos() {
     return (
@@ -19,7 +20,7 @@ function PacienteTurnos() {
                     <p><strong>Estado:</strong> Reservado</p>
 
                     <div className="acciones">
-                        <button className="boton-peligro">Cancelar turno</button>
+                        <Button variante = "simple">Cancelar turno</Button>
                     </div>
                 </div>
 
@@ -32,7 +33,7 @@ function PacienteTurnos() {
                     <p><strong>Estado:</strong> Confirmado</p>
 
                     <div className="acciones">
-                        <button className="boton-peligro">Cancelar turno</button>
+                        <Button variante = "simple">Cancelar turno</Button>
                     </div>
                 </div>
             </div>

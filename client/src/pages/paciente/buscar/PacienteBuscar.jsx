@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import "./PacienteBuscar.css";
+import Button from "../../../components/button/Button";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
@@ -69,7 +70,7 @@ function PacienteBuscar() {
                     <input type="date" />
                 </div>
 
-                <button type="submit">Buscar</button>
+                <Button variante="simple">Buscar</Button>
             </form>
 
             <div className="resultados">
@@ -105,14 +106,14 @@ function PacienteBuscar() {
                             <strong>Costo estimado:</strong> ${turno.costo}
                         </p>
 
-                        <button
+                        <Button variante= "simple"
                             disabled={estaEnCarrito(turno.id)}
                             onClick={() => agregarTurno(turno)}
                         >
                             {estaEnCarrito(turno.id)
                                 ? "Ya preseleccionado"
                                 : "Preseleccionar turno"}
-                        </button>
+                        </Button>
                     </div>
                 ))}
             </div>

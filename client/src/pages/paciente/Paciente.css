@@ -95,20 +95,6 @@
     background-color: #00695c;
 }
 
-.acciones .boton-peligro {
-    background-color: #e53935;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-.acciones .boton-peligro:hover {
-    background-color: #b71c1c;
-}
 
 .paciente-form {
     display: flex;
