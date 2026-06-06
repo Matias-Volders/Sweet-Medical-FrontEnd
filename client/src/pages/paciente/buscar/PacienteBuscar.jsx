@@ -4,15 +4,20 @@ import { useCarrito } from "../../../context/CarritoContext";
 import useDebounce from "../../../hooks/useDebounce";
 import apiClient from "../../../utils/apiClient";
 import "./PacienteBuscar.css";
+import Paginacion from "../../../components/paginacion/Paginacion";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
+
+    // estados
     const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [inputEspecialidad, setInputEspecialidad] = useState('');
     const [inputPractica, setInputPractica] = useState('');
     const [inputMedico, setMedico] = useState('')
     const [inputSede, setSede] = useState('')
     const [inputFecha, setFecha] = useState('')
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPaginas, setTotalPaginas] = useState(1);
 
     const debouncedEspecialidad = useDebounce(inputEspecialidad);
     const debouncedPractica = useDebounce(inputPractica);
@@ -20,11 +25,13 @@ function PacienteBuscar() {
     const debouncedMedico = useDebounce(inputMedico);
     const debouncedFecha = useDebounce(inputFecha);
 
-    const buscarTurnos = async (params = {}) => {
+    const buscarTurnos = async (params = {}, page = 1) => {
         const res = await apiClient.get('/turnos/buscar', {
-            params: { ...params, estado: 'DISPONIBLE' }
+            params: { ...params, estado: 'DISPONIBLE', page, limit: 5 }
         });
         setTurnosDisponibles(res.data.resultados);
+        setTotalPaginas(res.data.totalPages);
+        setCurrentPage(page);
     };
 
     useEffect(() => {
@@ -60,8 +67,19 @@ function PacienteBuscar() {
         if (inputSede) { params.sede = inputSede; }
         if (inputMedico) { params.medico = inputMedico; }
         if (inputFecha) { params.fechaDesede = inputFecha; }
-        buscarTurnos(params);
+        buscarTurnos(params, 1);
     };
+
+    // Handler de cambio de página
+    const handlePageChange = (page) => {
+        const params = {};
+        if (inputEspecialidad) {params.nombreServicio = inputEspecialidad; params.tipoServicio = 'ESPECIALIDAD'; }
+        if (inputPractica) {params.nombreServicio = inputPractica; params.tipoServicio = 'PRACTICA'; }
+        if (inputSede) { params.sede = inputSede; }
+        if (inputMedico) { params.medico = inputMedico; }
+        if (inputFecha) { params.fechaDesede = inputFecha; }
+        buscarTurnos(params, page);
+    }
 
     return (
         <section className="paciente-buscar-page">
@@ -158,6 +176,11 @@ function PacienteBuscar() {
                         </button>
                     </div>
                 ))}
+                <Paginacion
+                    currentPage={currentPage}
+                    totalPaginas={totalPaginas}
+                    onPageChange={handlePageChange}
+                />
             </div>
         </section>
     );
