@@ -1,4 +1,5 @@
 import "./Login.css";
+import Button from "../../components/button/Button";
 
 function Login() {
     return (
@@ -25,9 +26,9 @@ function Login() {
                         placeholder="Ingrese su contraseña"
                     />
 
-                    <button type="submit">
+                    <Button variante="confirmar">
                         Ingresar
-                    </button>
+                    </Button>
                 </form>
             </div>
         </section>

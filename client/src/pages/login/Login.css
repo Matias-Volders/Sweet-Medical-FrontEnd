@@ -46,18 +46,3 @@
     outline: none;
     border-color: #00897b;
 }
-
-.login-form button {
-    margin-top: 10px;
-    background-color: #00897b;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.login-form button:hover {
-    background-color: #00695c;
-}
