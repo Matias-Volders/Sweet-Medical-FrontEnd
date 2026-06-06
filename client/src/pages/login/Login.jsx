@@ -26,7 +26,7 @@ function Login() {
                         placeholder="Ingrese su contraseña"
                     />
 
-                    <Button variante="confirmar">
+                    <Button tipo="confirmar">
                         Ingresar
                     </Button>
                 </form>

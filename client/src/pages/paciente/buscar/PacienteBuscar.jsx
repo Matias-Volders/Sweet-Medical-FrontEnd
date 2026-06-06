@@ -70,7 +70,7 @@ function PacienteBuscar() {
                     <input type="date" />
                 </div>
 
-                <Button variante="simple">Buscar</Button>
+                <Button tipo="confirmar">Buscar</Button>
             </form>
 
             <div className="resultados">
@@ -106,7 +106,7 @@ function PacienteBuscar() {
                             <strong>Costo estimado:</strong> ${turno.costo}
                         </p>
 
-                        <Button variante= "simple"
+                        <Button tipo="confirmar"
                             disabled={estaEnCarrito(turno.id)}
                             onClick={() => agregarTurno(turno)}
                         >
