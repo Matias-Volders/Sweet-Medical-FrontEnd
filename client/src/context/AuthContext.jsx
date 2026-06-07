@@ -1,0 +1,66 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import apiClient from "../api/apiClient";
+
+const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+    const [usuario, setUsuario] = useState(null);
+    const [token, setToken] = useState(null);
+    const [cargandoSesion, setCargandoSesion] = useState(true);
+
+    useEffect(() => {
+        const usuarioGuardado = localStorage.getItem("usuario");
+        const tokenGuardado = localStorage.getItem("token");
+
+        if (usuarioGuardado && tokenGuardado) {
+            setUsuario(JSON.parse(usuarioGuardado));
+            setToken(tokenGuardado);
+        }
+
+        setCargandoSesion(false);
+    }, []);
+
+    const login = async (email, password) => {
+        const response = await apiClient.post("/usuarios/login", {
+            email,
+            password,
+        });
+
+        const { token, usuario } = response.data;
+
+        localStorage.setItem("token", token);
+        localStorage.setItem("usuario", JSON.stringify(usuario));
+
+        setToken(token);
+        setUsuario(usuario);
+
+        return usuario;
+    };
+
+    const logout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("usuario");
+
+        setToken(null);
+        setUsuario(null);
+    };
+
+    return (
+        <AuthContext.Provider
+            value={{
+                usuario,
+                token,
+                login,
+                logout,
+                cargandoSesion,
+                estaLogueado: !!usuario,
+                esPaciente: usuario?.rol === "PACIENTE",
+                esMedico: usuario?.rol === "MEDICO",
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    );
+};
+
+export const useAuth = () => useContext(AuthContext);
