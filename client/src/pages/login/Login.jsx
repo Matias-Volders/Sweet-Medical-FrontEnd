@@ -1,38 +1,81 @@
 import "./Login.css";
 import Button from "../../components/button/Button";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
-function Login() {
+
+const Login = () => {
+    const navigate = useNavigate();
+    const { login } = useAuth();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const [cargando, setCargando] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        setError("");
+        setCargando(true);
+
+        try {
+            const usuario = await login(email, password);
+
+            if (usuario.rol === "PACIENTE") {
+                navigate("/paciente");
+            } else if (usuario.rol === "MEDICO") {
+                navigate("/medico");
+            } else {
+                navigate("/");
+            }
+        } catch (error) {
+            setError("Email o contraseña incorrectos");
+        } finally {
+            setCargando(false);
+        }
+    };
+
     return (
-        <section className="login-page">
-            <div className="login-card">
+        <main className="login-page">
+            <section className="login-card">
                 <h1>Iniciar sesión</h1>
+                <p>Ingresá con tu cuenta para acceder a Sweet Medical.</p>
 
-                <p className="login-description">
-                    Ingresá tu usuario y contraseña para aceder.
-                </p>
+                <form onSubmit={handleSubmit} className="login-form">
+                    <label>
+                        Email
+                        <input
+                            type="email"
+                            value={email}
+                            placeholder="ejemplo@mail.com"
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </label>
 
-                <form className="login-form">
-                    <label htmlFor="usuario">Usuario</label>
-                    <input
-                        id="usuario"
-                        type="text"
-                        placeholder="Ingrese su usuario"
-                    />
+                    <label>
+                        Contraseña
+                        <input
+                            type="password"
+                            value={password}
+                            placeholder="Ingresá tu contraseña"
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </label>
 
-                    <label htmlFor="password">Contraseña</label>
-                    <input
-                        id="password"
-                        type="password"
-                        placeholder="Ingrese su contraseña"
-                    />
+                    {error && <p className="login-error">{error}</p>}
 
-                    <Button tipo="confirmar">
-                        Ingresar
-                    </Button>
+                    <button type="submit" disabled={cargando}>
+                        {cargando ? "Ingresando..." : "Ingresar"}
+                    </button>
                 </form>
-            </div>
-        </section>
+            </section>
+        </main>
     );
-}
+};
 
 export default Login;

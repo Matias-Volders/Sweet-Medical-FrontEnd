@@ -161,15 +161,13 @@ function PacienteBuscar() {
 
                 {turnosDisponibles.map((turno) => (
                     <div className="turno-card" key={turno.id}>
-<<<<<<< HEAD
+
                         <h3>{turno.servicio?.nombre}</h3>
                         <p><strong>Médico:</strong> {turno.profesional?.nombre}</p>
                         <p><strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}</p>
                         <p><strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}</p>
                         <p><strong>Sede:</strong> {turno.sede}</p>
                         <p><strong>Costo estimado:</strong> ${turno.costo}</p>
-                        <button
-=======
                         <h3>{turno.servicio}</h3>
 
                         <p>
