@@ -18,7 +18,6 @@ function Carrito() {
                 <div className="carrito-vacio">
                     <h2>No hay turnos preseleccionados</h2>
                     <p>Volvé a la búsqueda para agregar turnos al carrito.</p>
-
                     <Link to="/buscar-turnos" className="carrito-link">
                         Buscar turnos
                     </Link>
@@ -27,19 +26,19 @@ function Carrito() {
                 <>
                     <div className="carrito-lista">
                         {turnosSeleccionados.map((turno) => (
-                            <div className="carrito-card" key={turno.id}>
-                                <h2>{turno.servicio}</h2>
+                            <div className="carrito-card" key={turno._id}>
+                                <h2>{turno.servicio?.nombre}</h2>
 
                                 <p>
-                                    <strong>Médico:</strong> {turno.medico}
+                                    <strong>Médico:</strong> {turno.profesional?.nombre}
                                 </p>
 
                                 <p>
-                                    <strong>Fecha:</strong> {turno.fecha}
+                                    <strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}
                                 </p>
 
                                 <p>
-                                    <strong>Horario:</strong> {turno.horario}
+                                    <strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}
                                 </p>
 
                                 <p>
@@ -52,7 +51,7 @@ function Carrito() {
 
                                 <Button
                                     tipo="cancelar"
-                                    onClick={() => eliminarTurno(turno.id)}
+                                    onClick={() => eliminarTurno(turno._id)}
                                 >
                                     Eliminar
                                 </Button>
@@ -62,18 +61,17 @@ function Carrito() {
 
                     <div className="carrito-resumen">
                         <h2>Resumen</h2>
-
                         <p>
                             <strong>Cantidad de turnos:</strong> {turnosSeleccionados.length}
                         </p>
-
-                        <Button tipo="simple" onClick={vaciarCarrito}>
-                            Vaciar carrito
-                        </Button>
-
-                        <Button tipo="confirmar">
-                            Confirmar preselección
-                        </Button>
+                        <div className="carrito-resumen-acciones">
+                            <Button tipo="simple" onClick={vaciarCarrito}>
+                                Vaciar carrito
+                            </Button>
+                            <Button tipo="confirmar">
+                                Confirmar preselección
+                            </Button>
+                        </div>
                     </div>
                 </>
             )}

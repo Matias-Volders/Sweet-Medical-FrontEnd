@@ -1,22 +1,26 @@
 .carrito-page {
-    min-height: 100vh;
     background-color: #ffffff;
-    color: #222;
+    color: #1a1a2e;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
 .carrito-page h1 {
-    color: #c62828;
-    font-size: 34px;
-    margin-bottom: 10px;
+    color: #00897b;
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 12px;
 }
 
 .carrito-description {
-    font-size: 17px;
-    margin-bottom: 25px;
+    font-size: 16px;
+    color: #546e7a;
+    margin-bottom: 28px;
 }
 
 .carrito-vacio {
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 24px;
     max-width: 500px;
@@ -24,23 +28,24 @@
 }
 
 .carrito-vacio h2 {
-    color: #c62828;
+    color: #00897b;
     margin-top: 0;
 }
 
 .carrito-link {
     display: inline-block;
-    background-color: #c62828;
+    background-color: #00897b;
     color: white;
     text-decoration: none;
     padding: 10px 14px;
     border-radius: 7px;
     font-weight: bold;
     margin-top: 10px;
+    transition: background-color 0.2s;
 }
 
 .carrito-link:hover {
-    background-color: #a61f1f;
+    background-color: #00695c;
 }
 
 .carrito-lista {
@@ -50,31 +55,39 @@
 }
 
 .carrito-card {
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 18px;
     background-color: white;
 }
 
 .carrito-card h2 {
-    color: #c62828;
+    color: #00897b;
     margin-top: 0;
 }
 
 .carrito-card p {
     margin: 8px 0;
+    color: #546e7a;
 }
 
 .carrito-resumen {
     margin-top: 30px;
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 18px;
     max-width: 500px;
-    background-color: #fff5f5;
+    background-color: #e0f2f1;
 }
 
 .carrito-resumen h2 {
-    color: #c62828;
+    color: #00897b;
     margin-top: 0;
+}
+
+.carrito-resumen-acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
 }

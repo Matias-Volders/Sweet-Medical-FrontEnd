@@ -6,7 +6,7 @@ export function CarritoProvider({ children }) {
     const [turnosSeleccionados, setTurnosSeleccionados] = useState([]);
 
     const agregarTurno = (turno) => {
-        const yaExiste = turnosSeleccionados.some((t) => t.id === turno.id);
+        const yaExiste = turnosSeleccionados.some((t) => t._id === turno._id)
 
         if (yaExiste) {
             return;
@@ -16,7 +16,7 @@ export function CarritoProvider({ children }) {
     };
 
     const eliminarTurno = (id) => {
-        const turnosFiltrados = turnosSeleccionados.filter((turno) => turno.id !== id);
+        const turnosFiltrados = turnosSeleccionados.filter((turno) => turno._id !== id)
         setTurnosSeleccionados(turnosFiltrados);
     };
 
@@ -25,7 +25,7 @@ export function CarritoProvider({ children }) {
     };
 
     const estaEnCarrito = (id) => {
-        return turnosSeleccionados.some((turno) => turno.id === id);
+        return turnosSeleccionados.some((turno) => turno._id === id)
     };
 
     return (
