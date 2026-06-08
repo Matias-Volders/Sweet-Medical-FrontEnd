@@ -1,5 +1,5 @@
 .paciente-buscar-page h1 {
-    color: #c62828;
+    color: #00897b;
     font-size: 32px;
 }
 
@@ -46,7 +46,7 @@
 
 .turno-card h3 {
     margin-top: 0;
-    color: #c62828;
+    color: #00897b;
 }
 
 .resultados-header {
@@ -57,14 +57,15 @@
 }
 
 .ver-carrito-link {
-    background-color: #c62828;
+    background-color: #00897b;
     color: white;
     text-decoration: none;
     padding: 10px 14px;
     border-radius: 7px;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 .ver-carrito-link:hover {
-    background-color: #a61f1f;
+    background-color: #00695c;
 }

@@ -1,0 +1,16 @@
+.form-group select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: white;
+    color: #1a1a2e;
+    cursor: pointer;
+    width: 100%;
+    transition: border-color 0.2s;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: #00897b;
+}
