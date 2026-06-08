@@ -1,38 +1,220 @@
 .home {
-    padding: 40px;
-    background-color: #ffffff;
-    color: #1a1a2e;
-    font-family: Arial, sans-serif;
-    border-radius: 12px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    min-height: 100vh;
+    background: #f5faf8;
+    color: #1f2933;
+    padding: 20px 7%;
 }
 
-.home h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
-    color: #00897b;
+.home-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
 }
 
-.home p {
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    max-width: 650px;
-    color: #546e7a;
-}
-
-.home a {
+.home-badge {
+    font-size: 30px;
     display: inline-block;
-    margin-right: 10px;
-    padding: 10px 16px;
-    background-color: #00897b;
+    background: #dff5ec;
+    color: #0f766e;
+    padding: 8px 14px;
+    border-radius: 1000px;
+    font-weight: 700;
+
+}
+
+.home-title {
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #12372a;
+}
+
+.home-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #52616b;
+    max-width: 680px;
+}
+
+.home-actions {
+    margin-top: 28px;
+}
+
+.home-login-button {
+    display: inline-block;
+    background: #16a085;
     color: white;
     text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: background-color 0.2s;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
 }
 
-.home a:hover {
-    background-color: #00695c;
+.home-login-button:hover {
+    background: #12836d;
+    transform: translateY(-2px);
+}
+
+.home-login-button.secondary {
+    margin-top: 16px;
+}
+
+.home-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 16px 40px rgba(15, 118, 110, 0.12);
+    border: 1px solid #e2f3ed;
+}
+
+.home-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.home-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #16a085;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.home-card-header h2 {
+    margin: 0;
+    color: #12372a;
+}
+
+.home-card-header p {
+    margin: 4px 0 0;
+    color: #6b7280;
+}
+
+.home-card-info p {
+    background: #f8faf9;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.home-section {
+    margin-top: 56px;
+}
+
+.home-section-title {
+    font-size: 30px;
+    color: #12372a;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.home-feature {
+    background: white;
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(15, 118, 110, 0.08);
+    border: 1px solid #e8f3ef;
+}
+
+.home-feature-icon {
+    font-size: 30px;
+}
+
+.home-feature h3 {
+    margin: 14px 0 10px;
+    color: #12372a;
+}
+
+.home-feature p {
+    color: #52616b;
+    line-height: 1.6;
+}
+
+.home-steps {
+    display: grid;
+    gap: 18px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.home-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #e8f3ef;
+}
+
+.home-step span {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #16a085;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.home-step h3 {
+    margin: 0 0 6px;
+    color: #12372a;
+}
+
+.home-step p {
+    margin: 0;
+    color: #52616b;
+}
+
+.home-cta {
+    margin-top: 64px;
+    text-align: center;
+    background: #12372a;
+    color: white;
+    border-radius: 28px;
+    padding: 42px 24px;
+}
+
+.home-cta h2 {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.home-cta p {
+    color: #d1fae5;
+    max-width: 640px;
+    margin: 0 auto 20px;
+}
+
+@media (max-width: 900px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .home-features {
+        grid-template-columns: 1fr;
+    }
+
+    .home-title {
+        font-size: 34px;
+    }
 }
