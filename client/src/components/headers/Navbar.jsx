@@ -13,9 +13,6 @@ const Navbar = () => {
 
     return (
         <nav className="navbar">
-            <Link to="/" className="navbar-logo">
-                Sweet Medical
-            </Link>
 
             <div className="navbar-links">
                 {!estaLogueado && (
