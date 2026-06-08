@@ -1,42 +1,24 @@
 .perfil-page {
     min-height: calc(100vh - 80px);
-    padding: 56px 7%;
+    padding: 28px 7% 56px;
     background:
-            radial-gradient(circle at top left, rgba(22, 160, 133, 0.14), transparent 32%),
+            radial-gradient(circle at top left, rgba(22, 160, 133, 0.12), transparent 30%),
             linear-gradient(180deg, #f7fffc 0%, #eef8f4 100%);
     color: #1f2933;
 }
 
 .perfil-header {
     max-width: 850px;
-    margin: 0 auto 34px;
+    margin: 0 auto 26px;
     text-align: center;
-}
-
-.perfil-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #dff5ec;
-    color: #087563;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 14px;
-    margin-bottom: 16px;
-    box-shadow: 0 6px 16px rgba(22, 160, 133, 0.12);
-}
-
-.perfil-badge.medico {
-    background: #e0f2fe;
-    color: #0369a1;
 }
 
 .perfil-header h1 {
     font-size: 42px;
     color: #0f2f26;
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     letter-spacing: -0.8px;
+    font-weight: 900;
 }
 
 .perfil-header p {
@@ -48,7 +30,7 @@
 .perfil-card {
     max-width: 980px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     border-radius: 30px;
     padding: 34px;
     box-shadow: 0 22px 55px rgba(15, 118, 110, 0.14);
@@ -149,10 +131,9 @@
     font-weight: 600;
 }
 
-/* Responsive */
 @media (max-width: 850px) {
     .perfil-page {
-        padding: 38px 5%;
+        padding: 24px 5% 42px;
     }
 
     .perfil-card {
@@ -189,7 +170,7 @@
 
 @media (max-width: 480px) {
     .perfil-page {
-        padding: 28px 4%;
+        padding: 20px 4% 36px;
     }
 
     .perfil-header h1 {

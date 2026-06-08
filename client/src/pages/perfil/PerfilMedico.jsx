@@ -42,7 +42,6 @@ function PerfilMedico({ usuario }) {
     return (
         <section className="perfil-page">
             <div className="perfil-header">
-                <span className="perfil-badge medico">Médico</span>
                 <h1>Mi perfil profesional</h1>
                 <p>Consultá la información principal de tu cuenta médica.</p>
             </div>

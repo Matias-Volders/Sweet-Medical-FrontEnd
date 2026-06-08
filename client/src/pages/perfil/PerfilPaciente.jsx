@@ -56,7 +56,6 @@ function PerfilPaciente({ usuario }) {
     return (
         <section className="perfil-page">
             <div className="perfil-header">
-                <span className="perfil-badge">Paciente</span>
                 <h1>Mi perfil</h1>
                 <p>Consultá la información principal de tu cuenta de paciente.</p>
             </div>
