@@ -27,6 +27,15 @@ export const AuthProvider = ({ children }) => {
         });
 
         const { token, usuario } = response.data;
+        if (usuario.rol === "PACIENTE") {
+            const pacientesRes = await apiClient.get("/pacientes", {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const paciente = pacientesRes.data.find(p => p.usuarioId?._id === usuario.id || p.usuarioId === usuario.id);
+            if (paciente) {
+                usuario.pacienteId = paciente._id;
+            }
+        }
 
         localStorage.setItem("token", token);
         localStorage.setItem("usuario", JSON.stringify(usuario));

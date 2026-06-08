@@ -1,6 +1,7 @@
 import { useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
+import { useAuth } from "../../../context/AuthContext";
 import useDebounce from "../../../hooks/useDebounce";
 import apiClient from "../../../api/apiClient";
 import "./PacienteBuscar.css";
@@ -25,10 +26,11 @@ function PacienteBuscar() {
     const debouncedSede = useDebounce(inputSede);
     const debouncedMedico = useDebounce(inputMedico);
     const debouncedFecha = useDebounce(inputFecha);
+    const { usuario } = useAuth();
 
     const buscarTurnos = async (params = {}, page = 1) => {
         const res = await apiClient.get('/turnos/buscar', {
-            params: { ...params, estado: 'DISPONIBLE', page, limit: 5 }
+            params: { ...params, pacienteId: usuario?.pacienteId || usuario?._id, estado: 'DISPONIBLE', page, limit: 5 }
         });
         setTurnosDisponibles(res.data.resultados);
         setTotalPaginas(res.data.totalPages);
