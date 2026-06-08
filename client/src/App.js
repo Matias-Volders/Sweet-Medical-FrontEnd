@@ -5,6 +5,7 @@ import Header from "./components/headers/Header";
 
 import Home from "./pages/home/Home";
 import Login from "./pages/login/Login";
+import Perfil from "./pages/perfil/Perfil";
 
 import PacienteHome from "./pages/paciente/home/PacienteHome";
 import PacienteBuscar from "./pages/paciente/buscar/PacienteBuscar";
@@ -41,7 +42,7 @@ function App() {
                     <Route path="/medico/historial" element={<MedicoHistorial />} />
 
                     <Route path="/carrito" element={<Carrito />} />
-
+                    <Route path="/perfil" element={<Perfil />} />
                     <Route path="/buscar" element={<Navigate to="/buscar-turnos" replace />} />
                     <Route path="/medicos" element={<Navigate to="/medico" replace />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
