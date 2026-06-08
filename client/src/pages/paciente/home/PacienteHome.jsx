@@ -36,6 +36,11 @@ function PacienteHome() {
                     <p>Consultá tus turnos anteriores.</p>
                 </Link>
 
+                <Link to="/servicios" className="paciente-card">
+                    <h2>Servicios</h2>
+                    <p>Ver especialidades y prácticas disponibles en la plataforma.</p>
+                </Link>
+
                 <Link to="/notificaciones" className="paciente-card">
                     <h2>Notificaciones</h2>
                     <p>Leé avisos importantes sobre tus turnos.</p>

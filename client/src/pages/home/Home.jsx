@@ -23,8 +23,8 @@ function Home() {
                             Buscar turnos
                         </Link>
 
-                        <Link to="/medicos" className="home-button home-button-secondary">
-                            Ver médicos
+                        <Link to="/servicios" className="home-button home-button-secondary">
+                            Ver servicios
                         </Link>
                     </div>
                 </div>
