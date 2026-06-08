@@ -13,80 +13,70 @@ function Home() {
                     </h1>
 
                     <p className="home-description">
-                        Buscá profesionales, consultá servicios disponibles, revisá la
-                        cobertura de tu obra social y preseleccioná los turnos que más se
-                        adapten a tus necesidades.
+                        Sweet Medical es una plataforma web para pacientes y médicos.
+                        Te ayudamos a consultar servicios disponibles, gestionar turnos,
+                        visualizar notificaciones y organizar la atención médica de forma
+                        clara, rápida y segura.
                     </p>
 
                     <div className="home-actions">
-                        <Link to="/buscar-turnos" className="home-button home-button-primary">
-                            Buscar turnos
-                        </Link>
-
-                        <Link to="/servicios" className="home-button home-button-secondary">
-                            Ver servicios
+                        <Link to="/login" className="home-login-button">
+                            Iniciar sesión
                         </Link>
                     </div>
                 </div>
 
                 <div className="home-card">
                     <div className="home-card-header">
-                        <span className="home-card-icon"></span>
+
                         <div>
-                            <h2>Próximo turno disponible</h2>
-                            <p>Consulta clínica general</p>
+                            <h2>Atencion medica organizada</h2>
+                            <p>Turnos, servicios y notificaciones en un solo lugar</p>
                         </div>
                     </div>
 
                     <div className="home-card-info">
                         <p>
-                            <strong>Médico:</strong> Dra. Laura Martínez
+                            <strong>Pacientes:</strong> buscá servicios y gestioná tus turnos.
                         </p>
                         <p>
-                            <strong>Fecha:</strong> Miércoles 12 de junio
+                            <strong>Médicos:</strong> administrá tu disponibilidad y atención.
                         </p>
                         <p>
-                            <strong>Horario:</strong> 10:30 hs
-                        </p>
-                        <p>
-                            <strong>Sede:</strong> Palermo
+                            <strong>Plataforma:</strong> simple, intuitiva y responsive.
                         </p>
                     </div>
-
-                    <Link to="/buscar" className="home-card-link">
-                        Ver disponibilidad
-                    </Link>
                 </div>
             </div>
 
             <div className="home-section">
-                <h2 className="home-section-title">¿Qué podés hacer?</h2>
+                <h2 className="home-section-title">¿Qué ofrece Sweet Medical?</h2>
 
                 <div className="home-features">
                     <article className="home-feature">
-                        <span className="home-feature-icon"></span>
-                        <h3>Buscar turnos</h3>
+                        <span className="home-feature-icon">🔎</span>
+                        <h3>Búsqueda de servicios</h3>
                         <p>
-                            Filtrá por médico, especialidad, sede, fecha y cobertura para
-                            encontrar el turno que necesitás.
+                            Consultá especialidades y prácticas médicas disponibles de forma
+                            clara y ordenada.
                         </p>
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon"></span>
-                        <h3>Preseleccionar</h3>
+                        <span className="home-feature-icon">🗓️</span>
+                        <h3>Gestión de turnos</h3>
                         <p>
-                            Agregá turnos a una preselección similar a un carrito y revisalos
-                            antes de avanzar.
+                            Los pacientes pueden visualizar sus turnos y los médicos pueden
+                            administrar su agenda.
                         </p>
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon"></span>
-                        <h3>Recibir avisos</h3>
+                        <span className="home-feature-icon">🔔</span>
+                        <h3>Notificaciones</h3>
                         <p>
-                            Visualizá mensajes de confirmación, errores y notificaciones
-                            importantes dentro de la plataforma.
+                            Recibí avisos importantes sobre turnos, cambios, confirmaciones y
+                            novedades.
                         </p>
                     </article>
                 </div>
@@ -99,38 +89,38 @@ function Home() {
                     <div className="home-step">
                         <span>1</span>
                         <div>
-                            <h3>Buscás un turno</h3>
-                            <p>Ingresás los filtros según la atención que necesitás.</p>
+                            <h3>Ingresás a la plataforma</h3>
+                            <p>Iniciás sesión con tu usuario de paciente o médico.</p>
                         </div>
                     </div>
 
                     <div className="home-step">
                         <span>2</span>
                         <div>
-                            <h3>Comparás opciones</h3>
-                            <p>Revisás horarios, sedes, médicos y costo estimado.</p>
+                            <h3>Accedés a tu panel</h3>
+                            <p>Según tu rol, vas a ver las funcionalidades correspondientes.</p>
                         </div>
                     </div>
 
                     <div className="home-step">
                         <span>3</span>
                         <div>
-                            <h3>Preseleccionás</h3>
-                            <p>Guardás los turnos elegidos en tu carrito temporal.</p>
+                            <h3>Gestionás tu atención</h3>
+                            <p>Consultás servicios, turnos, perfil y notificaciones.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div className="home-cta">
-                <h2>Empezá a buscar tu próximo turno</h2>
+                <h2>Unite a Sweet Medical</h2>
                 <p>
-                    Accedé a la búsqueda de turnos disponibles y encontrá la opción que
-                    mejor se adapte a vos.
+                    Accedé a una experiencia moderna para organizar la atención médica de
+                    pacientes y profesionales.
                 </p>
 
-                <Link to="/buscar" className="home-button home-button-primary">
-                    Ir a búsqueda de turnos
+                <Link to="/login" className="home-login-button secondary">
+                    Iniciar sesión
                 </Link>
             </div>
         </section>

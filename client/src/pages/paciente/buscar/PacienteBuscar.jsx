@@ -2,7 +2,7 @@ import { useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import useDebounce from "../../../hooks/useDebounce";
-import apiClient from "../../../utils/apiClient";
+import apiClient from "../../../api/apiClient";
 import "./PacienteBuscar.css";
 import Paginacion from "../../../components/paginacion/Paginacion";
 import Button from "../../../components/button/Button";
@@ -67,7 +67,7 @@ function PacienteBuscar() {
         if (inputPractica) {params.nombreServicio = inputPractica; params.tipoServicio = 'PRACTICA'; }
         if (inputSede) { params.sede = inputSede; }
         if (inputMedico) { params.medico = inputMedico; }
-        if (inputFecha) { params.fechaDesede = inputFecha; }
+        if (inputFecha) { params.fechaDesde = inputFecha; }
         buscarTurnos(params, 1);
     };
 
@@ -78,7 +78,7 @@ function PacienteBuscar() {
         if (inputPractica) {params.nombreServicio = inputPractica; params.tipoServicio = 'PRACTICA'; }
         if (inputSede) { params.sede = inputSede; }
         if (inputMedico) { params.medico = inputMedico; }
-        if (inputFecha) { params.fechaDesede = inputFecha; }
+        if (inputFecha) { params.fechaDesde = inputFecha; }
         buscarTurnos(params, page);
     }
 
@@ -119,13 +119,6 @@ function PacienteBuscar() {
                         placeholder="Nombre del médico"
                         value={inputMedico}
                         onChange={e => setMedico(e.target.value)}
-                    />
-                </div>
-
-                <div className="form-group">
-                    <label>Paciente</label>
-                    <input type="text"
-                           placeholder="Nombre del médico"
                     />
                 </div>
 
