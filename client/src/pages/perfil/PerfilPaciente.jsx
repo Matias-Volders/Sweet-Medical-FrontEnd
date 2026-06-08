@@ -31,6 +31,20 @@ function PerfilPaciente({ usuario }) {
         cargarPaciente();
     }, [usuario]);
 
+    const obtenerNombreObraSocial = () => {
+        if (paciente?.obraSocial?.nombre) return paciente.obraSocial.nombre;
+        if (paciente?.obraSocialId?.nombre) return paciente.obraSocialId.nombre;
+        if (paciente?.obraSocialNombre) return paciente.obraSocialNombre;
+        return "No informada";
+    };
+
+    const obtenerNombrePlan = () => {
+        if (paciente?.plan?.nombre) return paciente.plan.nombre;
+        if (paciente?.planId?.nombre) return paciente.planId.nombre;
+        if (paciente?.planNombre) return paciente.planNombre;
+        return "No informado";
+    };
+
     if (cargando) {
         return (
             <section className="perfil-page">
@@ -44,7 +58,7 @@ function PerfilPaciente({ usuario }) {
             <div className="perfil-header">
                 <span className="perfil-badge">Paciente</span>
                 <h1>Mi perfil</h1>
-                <p>Consultá la información asociada a tu cuenta de paciente.</p>
+                <p>Consultá la información principal de tu cuenta de paciente.</p>
             </div>
 
             {error && <div className="perfil-alert">{error}</div>}
@@ -64,11 +78,6 @@ function PerfilPaciente({ usuario }) {
                         </div>
 
                         <div className="perfil-field">
-                            <span>DNI</span>
-                            <strong>{paciente?.dni || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
                             <span>Usuario</span>
                             <strong>{paciente?.usuario || "No informado"}</strong>
                         </div>
@@ -79,33 +88,18 @@ function PerfilPaciente({ usuario }) {
                         </div>
 
                         <div className="perfil-field">
-                            <span>Rol</span>
-                            <strong>{usuario.rol}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>ID de paciente</span>
-                            <strong>{usuario.perfilId || "No asociado"}</strong>
+                            <span>DNI</span>
+                            <strong>{paciente?.dni || "No informado"}</strong>
                         </div>
 
                         <div className="perfil-field">
                             <span>Obra social</span>
-                            <strong>
-                                {paciente?.obraSocialId?.nombre ||
-                                    paciente?.obraSocial?.nombre ||
-                                    paciente?.obraSocialId ||
-                                    "No informada"}
-                            </strong>
+                            <strong>{obtenerNombreObraSocial()}</strong>
                         </div>
 
                         <div className="perfil-field">
                             <span>Plan</span>
-                            <strong>
-                                {paciente?.planId?.nombre ||
-                                    paciente?.plan?.nombre ||
-                                    paciente?.planId ||
-                                    "No informado"}
-                            </strong>
+                            <strong>{obtenerNombrePlan()}</strong>
                         </div>
                     </div>
                 </div>

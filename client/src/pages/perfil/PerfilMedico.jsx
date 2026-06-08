@@ -44,7 +44,7 @@ function PerfilMedico({ usuario }) {
             <div className="perfil-header">
                 <span className="perfil-badge medico">Médico</span>
                 <h1>Mi perfil profesional</h1>
-                <p>Consultá la información asociada a tu cuenta médica.</p>
+                <p>Consultá la información principal de tu cuenta médica.</p>
             </div>
 
             {error && <div className="perfil-alert">{error}</div>}
@@ -64,28 +64,18 @@ function PerfilMedico({ usuario }) {
                         </div>
 
                         <div className="perfil-field">
-                            <span>Matrícula</span>
-                            <strong>{medico?.matricula || "No informada"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
                             <span>Email</span>
                             <strong>{medico?.email || usuario.email || "No informado"}</strong>
                         </div>
 
                         <div className="perfil-field">
+                            <span>Matrícula</span>
+                            <strong>{medico?.matricula || "No informada"}</strong>
+                        </div>
+
+                        <div className="perfil-field">
                             <span>Rol</span>
                             <strong>{usuario.rol}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>ID de médico</span>
-                            <strong>{usuario.perfilId || "No asociado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>ID de usuario</span>
-                            <strong>{usuario.id || usuario._id || "No disponible"}</strong>
                         </div>
                     </div>
                 </div>
