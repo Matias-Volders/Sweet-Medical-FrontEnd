@@ -1,0 +1,134 @@
+.perfil-page {
+    min-height: calc(100vh - 80px);
+    padding: 48px 8%;
+    background: #f5faf8;
+    color: #1f2933;
+}
+
+.perfil-header {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.perfil-badge {
+    display: inline-block;
+    background: #dff5ec;
+    color: #0f766e;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.perfil-badge.medico {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.perfil-header h1 {
+    font-size: 36px;
+    color: #12372a;
+    margin-bottom: 10px;
+}
+
+.perfil-header p {
+    color: #52616b;
+    font-size: 17px;
+}
+
+.perfil-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 16px 40px rgba(15, 118, 110, 0.12);
+    border: 1px solid #e2f3ed;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.perfil-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #16a085;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.perfil-avatar.medico {
+    background: #0284c7;
+}
+
+.perfil-info {
+    width: 100%;
+}
+
+.perfil-info h2 {
+    margin: 0 0 22px;
+    color: #12372a;
+}
+
+.perfil-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.perfil-field {
+    background: #f8faf9;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #e8f3ef;
+}
+
+.perfil-field span {
+    display: block;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.perfil-field strong {
+    color: #1f2933;
+    word-break: break-word;
+}
+
+.perfil-alert {
+    max-width: 900px;
+    margin: 24px auto 0;
+    padding: 16px 18px;
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .perfil-page {
+        padding: 32px 5%;
+    }
+
+    .perfil-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .perfil-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-header h1 {
+        font-size: 30px;
+    }
+}
