@@ -161,36 +161,13 @@ function PacienteBuscar() {
                         <p><strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}</p>
                         <p><strong>Sede:</strong> {turno.sede}</p>
                         <p><strong>Costo estimado:</strong> ${turno.costo}</p>
-                        <h3>{turno.servicio}</h3>
 
-                        <p>
-                            <strong>Médico:</strong> {turno.medico}
-                        </p>
-
-                        <p>
-                            <strong>Fecha:</strong> {turno.fecha}
-                        </p>
-
-                        <p>
-                            <strong>Horario:</strong> {turno.horario}
-                        </p>
-
-                        <p>
-                            <strong>Sede:</strong> {turno.sede}
-                        </p>
-
-                        <p>
-                            <strong>Costo estimado:</strong> ${turno.costo}
-                        </p>
-
-                        <Button tipo="confirmar"
->>>>>>> 1dba79e6a52b916f303cae512cf96ec5a899b374
+                        <Button
+                            tipo="confirmar"
                             disabled={estaEnCarrito(turno.id)}
                             onClick={() => agregarTurno(turno)}
                         >
-                            {estaEnCarrito(turno.id)
-                                ? "Ya preseleccionado"
-                                : "Preseleccionar turno"}
+                            {estaEnCarrito(turno.id) ? "Ya preseleccionado" : "Preseleccionar turno"}
                         </Button>
                     </div>
                 ))}
