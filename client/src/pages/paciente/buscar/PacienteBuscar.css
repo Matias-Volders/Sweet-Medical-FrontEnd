@@ -4,7 +4,7 @@
 }
 
 .paciente-buscar-page p {
-    color: #333;
+    color: #546e7a;
 }
 
 .buscar-form {
@@ -14,39 +14,11 @@
     max-width: 500px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.form-group label {
-    font-weight: bold;
-}
-
-.form-group input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-}
-
 .resultados {
     margin-top: 35px;
     display: grid;
     gap: 18px;
     max-width: 700px;
-}
-
-.turno-card {
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 18px;
-    background-color: white;
-}
-
-.turno-card h3 {
-    margin-top: 0;
-    color: #00897b;
 }
 
 .resultados-header {

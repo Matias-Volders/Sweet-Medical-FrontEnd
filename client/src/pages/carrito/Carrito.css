@@ -54,23 +54,6 @@
     max-width: 750px;
 }
 
-.carrito-card {
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    padding: 18px;
-    background-color: white;
-}
-
-.carrito-card h2 {
-    color: #00897b;
-    margin-top: 0;
-}
-
-.carrito-card p {
-    margin: 8px 0;
-    color: #546e7a;
-}
-
 .carrito-resumen {
     margin-top: 30px;
     border: 1px solid #e0e0e0;
