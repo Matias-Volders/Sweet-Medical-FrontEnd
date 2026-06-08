@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext";
 import "./Carrito.css";
 import Button from "../../components/button/Button";
+import TurnoCard from "../../components/turnoCard/TurnoCard";
 
 function Carrito() {
     const { turnosSeleccionados, eliminarTurno, vaciarCarrito } = useCarrito();
@@ -26,36 +27,18 @@ function Carrito() {
                 <>
                     <div className="carrito-lista">
                         {turnosSeleccionados.map((turno) => (
-                            <div className="carrito-card" key={turno._id}>
-                                <h2>{turno.servicio?.nombre}</h2>
-
-                                <p>
-                                    <strong>Médico:</strong> {turno.profesional?.nombre}
-                                </p>
-
-                                <p>
-                                    <strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}
-                                </p>
-
-                                <p>
-                                    <strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}
-                                </p>
-
-                                <p>
-                                    <strong>Sede:</strong> {turno.sede}
-                                </p>
-
-                                <p>
-                                    <strong>Costo estimado:</strong> ${turno.costo}
-                                </p>
-
-                                <Button
-                                    tipo="cancelar"
-                                    onClick={() => eliminarTurno(turno._id)}
-                                >
-                                    Eliminar
-                                </Button>
-                            </div>
+                            <TurnoCard
+                                key={turno._id}
+                                turno={turno}
+                                accion={
+                                    <Button
+                                        tipo="cancelar"
+                                        onClick={() => eliminarTurno(turno._id)}
+                                    >
+                                        Eliminar
+                                    </Button>
+                                }
+                            />
                         ))}
                     </div>
 

@@ -4,27 +4,29 @@ import { useCarrito } from "../../../context/CarritoContext";
 import { useAuth } from "../../../context/AuthContext";
 import apiClient from "../../../api/apiClient";
 import "./PacienteBuscar.css";
+
 import Paginacion from "../../../components/paginacion/Paginacion";
 import Button from "../../../components/button/Button";
 import Popup from "../../../components/popup/Popup";
 import Select from "../../../components/select/Select";
+import TurnoCard from "../../../components/turnoCard/TurnoCard";
+import Input from "../../../components/input/Input";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
+    const { usuario } = useAuth();
 
-    // estados
     const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [inputTipoServicio, setTipoServicio] = useState('');
     const [inputNombreServicio, setNombreServicio] = useState('');
-    const [inputMedico, setMedico] = useState('')
+    const [inputMedico, setMedico] = useState('');
     const [medicos, setMedicos] = useState([]);
-    const [inputSede, setSede] = useState('')
-    const [inputFecha, setFecha] = useState('')
+    const [inputSede, setSede] = useState('');
+    const [inputFecha, setFecha] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [popupMensaje, setPopupMensaje] = useState('');
 
-    const { usuario } = useAuth();
     useEffect(() => {
         apiClient.get('/medicos').then(res => setMedicos(res.data));
     }, []);
@@ -40,7 +42,6 @@ function PacienteBuscar() {
 
     const manejarBusqueda = async (e) => {
         e.preventDefault();
-        const params = {};
 
         if (!inputTipoServicio || !inputNombreServicio) {
             setPopupMensaje('Seleccioná un tipo de servicio e ingresá un nombre para buscar.');
@@ -51,6 +52,8 @@ function PacienteBuscar() {
             setPopupMensaje('El nombre debe tener al menos 3 caracteres.');
             return;
         }
+
+        const params = {};
         params.tipoServicio = inputTipoServicio;
         params.nombreServicio = inputNombreServicio;
 
@@ -60,10 +63,10 @@ function PacienteBuscar() {
             params.fechaDesde = inputFecha + 'T00:00:00.000Z';
             params.fechaHasta = inputFecha + 'T23:59:59.999Z';
         }
+
         buscarTurnos(params, 1);
     };
 
-    // Handler de cambio de página
     const handlePageChange = (page) => {
         const params = {};
         if (inputTipoServicio && inputNombreServicio) {
@@ -77,7 +80,7 @@ function PacienteBuscar() {
             params.fechaHasta = inputFecha + 'T23:59:59.999Z';
         }
         buscarTurnos(params, page);
-    }
+    };
 
     return (
         <section className="paciente-buscar-page">
@@ -101,16 +104,13 @@ function PacienteBuscar() {
                     ]}
                 />
 
-                <div className="form-group">
-                    <label>Nombre</label>
-                    <input
-                        type="text"
-                        placeholder="Ej: Cardiología, Electrocardiograma..."
-                        value={inputNombreServicio}
-                        onChange={e => setNombreServicio(e.target.value)}
-                        disabled={!inputTipoServicio}
-                    />
-                </div>
+                <Input
+                    label="Nombre"
+                    placeholder="Ej: Cardiología, Electrocardiograma..."
+                    value={inputNombreServicio}
+                    onChange={e => setNombreServicio(e.target.value)}
+                    disabled={!inputTipoServicio}
+                />
 
                 <Select
                     label="Médico"
@@ -120,24 +120,19 @@ function PacienteBuscar() {
                     options={medicos.map(m => ({ value: m._id, label: m.nombre }))}
                 />
 
-                <div className="form-group">
-                    <label>Sede</label>
-                    <input
-                        type="text"
-                        placeholder="Ej: Palermo"
-                        value={inputSede}
-                        onChange={e => setSede(e.target.value)}
-                    />
-                </div>
+                <Input
+                    label="Sede"
+                    placeholder="Ej: Palermo"
+                    value={inputSede}
+                    onChange={e => setSede(e.target.value)}
+                />
 
-                <div className="form-group">
-                    <label>Fecha</label>
-                    <input
-                        type="date"
-                        value={inputFecha}
-                        onChange={e => setFecha(e.target.value)}
-                    />
-                </div>
+                <Input
+                    label="Fecha"
+                    type="date"
+                    value={inputFecha}
+                    onChange={e => setFecha(e.target.value)}
+                />
 
                 <Button tipo="confirmar">Buscar</Button>
             </form>
@@ -152,22 +147,19 @@ function PacienteBuscar() {
                     </div>
 
                     {turnosDisponibles.map((turno) => (
-                        <div className="turno-card" key={turno._id}>
-                            <h3>{turno.servicio?.nombre}</h3>
-                            <p><strong>Médico:</strong> {turno.profesional?.nombre}</p>
-                            <p><strong>Fecha:</strong> {new Date(turno.fechaHora).toLocaleDateString()}</p>
-                            <p><strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}</p>
-                            <p><strong>Sede:</strong> {turno.sede}</p>
-                            <p><strong>Costo estimado:</strong> ${turno.costo}</p>
-
-                            <Button
-                                tipo="confirmar"
-                                disabled={estaEnCarrito(turno._id)}
-                                onClick={() => agregarTurno(turno)}
-                            >
-                                {estaEnCarrito(turno._id) ? "Ya preseleccionado" : "Preseleccionar turno"}
-                            </Button>
-                        </div>
+                        <TurnoCard
+                            key={turno._id}
+                            turno={turno}
+                            accion={
+                                <Button
+                                    tipo="confirmar"
+                                    disabled={estaEnCarrito(turno._id)}
+                                    onClick={() => agregarTurno(turno)}
+                                >
+                                    {estaEnCarrito(turno._id) ? "Ya preseleccionado" : "Preseleccionar turno"}
+                                </Button>
+                            }
+                        />
                     ))}
 
                     <Paginacion
