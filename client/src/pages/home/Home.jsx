@@ -6,8 +6,6 @@ function Home() {
         <section className="home">
             <div className="home-hero">
                 <div className="home-hero-content">
-                    <span className="home-badge">Sweet Medical</span>
-
                     <h1 className="home-title">
                         Reservá tus turnos médicos de forma simple y rápida
                     </h1>
@@ -18,15 +16,7 @@ function Home() {
                         adapten a tus necesidades.
                     </p>
 
-                    <div className="home-actions">
-                        <Link to="/buscar-turnos" className="home-button home-button-primary">
-                            Buscar turnos
-                        </Link>
 
-                        <Link to="/servicios" className="home-button home-button-secondary">
-                            Ver servicios
-                        </Link>
-                    </div>
                 </div>
 
                 <div className="home-card">
@@ -53,9 +43,7 @@ function Home() {
                         </p>
                     </div>
 
-                    <Link to="/buscar" className="home-card-link">
-                        Ver disponibilidad
-                    </Link>
+
                 </div>
             </div>
 
@@ -129,9 +117,6 @@ function Home() {
                     mejor se adapte a vos.
                 </p>
 
-                <Link to="/buscar" className="home-button home-button-primary">
-                    Ir a búsqueda de turnos
-                </Link>
             </div>
         </section>
     );
