@@ -69,32 +69,11 @@
     margin-bottom: 12px;
 }
 
-.servicio-badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: inline-block;
-    margin-bottom: 12px;
-}
-
 .servicio-card p {
     margin: 6px 0;
     color: #546e7a;
     font-size: 14px;
     font-weight: bold;
-}
-
-.badge-especialidad {
-    background-color: #e0f2f1;
-    color: #00897b;
-}
-
-.badge-practica {
-    background-color: #e8f5e9;
-    color: #388e3c;
 }
 
 .servicio-card p {

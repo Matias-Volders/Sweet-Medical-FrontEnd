@@ -131,6 +131,41 @@
     font-weight: 600;
 }
 
+.perfil-servicios {
+    margin-top: 1.5rem;
+}
+
+.perfil-servicios h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: #444;
+}
+
+.perfil-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.perfil-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.perfil-badge-especialidad {
+    background-color: #e0f2f1;
+    color: #00695c;
+}
+
+.perfil-badge-practica {
+    background-color: #e8eaf6;
+    color: #3949ab;
+}
+
+
+
 @media (max-width: 850px) {
     .perfil-page {
         padding: 24px 5% 42px;

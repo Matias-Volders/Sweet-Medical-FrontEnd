@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import apiClient from '../../api/apiClient';
-import './VerServicios.css'
+import './VerServicios.css';
 import Paginacion from "../../components/paginacion/Paginacion";
 import Button from "../../components/button/Button";
+import ServicioBadge from "../../components/badge/ServicioBadge";
 
 function VerServicios() {
     const [especialidades, setEspecialidades] = useState([]);
@@ -12,7 +13,7 @@ function VerServicios() {
     const [currentPage, setCurrentPage] = useState(1);
     const [servicioSeleccionado, setServicioSeleccionado] = useState(null);
 
-    const ITEMS_POR_PAGINA=4;
+    const ITEMS_POR_PAGINA = 4;
 
     const todosServicios = [...especialidades, ...practicas].filter(s => s.activo);
     const filtrar = (servicios) =>
@@ -23,7 +24,6 @@ function VerServicios() {
         currentPage * ITEMS_POR_PAGINA
     );
     const totalPaginas = Math.ceil(serviciosFiltrados.length / ITEMS_POR_PAGINA);
-
 
     useEffect(() => {
         apiClient.get('/servicios?tipo=ESPECIALIDAD').then(r => setEspecialidades(r.data));
@@ -42,25 +42,25 @@ function VerServicios() {
     return (
         <section className="servicio-page">
             <h1>Servicios Disponibles</h1>
+
             <div className="servicio-buscador">
                 <div className="servicio-buscador-wrapper">
                     <span className="servicio-buscador-icon">🔍</span>
                     <input
                         type="text"
                         placeholder="Buscar servicio..."
-                        value = { busqueda }
+                        value={busqueda}
                         onChange={e => { setBusqueda(e.target.value); setCurrentPage(1); }}
                     />
                 </div>
             </div>
+
             <div className="servicio-grid">
                 {serviciosPaginados.map(servicio => (
                     <div className="servicio-card" key={servicio._id}>
                         <div className="servicio-card-header">
                             <h3>{servicio.nombre}</h3>
-                            <span className={`servicio-badge ${servicio.tipo === 'ESPECIALIDAD' ? 'badge-especialidad' : 'badge-practica'}`}>
-                                {servicio.tipo}
-                            </span>
+                            <ServicioBadge tipo={servicio.tipo} nombre={servicio.tipo} />
                         </div>
                         <p>Duración: {servicio.duracionMinutos} min</p>
                         <p>Precio: ${servicio.precioBase}</p>
@@ -69,8 +69,8 @@ function VerServicios() {
                         </Button>
                     </div>
                 ))}
-
             </div>
+
             <Paginacion
                 currentPage={currentPage}
                 totalPaginas={totalPaginas}
@@ -82,14 +82,12 @@ function VerServicios() {
                     <div className="modal" onClick={e => e.stopPropagation()}>
                         <div className="modal-header">
                             <h3>{servicioSeleccionado.nombre}</h3>
-                            <span className={`servicio-badge ${servicioSeleccionado.tipo === 'ESPECIALIDAD' ? 'badge-especialidad' : 'badge-practica'}`}>
-                                    {servicioSeleccionado.tipo}
-                            </span>
+                            <ServicioBadge tipo={servicioSeleccionado.tipo} nombre={servicioSeleccionado.tipo} />
                         </div>
                         <p className="modal-subtitulo">Médicos disponibles</p>
                         {(medicoPorServicio[servicioSeleccionado._id] || []).length === 0 ? (
                             <p className="modal-sin-medicos">Sin médicos asignados</p>
-                        ): (
+                        ) : (
                             <ul className="modal-medicos">
                                 {(medicoPorServicio[servicioSeleccionado._id] || []).map(medico => (
                                     <li key={medico._id}>
@@ -108,7 +106,7 @@ function VerServicios() {
                 </div>
             )}
         </section>
-    )
+    );
 }
 
 export default VerServicios;
