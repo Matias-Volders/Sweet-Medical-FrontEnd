@@ -131,6 +131,22 @@
     font-weight: 600;
 }
 
+.perfil-servicios {
+    margin-top: 1.5rem;
+}
+
+.perfil-servicios h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: #444;
+}
+
+.perfil-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 @media (max-width: 850px) {
     .perfil-page {
         padding: 24px 5% 42px;
