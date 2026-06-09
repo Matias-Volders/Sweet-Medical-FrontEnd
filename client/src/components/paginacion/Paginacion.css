@@ -18,14 +18,14 @@
 }
 
 .paginacion button:hover {
-    border-color: #00897b;
-    color: #00897b;
+    border-color: #00574f;
+    color: #00574f;
 }
 
 .paginacion button.active {
-    background-color: #00897b;
+    background-color: #00574f;
     color: #fff;
-    border-color: #00897b;
+    border-color: #00574f;
 }
 
 .paginacion button:disabled {
