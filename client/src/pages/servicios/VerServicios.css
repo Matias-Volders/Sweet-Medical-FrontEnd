@@ -76,6 +76,15 @@
     border-radius: 20px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.servicio-card p {
+    margin: 6px 0;
+    color: #546e7a;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 .badge-especialidad {
@@ -108,6 +117,8 @@
 }
 
 .servicio-card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 22px;
@@ -115,6 +126,11 @@
     color: #1a1a2e;
     background-color: #fff;
     transition: 0.2s;
+}
+
+.servicio-card .app-button {
+    align-self: flex-end;
+    margin-top: auto;
 }
 
 .servicio-card ul {
@@ -141,6 +157,98 @@
     gap: 10px;
     max-width: 420px;
     margin-bottom: 30px;
+}
+
+.servicio-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.servicio-card ul li::before {
+    content: "• ";
+    color: #00897b;
+}
+
+/* MODAL */
+.modal-overlay {
+       position: fixed;
+       inset: 0;
+       background: rgba(0, 0, 0, 0.4);
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       z-index: 100;
+   }
+
+.modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    min-width: 300px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal h3 {
+    color: #00897b;
+    margin-top: 0;
+}
+
+.modal ul {
+    padding-left: 18px;
+    margin-bottom: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #00897b;
+}
+
+.modal-subtitulo {
+    font-size: 13px;
+    color: #546e7a;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.modal-sin-medicos {
+    color: #90a4ae;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.modal-medicos {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.modal-medicos li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.modal-matricula {
+    color: #90a4ae;
+    font-size: 13px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
 }
 
 @media (max-width: 850px) {
