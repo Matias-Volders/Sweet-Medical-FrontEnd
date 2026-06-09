@@ -1,0 +1,52 @@
+.notification-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.notification-card-noLeida {
+    border-left: 5px solid #00897b;
+}
+
+.notification-card-leida {
+    opacity: 0.85;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.notification-type {
+    font-weight: bold;
+    color: #00897b;
+    text-transform: capitalize;
+}
+
+.notification-badge {
+    background-color: #00897b;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+.notification-message {
+    margin: 0;
+    line-height: 1.5;
+    color: #1a1a2e;
+}
+
+.notification-footer {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: #546e7a;
+}
