@@ -69,9 +69,9 @@ const Login = () => {
 
                     {error && <p className="login-error">{error}</p>}
 
-                    <button type="submit" disabled={cargando}>
+                    <Button tipo="confirmar" disabled={cargando}>
                         {cargando ? "Ingresando..." : "Ingresar"}
-                    </button>
+                    </Button>
                 </form>
             </section>
         </main>
