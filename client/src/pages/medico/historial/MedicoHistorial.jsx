@@ -1,7 +1,11 @@
 import "../Medico.css";
 import Button from "../../../components/button/Button";
+import Input from "../../../components/input/Input";
+import { useState } from "react";
 
 function MedicoHistorial() {
+    const [inputBusqueda, setBusqueda] = useState("");
+
     return (
         <section className="medico-page">
             <h1>Historial de paciente</h1>
@@ -11,8 +15,12 @@ function MedicoHistorial() {
             </p>
 
             <form className="medico-form">
-                <label>Buscar paciente</label>
-                <input type="text" placeholder="Nombre, apellido o DNI" />
+                <Input
+                    label="Buscar paciente"
+                    placeholder="Nombre, apellido o DNI"
+                    value={inputBusqueda}
+                    onChange={e => setBusqueda(e.target.value)}
+                />
 
                 <Button tipo="confirmar" >Buscar historial</Button>
             </form>

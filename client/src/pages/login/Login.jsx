@@ -1,5 +1,6 @@
 import "./Login.css";
 import Button from "../../components/button/Button";
+import Input from "../../components/input/Input";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -44,27 +45,21 @@ const Login = () => {
                 <h1>Iniciar sesión</h1>
 
                 <form onSubmit={handleSubmit} className="login-form">
-                    <label>
-                        Email
-                        <input
-                            type="email"
-                            value={email}
-                            placeholder="ejemplo@mail.com"
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
-                    </label>
+                    <Input
+                        label="Email"
+                        type="email"
+                        value={email}
+                        placeholder="ejemplo@mail.com"
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
 
-                    <label>
-                        Contraseña
-                        <input
-                            type="password"
-                            value={password}
-                            placeholder="Ingresá tu contraseña"
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
-                    </label>
+                    <Input
+                        label="Contraseña"
+                        type="password"
+                        value={password}
+                        placeholder="Ingresá tu contraseña"
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
 
                     {error && <p className="login-error">{error}</p>}
 
