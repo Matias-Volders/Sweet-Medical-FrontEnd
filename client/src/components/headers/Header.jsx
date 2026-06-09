@@ -16,12 +16,12 @@ function Header() {
         <header className="header">
             <div className="header-container">
                 <div className="header-logo">
+                    <Link to={obtenerRutaHome()} className="header-logo">
                     <img src="/logo.png" alt="Sweet Medical logo" className="header-logo-icon" />
                     <div>
-                        <Link to={obtenerRutaHome()} className="header-logo">
                             Sweet Medical
-                        </Link>
                     </div>
+                    </Link>
                 </div>
 
                 <Navbar />
