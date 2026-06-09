@@ -6,6 +6,11 @@ function VerServicios() {
     const [especialidades, setEspecialidades] = useState([]);
     const [practicas, setPracticas] = useState([]);
     const [medicoPorServicio, setMedicoPorServicio] = useState({});
+    const [busqueda, setBusqueda] = useState('');
+    const filtrar = (servicios) =>
+        servicios.filter(s => s.nombre.toLowerCase().includes(busqueda.toLowerCase()));
+    const todosServicios = [...especialidades, ...practicas].filter(s => s.activo);
+
 
     useEffect(() => {
         apiClient.get('/servicios?tipo=ESPECIALIDAD').then(r => setEspecialidades(r.data));
@@ -22,10 +27,16 @@ function VerServicios() {
     }, [especialidades, practicas]);
 
     const renderColumna = (servicios) => (
-        servicios.map(servicio => (
+        filtrar(todosServicios).map(servicio => (
             <div className="servicio-card" key={servicio._id}>
-                <h3>{servicio.nombre}</h3>
-                <p>{servicio.duracionMinutos} min - ${servicio.precioBase}</p>
+                <div className="servicio-header">
+                    <h3>{servicio.nombre}</h3>
+                    <span className={`servicio-badge ${servicio.tipo === 'ESPECIALIDAD' ? 'badge-especialidad' : 'badge-practica'}`}>
+                        {servicio.tipo}
+                    </span>
+                </div>
+                <p>⏱ {servicio.duracionMinutos} min</p>
+                <p>💲 {servicio.precioBase}</p>
                 <ul>
                     {(medicoPorServicio[servicio._id] || []).map(medico => (
                         <li key={medico._id}>{medico.nombre}</li>
@@ -38,19 +49,21 @@ function VerServicios() {
     return (
         <section className="servicio-page">
             <h1>Servicios Disponibles</h1>
+            <div className="servicio-buscador">
+                <div className="servicio-buscador-wrapper">
+                    <span className="servicio-buscador-icon">🔍</span>
+                    <input
+                        type="text"
+                        placeholder="Buscar servicio..."
+                        value = { busqueda }
+                        onChange = { e => setBusqueda(e.target.value )}
+                    />
+                </div>
+            </div>
             <div className="servicio-description">
-                <div>
-                    <h2>Especialidades</h2>
                     <div className="servicio-grid">
                         {renderColumna(especialidades)}
                     </div>
-                </div>
-                <div>
-                    <h2>Prácticas</h2>
-                    <div className="servicio-grid">
-                        {renderColumna(practicas)}
-                    </div>
-                </div>
             </div>
         </section>
     )
