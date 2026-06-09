@@ -38,6 +38,23 @@
     color: #b2dfdb;
 }
 
+.header-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.header-logo:visited {
+    color: white;
+}
+
+.header-logo:hover {
+    color: white;
+    text-decoration: none;
+}
+
 @media (max-width: 800px) {
     .header-container {
         flex-direction: column;
