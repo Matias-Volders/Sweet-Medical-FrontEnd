@@ -1,18 +1,22 @@
 import "../Medico.css";
 import Button from "../../../components/button/Button";
+import Input from "../../../components/input/Input";
+import { useState } from "react";
 
 function MedicoHistorial() {
+    const [inputBusqueda, setBusqueda] = useState("");
+
     return (
         <section className="medico-page">
             <h1>Historial de paciente</h1>
 
-            <p className="medico-description">
-                Desde esta pantalla el médico puede buscar un paciente y consultar sus turnos anteriores.
-            </p>
-
             <form className="medico-form">
-                <label>Buscar paciente</label>
-                <input type="text" placeholder="Nombre, apellido o DNI" />
+                <Input
+                    label="Buscar paciente"
+                    placeholder="Nombre, apellido o DNI"
+                    value={inputBusqueda}
+                    onChange={e => setBusqueda(e.target.value)}
+                />
 
                 <Button tipo="confirmar" >Buscar historial</Button>
             </form>

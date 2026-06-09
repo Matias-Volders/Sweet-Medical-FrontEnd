@@ -1,33 +1,51 @@
 import "../Medico.css";
 import Button from "../../../components/button/Button";
+import Input from "../../../components/input/Input";
+import Select from "../../../components/select/Select";
+import { useState } from "react";
 
 function MedicoDisponibilidad() {
+    const [inputDia, setDia] = useState("");
+    const [inputDesde, setDesde] = useState("");
+    const [inputHasta, setHasta] = useState("");
+    const [inputSede, setSede] = useState("");
+
     return (
         <section className="medico-page">
             <h1>Disponibilidad médica</h1>
-
-            <p className="medico-description">
-                Acá el médico puede consultar los días y horarios en los que atiende.
-            </p>
-
+            
             <form className="medico-form">
-                <label>Día de atención</label>
-                <select>
-                    <option>Lunes</option>
-                    <option>Martes</option>
-                    <option>Miércoles</option>
-                    <option>Jueves</option>
-                    <option>Viernes</option>
-                </select>
+                <Select
+                    label="Día de atención"
+                    value={inputDia}
+                    onChange={e => setDia(e.target.value)}
+                    options={[
+                        { value: "LUNES", label: "Lunes" },
+                        { value: "MARTES", label: "Martes" },
+                        { value: "MIERCOLES", label: "Miércoles" },
+                        { value: "JUEVES", label: "Jueves" },
+                        { value: "VIERNES", label: "Viernes" },
+                    ]}
+                />
 
-                <label>Hora desde</label>
-                <input type="time" />
-
-                <label>Hora hasta</label>
-                <input type="time" />
-
-                <label>Sede</label>
-                <input type="text" placeholder="Ej: Palermo" />
+                <Input
+                    label="Hora desde" 
+                    type="time" 
+                    value={inputDesde} 
+                    onChange={e => setDesde(e.target.value)} 
+                />
+                <Input 
+                    label="Hora hasta" 
+                    type="time" 
+                    value={inputHasta} 
+                    onChange={e => setHasta(e.target.value)} 
+                />
+                <Input 
+                    label="Sede" 
+                    placeholder="Ej: Palermo" 
+                    value={inputSede} 
+                    onChange={e => setSede(e.target.value)} 
+                />
 
                 <Button tipo="confirmar">Guardar disponibilidad</Button>
             </form>

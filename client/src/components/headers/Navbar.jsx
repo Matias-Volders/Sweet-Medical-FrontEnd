@@ -17,14 +17,13 @@ const Navbar = () => {
             <div className="navbar-links">
                 {!estaLogueado && (
                     <>
-                        <Link to="/">Inicio</Link>
                         <Link to="/login">Login</Link>
                     </>
                 )}
 
                 {estaLogueado && esPaciente && (
                     <>
-                        <Link to="/paciente">Inicio paciente</Link>
+
                         <Link to="/buscar-turnos">Buscar turnos</Link>
                         <Link to="/paciente/turnos">Mis turnos</Link>
                         <Link to="/paciente/historial">Historial</Link>
@@ -36,7 +35,7 @@ const Navbar = () => {
 
                 {estaLogueado && esMedico && (
                     <>
-                        <Link to="/medico">Inicio médico</Link>
+
                         <Link to="/medico/turnos">Mis turnos</Link>
                         <Link to="/medico/disponibilidad">Disponibilidad</Link>
                         <Link to="/servicios">Servicios</Link>

@@ -1,4 +1,5 @@
 import "./Popup.css";
+import Button from "../button/Button";
 
 const Popup = ({ mensaje, onClose }) => {
     if (!mensaje) return null;
@@ -7,7 +8,7 @@ const Popup = ({ mensaje, onClose }) => {
         <div className="popup-overlay">
             <div className="popup-contenido">
                 <p>{mensaje}</p>
-                <button onClick={onClose}>Cerrar</button>
+                <Button onClick={onClose}>Cerrar</Button>
             </div>
         </div>
     );

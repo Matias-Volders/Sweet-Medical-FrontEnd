@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import apiClient from "../../api/apiClient";
 import "./Perfil.css";
+import PerfilField from "../../components/perfil/PerfilField";
 
 function PerfilPaciente({ usuario }) {
     const [paciente, setPaciente] = useState(null);
@@ -71,35 +72,12 @@ function PerfilPaciente({ usuario }) {
                     <h2>Datos del paciente</h2>
 
                     <div className="perfil-grid">
-                        <div className="perfil-field">
-                            <span>Nombre</span>
-                            <strong>{paciente?.nombre || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Usuario</span>
-                            <strong>{paciente?.usuario || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Email</span>
-                            <strong>{paciente?.email || usuario.email || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>DNI</span>
-                            <strong>{paciente?.dni || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Obra social</span>
-                            <strong>{obtenerNombreObraSocial()}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Plan</span>
-                            <strong>{obtenerNombrePlan()}</strong>
-                        </div>
+                        <PerfilField label="Nombre" valor={paciente?.nombre} />
+                        <PerfilField label="Usuario" valor={paciente?.usuario} />
+                        <PerfilField label="Email" valor={paciente?.email || usuario.email} />
+                        <PerfilField label="DNI" valor={paciente?.dni} />
+                        <PerfilField label="Obra social" valor={obtenerNombreObraSocial()} />
+                        <PerfilField label="Plan" valor={obtenerNombrePlan()} />
                     </div>
                 </div>
             </div>

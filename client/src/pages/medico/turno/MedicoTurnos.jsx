@@ -6,10 +6,6 @@ function MedicoTurnos() {
         <section className="medico-page">
             <h1>Mis turnos</h1>
 
-            <p className="medico-description">
-                Acá el médico puede ver sus próximos turnos y realizar acciones sobre ellos.
-            </p>
-
             <div className="turnos-lista">
                 <div className="turno-medico-card">
                     <h2>Consulta clínica</h2>

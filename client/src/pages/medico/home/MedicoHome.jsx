@@ -1,51 +1,33 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
+import apiClient from "../../../api/apiClient";
+import DashboardGrid from "../../../components/dashboard/DashboardGrid";
 import "../Medico.css";
+
+const ITEMS_MEDICO = [
+    { to: "/medico/turnos",         titulo: "Mis turnos",            descripcion: "Revisá tus próximos turnos, marcalos como realizados o cancelalos." },
+    { to: "/medico/disponibilidad", titulo: "Disponibilidad",        descripcion: "Definí los días, horarios y sedes en los que atendés." },
+    { to: "/servicios",             titulo: "Mis Servicios",             descripcion: "Administrá las especialidades y prácticas que ofrecés." },
+    { to: "/medico/historial",      titulo: "Historial de paciente", descripcion: "Buscá un paciente y revisá el historial completo de sus turnos." },
+    { to: "/notificaciones",        titulo: "Notificaciones",        descripcion: "Revisá avisos sobre nuevas reservas, cancelaciones y cambios de fecha." },
+    { to: "/perfil",                titulo: "Perfil",                descripcion: "Consultá tus datos profesionales." },
+];
 
 function MedicoHome() {
     const { usuario } = useAuth();
+    const [nombre, setNombre] = useState("");
+
+    useEffect(() => {
+        if (!usuario?.perfilId) return;
+        apiClient.get(`/medicos/${usuario.perfilId}`)
+            .then(res => setNombre(res.data.nombre))
+            .catch(() => {});
+    }, [usuario]);
 
     return (
         <section className="medico-page">
-            <h1>Panel del médico</h1>
-
-            <p className="medico-description">
-                {usuario?.email
-                    ? `Sesión iniciada como ${usuario.email}. Desde acá podés administrar turnos, disponibilidad y servicios.`
-                    : "Desde este panel el médico puede consultar sus turnos, administrar su disponibilidad y revisar historiales de pacientes."}
-            </p>
-
-            <div className="medico-grid">
-                <Link to="/medico/turnos" className="medico-card">
-                    <h2>Mis turnos</h2>
-                    <p>Ver turnos asignados, cancelarlos o marcarlos como realizados.</p>
-                </Link>
-
-                <Link to="/medico/disponibilidad" className="medico-card">
-                    <h2>Disponibilidad</h2>
-                    <p>Consultar y administrar días, horarios y sedes de atención.</p>
-                </Link>
-
-                <Link to="/servicios" className="medico-card">
-                    <h2>Servicios</h2>
-                    <p>Ver especialidades y prácticas disponibles en la plataforma.</p>
-                </Link>
-
-                <Link to="/medico/historial" className="medico-card">
-                    <h2>Historial de paciente</h2>
-                    <p>Consultar el historial de turnos de un paciente.</p>
-                </Link>
-
-                <Link to="/notificaciones" className="medico-card">
-                    <h2>Notificaciones</h2>
-                    <p>Revisar avisos sobre solicitudes, cambios y cancelaciones.</p>
-                </Link>
-
-                <Link to="/perfil" className="medico-card">
-                    <h2>Perfil</h2>
-                    <p>Visualizar datos de usuario y profesional.</p>
-                </Link>
-            </div>
+            <h1>¡Hola, {nombre || usuario?.email}!</h1>
+            <DashboardGrid items={ITEMS_MEDICO} />
         </section>
     );
 }
