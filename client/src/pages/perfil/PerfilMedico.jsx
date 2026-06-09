@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import apiClient from "../../api/apiClient";
 import "./Perfil.css";
+import PerfilField from "../../components/perfil/PerfilField";
 
 function PerfilMedico({ usuario }) {
     const [medico, setMedico] = useState(null);
@@ -57,25 +58,10 @@ function PerfilMedico({ usuario }) {
                     <h2>Datos del médico</h2>
 
                     <div className="perfil-grid">
-                        <div className="perfil-field">
-                            <span>Nombre</span>
-                            <strong>{medico?.nombre || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Email</span>
-                            <strong>{medico?.email || usuario.email || "No informado"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Matrícula</span>
-                            <strong>{medico?.matricula || "No informada"}</strong>
-                        </div>
-
-                        <div className="perfil-field">
-                            <span>Rol</span>
-                            <strong>{usuario.rol}</strong>
-                        </div>
+                        <PerfilField label="Nombre" valor={medico?.nombre} />
+                        <PerfilField label="Email" valor={medico?.email || usuario.email} />
+                        <PerfilField label="Matrícula" valor={medico?.matricula} />
+                        <PerfilField label="Rol" valor={usuario.rol} />
                     </div>
                 </div>
             </div>
