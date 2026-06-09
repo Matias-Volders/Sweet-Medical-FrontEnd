@@ -17,7 +17,7 @@
     font-size: 30px;
     display: inline-block;
     background: #dff5ec;
-    color: #0f766e;
+    color: #0a4f49;
     padding: 8px 14px;
     border-radius: 1000px;
     font-weight: 700;
@@ -34,7 +34,7 @@
 .home-description {
     font-size: 18px;
     line-height: 1.7;
-    color: #52616b;
+    color: #3d4e57;
     max-width: 680px;
 }
 
@@ -44,7 +44,7 @@
 
 .home-login-button {
     display: inline-block;
-    background: #16a085;
+    background:  #0a5c4a;
     color: white;
     text-decoration: none;
     padding: 14px 24px;
@@ -54,7 +54,7 @@
 }
 
 .home-login-button:hover {
-    background: #12836d;
+    background: #073d31;
     transform: translateY(-2px);
 }
 
@@ -167,7 +167,7 @@
     min-width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #16a085;
+    background: #0a5c4a;
     color: white;
     display: flex;
     align-items: center;
