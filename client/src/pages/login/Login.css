@@ -49,3 +49,14 @@
     outline: none;
     border-color: #00897b;
 }
+
+.login-error {
+    background-color: #fee2e2;
+    color: #b71c1c;
+    border: 1px solid #e53935;
+    border-left: 4px solid #e53935;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin: 0;
+}

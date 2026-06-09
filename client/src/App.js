@@ -19,6 +19,8 @@ import MedicoHistorial from "./pages/medico/historial/MedicoHistorial";
 
 import Carrito from "./pages/carrito/Carrito";
 
+import Notificaciones from "./pages/notificaciones/Notificaciones";
+
 import VerServicios from "./pages/servicios/VerServicios";
 
 function App() {
@@ -45,6 +47,7 @@ function App() {
                     <Route path="/perfil" element={<Perfil />} />
                     <Route path="/buscar" element={<Navigate to="/buscar-turnos" replace />} />
                     <Route path="/medicos" element={<Navigate to="/medico" replace />} />
+                    <Route path= "/notificaciones" element={<Notificaciones />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
 
                     <Route path="/servicios" element={<VerServicios to="/" replace />} />

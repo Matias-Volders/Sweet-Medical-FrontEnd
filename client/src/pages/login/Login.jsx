@@ -42,7 +42,6 @@ const Login = () => {
         <main className="login-page">
             <section className="login-card">
                 <h1>Iniciar sesión</h1>
-                <p>Ingresá con tu cuenta para acceder a Sweet Medical.</p>
 
                 <form onSubmit={handleSubmit} className="login-form">
                     <label>
