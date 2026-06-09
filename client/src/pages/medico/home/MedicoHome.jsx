@@ -9,12 +9,6 @@ function MedicoHome() {
         <section className="medico-page">
             <h1>Panel del médico</h1>
 
-            <p className="medico-description">
-                {usuario?.email
-                    ? `Sesión iniciada como ${usuario.email}. Desde acá podés administrar turnos, disponibilidad y servicios.`
-                    : "Desde este panel el médico puede consultar sus turnos, administrar su disponibilidad y revisar historiales de pacientes."}
-            </p>
-
             <div className="medico-grid">
                 <Link to="/medico/turnos" className="medico-card">
                     <h2>Mis turnos</h2>

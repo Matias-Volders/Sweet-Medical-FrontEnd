@@ -7,13 +7,7 @@ function PacienteHome() {
 
     return (
         <section className="paciente-page">
-            <h1>Panel del paciente</h1>
-
-            <p className="paciente-description">
-                {usuario?.email
-                    ? `Sesión iniciada como ${usuario.email}. Desde acá podés buscar turnos, revisar tus preselecciones y consultar tu historial.`
-                    : "Desde este panel podés buscar turnos disponibles, revisar tus turnos reservados y consultar tu historial de atenciones."}
-            </p>
+            <h1>Panel del paciente  (poner espacio abajito)</h1>
 
             <div className="paciente-grid">
                 <Link to="/buscar-turnos" className="paciente-card">
