@@ -50,7 +50,7 @@ function App() {
                     <Route path= "/notificaciones" element={<Notificaciones />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
 
-                    <Route path="/servicios" element={<VerServicios to="/" replace />} />
+                    <Route path="/servicios" element={<VerServicios />} />
                 </Routes>
             </main>
         </div>

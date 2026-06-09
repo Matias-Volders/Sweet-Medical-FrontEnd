@@ -31,9 +31,27 @@ export const AuthProvider = ({ children }) => {
             const pacientesRes = await apiClient.get("/pacientes", {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            const paciente = pacientesRes.data.find(p => p.usuarioId?._id === usuario.id || p.usuarioId === usuario.id);
+            const paciente = pacientesRes.data.find(
+                p => p.usuarioId?._id === usuario.id || p.usuarioId === usuario.id
+            );
             if (paciente) {
                 usuario.pacienteId = paciente._id;
+                usuario.perfilId = paciente._id;
+            }
+        }
+
+        if (usuario.rol === "MEDICO") {
+            const medicosRes = await apiClient.get("/medicos", {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+
+            const medico = medicosRes.data.find(
+                m => m.usuarioId?._id === usuario.id || m.usuarioId === usuario.id
+            );
+
+            if (medico) {
+                usuario.medicoId = medico._id;
+                usuario.perfilId = medico._id;
             }
         }
 
