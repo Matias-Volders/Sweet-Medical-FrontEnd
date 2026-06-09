@@ -13,7 +13,7 @@ function VerServicios() {
     const [currentPage, setCurrentPage] = useState(1);
     const [servicioSeleccionado, setServicioSeleccionado] = useState(null);
 
-    const ITEMS_POR_PAGINA = 4;
+    const ITEMS_POR_PAGINA = 6;
 
     const todosServicios = [...especialidades, ...practicas].filter(s => s.activo);
     const filtrar = (servicios) =>
