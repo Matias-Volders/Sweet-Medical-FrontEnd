@@ -1,50 +1,34 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
+import apiClient from "../../../api/apiClient";
+import DashboardGrid from "../../../components/dashboard/DashboardGrid";
 import "../Paciente.css";
+
+const ITEMS_PACIENTE = [
+    { to: "/buscar-turnos",      titulo: "Buscar turnos",     descripcion: "Buscá turnos disponibles filtrando por especialidad, práctica, médico y sede." },
+    { to: "/carrito",            titulo: "Carrito de turnos", descripcion: "Revisá los turnos que preseleccionaste antes de confirmar tu reserva." },
+    { to: "/paciente/turnos",    titulo: "Mis turnos",        descripcion: "Consultá tus turnos reservados y cancelalos si es necesario." },
+    { to: "/paciente/historial", titulo: "Historial",         descripcion: "Revisá todos tus turnos anteriores y su estado final." },
+    { to: "/servicios",          titulo: "Servicios",         descripcion: "Explorá las especialidades y prácticas disponibles en la plataforma." },
+    { to: "/notificaciones",     titulo: "Notificaciones",    descripcion: "Leé avisos sobre confirmaciones, cancelaciones y recordatorios de turnos." },
+    { to: "/perfil",             titulo: "Perfil",            descripcion: "Consultá tus datos personales, obra social y plan de cobertura." },
+];
 
 function PacienteHome() {
     const { usuario } = useAuth();
+    const [nombre, setNombre] = useState("");
+
+    useEffect(() => {
+        if (!usuario?.perfilId) return;
+        apiClient.get(`/pacientes/${usuario.perfilId}`)
+            .then(res => setNombre(res.data.nombre))
+            .catch(() => {});
+    }, [usuario]);
 
     return (
         <section className="paciente-page">
-            <h1>Panel del paciente  (poner espacio abajito)</h1>
-
-            <div className="paciente-grid">
-                <Link to="/buscar-turnos" className="paciente-card">
-                    <h2>Buscar turnos</h2>
-                    <p>Filtrá por especialidad, práctica, sede, fecha y cobertura.</p>
-                </Link>
-
-                <Link to="/carrito" className="paciente-card">
-                    <h2>Carrito de turnos</h2>
-                    <p>Revisá los turnos que preseleccionaste antes de reservar.</p>
-                </Link>
-
-                <Link to="/paciente/turnos" className="paciente-card">
-                    <h2>Mis turnos</h2>
-                    <p>Consultá tus próximos turnos y sus estados.</p>
-                </Link>
-
-                <Link to="/paciente/historial" className="paciente-card">
-                    <h2>Historial</h2>
-                    <p>Consultá tus turnos anteriores.</p>
-                </Link>
-
-                <Link to="/servicios" className="paciente-card">
-                    <h2>Servicios</h2>
-                    <p>Ver especialidades y prácticas disponibles en la plataforma.</p>
-                </Link>
-
-                <Link to="/notificaciones" className="paciente-card">
-                    <h2>Notificaciones</h2>
-                    <p>Leé avisos importantes sobre tus turnos.</p>
-                </Link>
-
-                <Link to="/perfil" className="paciente-card">
-                    <h2>Perfil</h2>
-                    <p>Visualizá tus datos de usuario y paciente.</p>
-                </Link>
-            </div>
+            <h1>¡Hola, {nombre || usuario?.email}!</h1>
+            <DashboardGrid items={ITEMS_PACIENTE} />
         </section>
     );
 }
