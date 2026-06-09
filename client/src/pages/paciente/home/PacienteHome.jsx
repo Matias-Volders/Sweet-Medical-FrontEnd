@@ -1,13 +1,23 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
+import apiClient from "../../../api/apiClient";
+import { useEffect, useState } from "react";
 import "../Paciente.css";
 
 function PacienteHome() {
     const { usuario } = useAuth();
+    const [nombre, setNombre] = useState("");
+
+    useEffect(() => {
+        if (!usuario?.perfilId) return;
+        apiClient.get(`/pacientes/${usuario.perfilId}`)
+            .then(res => setNombre(res.data.nombre))
+            .catch(() => {});
+    }, [usuario]);
 
     return (
         <section className="paciente-page">
-            <h1>Panel del paciente  (poner espacio abajito)</h1>
+            <h1>¡Hola, {nombre || usuario?.email}!</h1>
 
             <div className="paciente-grid">
                 <Link to="/buscar-turnos" className="paciente-card">

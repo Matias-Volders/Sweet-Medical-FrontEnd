@@ -13,11 +13,7 @@ function MedicoDisponibilidad() {
     return (
         <section className="medico-page">
             <h1>Disponibilidad médica</h1>
-
-            <p className="medico-description">
-                Acá el médico puede consultar los días y horarios en los que atiende.
-            </p>
-
+            
             <form className="medico-form">
                 <Select
                     label="Día de atención"

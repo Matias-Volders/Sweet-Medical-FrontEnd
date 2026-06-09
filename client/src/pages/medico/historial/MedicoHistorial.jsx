@@ -10,10 +10,6 @@ function MedicoHistorial() {
         <section className="medico-page">
             <h1>Historial de paciente</h1>
 
-            <p className="medico-description">
-                Desde esta pantalla el médico puede buscar un paciente y consultar sus turnos anteriores.
-            </p>
-
             <form className="medico-form">
                 <Input
                     label="Buscar paciente"
