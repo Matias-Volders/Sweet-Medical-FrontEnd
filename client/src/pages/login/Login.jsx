@@ -42,6 +42,7 @@ const Login = () => {
         <main className="login-page">
             <section className="login-card">
                 <h1>Iniciar sesión</h1>
+                <p>Ingresá con tu cuenta para acceder a Sweet Medical.</p>
 
                 <form onSubmit={handleSubmit} className="login-form">
                     <label>
@@ -68,7 +69,7 @@ const Login = () => {
 
                     {error && <p className="login-error">{error}</p>}
 
-                    <Button tipo="confirmar" type="submit" disabled={cargando}>
+                    <Button tipo="confirmar" disabled={cargando}>
                         {cargando ? "Ingresando..." : "Ingresar"}
                     </Button>
                 </form>

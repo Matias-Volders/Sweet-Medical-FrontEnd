@@ -50,6 +50,7 @@ const Navbar = () => {
                     <button type="button" onClick={handleLogout} className="navbar-logout">
                         Cerrar sesión
                     </button>
+
                 )}
             </div>
         </nav>
