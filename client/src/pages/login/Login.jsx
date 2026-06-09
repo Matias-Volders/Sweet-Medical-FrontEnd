@@ -4,6 +4,7 @@ import Input from "../../components/input/Input";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import Spinner from "../../components/spinner/Spinner";
 
 
 const Login = () => {
@@ -62,6 +63,8 @@ const Login = () => {
                     />
 
                     {error && <p className="login-error">{error}</p>}
+
+                    {cargando && <Spinner />}
 
                     <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando}>
                         {cargando ? "Ingresando..." : "Ingresar"}
