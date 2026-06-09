@@ -2,8 +2,8 @@
     display: flex;
     gap: 6px;
     align-items: center;
+    background-color: #00574f; 
 }
-
 .navbar a {
     color: white;
     text-decoration: none;
@@ -11,6 +11,7 @@
     font-size: 15px;
     padding: 7px 14px;
     border-radius: 8px;
+    background-color: #00574f;
     transition: background-color 0.2s;
 }
 
@@ -18,6 +19,12 @@
     background-color: rgba(255, 255, 255, 0.2);
 }
 
+.navbar-logout {
+    background-color: #0f5f4e;
+    color: white;
+    border: none;
+    /* resto de tus estilos... */
+}
 @media (max-width: 700px) {
     .navbar {
         flex-wrap: wrap;

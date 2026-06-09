@@ -1,5 +1,5 @@
 .header {
-    background-color: #00897b;
+    background-color: #00574f;
     color: white;
     padding: 12px 32px;
     border-bottom: 3px solid #00695c;
@@ -11,6 +11,7 @@
     align-items: center;
     height: 100%;
     gap: 40px;
+    background-color: #00574f;
 }
 
 .header-logo {

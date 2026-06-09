@@ -1,7 +1,7 @@
 .app-button-simple {
     background-color: #ffffff;
-    color: #00897b;
-    border: 1px solid #00897b;
+    color: #00574f;    
+    border: 1px solid #00574f;
     padding: 10px 14px;
     border-radius: 7px;
     cursor: pointer;
@@ -15,7 +15,7 @@
 
 
 .app-button-confirmar {
-    background-color: #00897b;
+    background-color: #00574f; 
     color: white;
     border: none;
     padding: 10px 14px;
@@ -26,13 +26,13 @@
 }
 
 .app-button-confirmar:hover {
-    background-color: #00695c;
+    background-color: #003d36;
 }
 
 
 
 .app-button-cancelar {
-    background-color: #e53935;
+    background-color: #c62828;
     color: white;
     border: none;
     padding: 10px 14px;
@@ -43,7 +43,7 @@
 }
 
 .app-button-cancelar:hover {
-    background-color: #b71c1c;
+    background-color: #8e0000;
 }
 
 .app-button:disabled {

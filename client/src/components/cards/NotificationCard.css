@@ -23,12 +23,12 @@
 
 .notification-type {
     font-weight: bold;
-    color: #00897b;
+    color: #00574f;
     text-transform: capitalize;
 }
 
 .notification-badge {
-    background-color: #00897b;
+    background-color: #00574f;
     color: white;
     font-size: 12px;
     padding: 4px 8px;
