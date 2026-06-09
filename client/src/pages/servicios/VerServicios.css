@@ -7,26 +7,17 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
 }
 
+.servicio-page h1 {
+    color: #00897b;
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
 .servicio-buscador {
     display: flex;
     justify-content: center;
     margin-bottom: 32px;
-}
-
-.servicio-buscador input {
-    width: 100%;
-    max-width: 500px;
-    padding: 12px 16px;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 15px;
-    transition: border-color 0.2s;
-    box-sizing: border-box;
-}
-
-.servicio-buscador input:focus {
-    outline: none;
-    border-color: #00897b;
 }
 
 .servicio-buscador-wrapper {
@@ -37,13 +28,13 @@
 
 .servicio-buscador-wrapper input {
     width: 100%;
-    padding: 14px 16px 14px 15px;
+    padding: 14px 16px 14px 42px;
     border: 1.5px solid #e0e0e0;
     border-radius: 12px;
     font-size: 15px;
     transition: border-color 0.2s, box-shadow 0.2s;
     box-sizing: border-box;
-    background-color: #fff;
+    background-color: #ffffff;
 }
 
 .servicio-buscador-wrapper input:focus {
@@ -52,38 +43,13 @@
     box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.1);
 }
 
-.servicio-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 12px;
-}
-
-.servicio-card p {
-    margin: 6px 0;
-    color: #546e7a;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.servicio-card p {
-    margin: 6px 0;
-    color: #546e7a;
-    font-size: 14px;
-}
-
-.servicio-page h1 {
-    color: #00897b;
-    font-size: 30px;
-    margin-top: 0;
-    margin-bottom: 12px;
-}
 
 .servicio-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 18px;
 }
+
 
 .servicio-card {
     display: flex;
@@ -93,8 +59,32 @@
     padding: 22px;
     text-decoration: none;
     color: #1a1a2e;
-    background-color: #fff;
-    transition: 0.2s;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.servicio-card:hover {
+    border-color: #00897b;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
+}
+
+.servicio-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.servicio-card h3 {
+    color: #1a1a2e;
+    margin: 0 0 8px;
+}
+
+.servicio-card p {
+    margin: 6px 0;
+    color: #546e7a;
+    font-size: 14px;
 }
 
 .servicio-card .app-button {
@@ -103,35 +93,11 @@
 }
 
 .servicio-card ul {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    color: #546e7a;
-    font-size: 14px;
-}
-
-.servicio-card:hover {
-    border-color: #00897b;
-    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
-}
-
-.servicio-card h3 {
-    color: #1a1a2e;
-    margin-top: 0;
-    margin-bottom: 8px;
-}
-
-.servicio-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 420px;
-    margin-bottom: 30px;
-}
-
-.servicio-card ul {
     list-style: none;
     padding: 0;
     margin: 8px 0 0;
+    color: #546e7a;
+    font-size: 14px;
 }
 
 .servicio-card ul li::before {
@@ -139,19 +105,20 @@
     color: #00897b;
 }
 
-/* MODAL */
+
 .modal-overlay {
-       position: fixed;
-       inset: 0;
-       background: rgba(0, 0, 0, 0.4);
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       z-index: 100;
-   }
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+}
 
 .modal {
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
     padding: 28px;
     min-width: 300px;
@@ -159,20 +126,11 @@
     width: 90%;
 }
 
-.modal h3 {
-    color: #00897b;
-    margin-top: 0;
-}
-
-.modal ul {
-    padding-left: 18px;
-    margin-bottom: 20px;
-}
-
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     margin-bottom: 16px;
 }
 
@@ -204,6 +162,7 @@
 .modal-medicos li {
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     padding: 8px 0;
     border-bottom: 1px solid #f0f0f0;
     font-size: 14px;
@@ -219,6 +178,7 @@
     justify-content: flex-end;
     margin-top: 16px;
 }
+
 
 .medico-servicios-header {
     display: flex;
@@ -261,6 +221,7 @@
     min-height: 190px;
 }
 
+
 .servicio-alert {
     border-radius: 10px;
     padding: 12px 16px;
@@ -286,6 +247,14 @@
 }
 
 @media (max-width: 700px) {
+    .servicio-page {
+        padding: 20px 16px;
+    }
+
+    .servicio-page h1 {
+        font-size: 26px;
+    }
+
     .medico-servicios-header {
         flex-direction: column;
     }
@@ -294,14 +263,12 @@
         width: 100%;
         box-sizing: border-box;
     }
-}
 
-@media (max-width: 850px) {
-    .servicio-grid {
-        grid-template-columns: 1fr;
+    .modal {
+        padding: 22px;
     }
 
-    .servicio-page {
-        padding: 20px 16px;
+    .modal-medicos li {
+        flex-direction: column;
     }
 }
