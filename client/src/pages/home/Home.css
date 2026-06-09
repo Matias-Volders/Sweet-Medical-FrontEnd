@@ -205,6 +205,22 @@
     margin: 0 auto 20px;
 }
 
+.navbar-logout {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 8px 14px;
+    min-height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar-logout:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
 @media (max-width: 900px) {
     .home-hero {
         grid-template-columns: 1fr;
