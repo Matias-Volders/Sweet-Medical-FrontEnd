@@ -23,8 +23,8 @@
     background-color: #0f5f4e;
     color: white;
     border: none;
-    /* resto de tus estilos... */
 }
+
 @media (max-width: 700px) {
     .navbar {
         flex-wrap: wrap;

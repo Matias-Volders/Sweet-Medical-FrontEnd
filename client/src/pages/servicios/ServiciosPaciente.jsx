@@ -113,7 +113,7 @@ function ServiciosPaciente() {
                         <p>Duración: {servicio.duracionMinutos} min</p>
                         <p>Precio: ${servicio.precioBase}</p>
 
-                        <Button tipo="confirmar" onClick={() => setServicioSeleccionado(servicio)}>
+                        <Button ariaLabel="Ver médicos disponibles para este servicio" tipo="confirmar" onClick={() => setServicioSeleccionado(servicio)}>
                             Ver médicos
                         </Button>
                     </div>
@@ -153,7 +153,7 @@ function ServiciosPaciente() {
                         )}
 
                         <div className="modal-footer">
-                            <Button tipo="cancelar" onClick={() => setServicioSeleccionado(null)}>
+                            <Button tipo="cancelar" ariaLabel="Cerrar listado de médicos" onClick={() => setServicioSeleccionado(null)}>
                                 Cerrar
                             </Button>
                         </div>

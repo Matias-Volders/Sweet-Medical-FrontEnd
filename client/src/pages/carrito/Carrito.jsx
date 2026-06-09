@@ -34,6 +34,7 @@ function Carrito() {
                                     <Button
                                         tipo="cancelar"
                                         onClick={() => eliminarTurno(turno._id)}
+                                        ariaLabel="Eliminar turno del carrito"
                                     >
                                         Eliminar
                                     </Button>
@@ -48,10 +49,10 @@ function Carrito() {
                             <strong>Cantidad de turnos:</strong> {turnosSeleccionados.length}
                         </p>
                         <div className="carrito-resumen-acciones">
-                            <Button tipo="simple" onClick={vaciarCarrito}>
+                            <Button tipo="simple" ariaLabel="Vaciar carrito" onClick={vaciarCarrito}>
                                 Vaciar carrito
                             </Button>
-                            <Button tipo="confirmar">
+                            <Button tipo="confirmar" ariaLabel="Confirmar preselección">
                                 Confirmar preselección
                             </Button>
                         </div>

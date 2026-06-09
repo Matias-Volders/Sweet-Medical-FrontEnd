@@ -47,7 +47,7 @@ function MedicoDisponibilidad() {
                     onChange={e => setSede(e.target.value)} 
                 />
 
-                <Button tipo="confirmar">Guardar disponibilidad</Button>
+                <Button tipo="confirmar" ariaLabel="Guardar disponibilidad">Guardar disponibilidad</Button>
             </form>
 
             <div className="disponibilidad-lista">

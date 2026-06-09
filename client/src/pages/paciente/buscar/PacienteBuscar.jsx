@@ -134,7 +134,7 @@ function PacienteBuscar() {
                     onChange={e => setFecha(e.target.value)}
                 />
 
-                <Button tipo="confirmar">Buscar</Button>
+                <Button tipo="confirmar" ariaLabel="Buscar turnos">Buscar</Button>
             </form>
 
             {turnosDisponibles.length > 0 && (
@@ -153,6 +153,7 @@ function PacienteBuscar() {
                             accion={
                                 <Button
                                     tipo="confirmar"
+                                    ariaLabel="Preseleccionar turno"
                                     disabled={estaEnCarrito(turno._id)}
                                     onClick={() => agregarTurno(turno)}
                                 >

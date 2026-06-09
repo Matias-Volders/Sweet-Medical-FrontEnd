@@ -18,7 +18,7 @@ function MedicoHistorial() {
                     onChange={e => setBusqueda(e.target.value)}
                 />
 
-                <Button tipo="confirmar" >Buscar historial</Button>
+                <Button tipo="confirmar" ariaLabel="Buscar historial de turnos">Buscar historial</Button>
             </form>
 
             <div className="historial-lista">

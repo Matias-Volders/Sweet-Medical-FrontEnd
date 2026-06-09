@@ -16,9 +16,9 @@ function MedicoTurnos() {
                     <p><strong>Estado:</strong> Confirmado</p>
 
                     <div className="acciones">
-                        <Button tipo="confirmar">Marcar realizado</Button>
-                        <Button tipo="simple">Proponer cambio</Button>
-                        <Button tipo="cancelar">Cancelar</Button>
+                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
+                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
+                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
                     </div>
                 </div>
 
@@ -31,9 +31,9 @@ function MedicoTurnos() {
                     <p><strong>Estado:</strong> Pendiente</p>
 
                     <div className="acciones">
-                        <Button tipo="confirmar">Marcar realizado</Button>
-                        <Button tipo="simple">Proponer cambio</Button>
-                        <Button tipo="cancelar">Cancelar</Button>
+                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
+                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
+                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
                     </div>
                 </div>
             </div>

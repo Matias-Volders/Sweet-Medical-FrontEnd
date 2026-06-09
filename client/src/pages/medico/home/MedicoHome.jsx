@@ -25,7 +25,7 @@ function MedicoHome() {
     }, [usuario]);
 
     return (
-        <section className="medico-page">
+        <section className="medico-page" aria-label="Panel principal del médico">
             <h1>¡Hola, {nombre || usuario?.email}!</h1>
             <DashboardGrid items={ITEMS_MEDICO} />
         </section>

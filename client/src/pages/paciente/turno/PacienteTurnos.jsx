@@ -20,7 +20,7 @@ function PacienteTurnos() {
                     <p><strong>Estado:</strong> Reservado</p>
 
                     <div className="acciones">
-                        <Button tipo="cancelar">Cancelar turno</Button>
+                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar turno</Button>
                     </div>
                 </div>
 
@@ -33,7 +33,7 @@ function PacienteTurnos() {
                     <p><strong>Estado:</strong> Confirmado</p>
 
                     <div className="acciones">
-                        <Button tipo="cancelar">Cancelar turno</Button>
+                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar turno</Button>
                     </div>
                 </div>
             </div>

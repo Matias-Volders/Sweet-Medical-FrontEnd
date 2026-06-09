@@ -63,7 +63,7 @@ const Login = () => {
 
                     {error && <p className="login-error">{error}</p>}
 
-                    <Button tipo="confirmar" disabled={cargando}>
+                    <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando}>
                         {cargando ? "Ingresando..." : "Ingresar"}
                     </Button>
                 </form>

@@ -12,14 +12,16 @@ function NotificationCard({
             className={`notification-card ${
                 leida ? "notification-card-leida" : "notification-card-noLeida"
             }`}
+            aria-label={`Notificación de ${remitente}: ${mensaje}`}
+            aria-live={!leida ? "polite" : undefined} // si la notificación no fue leída, la anuncia el lector
         >
             <div className="notification-header">
-                <span className="notification-type">
+                <span className="notification-type" aria-hidden="true">
                     {tipo}
                 </span>
 
                 {!leida && (
-                    <span className="notification-badge">
+                    <span className="notification-badge" aria-label="Notificación no leída">
                         Nueva
                     </span>
                 )}
@@ -34,7 +36,7 @@ function NotificationCard({
                     Remitente: {remitente}
                 </span>
 
-                <span>
+                <span aria-label={`Fecha: ${new Date(fechaCreacion).toLocaleString()}`}>
                     {new Date(fechaCreacion).toLocaleString()}
                 </span>
             </div>
