@@ -17,6 +17,7 @@ import apiClient from "../../api/apiClient";
 
 jest.mock("../../api/apiClient", () => ({
     post: jest.fn(),
+    get: jest.fn(),
 }));
 
 const USUARIO_PACIENTE = {
@@ -58,6 +59,18 @@ beforeEach(() => {
 
         return Promise.reject(new Error("Credenciales inválidas"));
     });
+
+    apiClient.get.mockResolvedValue({
+    data: [
+        {
+            _id: "paciente-1",
+            usuarioId: {
+                _id: 1
+            }
+        }
+    ]
+});
+
 });
 
 function AuthTestHelper() {

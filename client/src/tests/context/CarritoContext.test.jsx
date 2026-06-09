@@ -23,15 +23,15 @@ function CarritoTestHelper({ accion }) {
         <div>
             <span data-testid="cantidad">{turnosSeleccionados.length}</span>
             <span data-testid="lista">
-                {turnosSeleccionados.map((t) => t.id).join(",")}
+                {turnosSeleccionados.map((t) => t._id).join(",")}
             </span>
             <span data-testid="esta-id1">{estaEnCarrito(1) ? "si" : "no"}</span>
             <span data-testid="esta-id2">{estaEnCarrito(2) ? "si" : "no"}</span>
 
-            <button onClick={() => agregarTurno({ id: 1, servicio: "Clínica", medico: "Dr. López", fecha: "12/06/2026", horario: "10:00 hs", sede: "Palermo", costo: 3500 })}>
+            <button onClick={() => agregarTurno({ _id: 1, servicio: "Clínica", medico: "Dr. López", fecha: "12/06/2026", horario: "10:00 hs", sede: "Palermo", costo: 3500 })}>
                 agregar-1
             </button>
-            <button onClick={() => agregarTurno({ id: 2, servicio: "Cardiología", medico: "Dr. Pérez", fecha: "15/06/2026", horario: "14:00 hs", sede: "Recoleta", costo: 5000 })}>
+            <button onClick={() => agregarTurno({ _id: 2, servicio: "Cardiología", medico: "Dr. Pérez", fecha: "15/06/2026", horario: "14:00 hs", sede: "Recoleta", costo: 5000 })}>
                 agregar-2
             </button>
             <button onClick={() => eliminarTurno(1)}>eliminar-1</button>
