@@ -145,9 +145,13 @@ function PacienteBuscar() {
                 <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando}>Buscar</Button>
             </form>
 
-            {cargando && <Spinner />}
+            {cargando &&
+                <div className="spinner-wrapper">
+                    <Spinner />
+                </div>
+            }
 
-            {cargando && turnosDisponibles.length > 0 && (
+            {turnosDisponibles.length > 0 && (
                 <div className="resultados" role="list" aria-label="Turnos disponibles">
                     <div className="resultados-header">
                         <h2>Resultados disponibles</h2>
