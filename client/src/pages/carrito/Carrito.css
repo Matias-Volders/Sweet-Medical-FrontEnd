@@ -7,7 +7,7 @@
 }
 
 .carrito-page h1 {
-    color: #00897b;
+    color: #00574f;
     font-size: 30px;
     margin-top: 0;
     margin-bottom: 12px;
@@ -28,13 +28,13 @@
 }
 
 .carrito-vacio h2 {
-    color: #00897b;
+    color: #00574f;
     margin-top: 0;
 }
 
 .carrito-link {
     display: inline-block;
-    background-color: #00897b;
+    background-color: #00574f;
     color: white;
     text-decoration: none;
     padding: 10px 14px;
@@ -45,7 +45,7 @@
 }
 
 .carrito-link:hover {
-    background-color: #00695c;
+    background-color: #003d36;
 }
 
 .carrito-lista {
@@ -64,7 +64,7 @@
 }
 
 .carrito-resumen h2 {
-    color: #00897b;
+    color: #0a4f49;
     margin-top: 0;
 }
 
