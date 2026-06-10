@@ -14,6 +14,7 @@ function Select({ label, value, onChange, options = [], disabled = false, requir
                 aria-disabled={disabled}
                 aria-required={required}
             >
+                <option value="">Seleccioná una opción</option>
                 {options.map(opt => (
                     <option key={opt.value} value={opt.value}>{opt.label}</option>
                 ))}
