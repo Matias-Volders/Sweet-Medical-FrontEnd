@@ -13,38 +13,15 @@ function Home() {
                     </h1>
 
                     <p className="home-description">
-                        Sweet Medical es una plataforma web para pacientes y médicos.
-                        Te ayudamos a consultar servicios disponibles, gestionar turnos,
-                        visualizar notificaciones y organizar la atención médica de forma
-                        clara, rápida y segura.
+                        Una plataforma web para pacientes y médicos. Consultá servicios,
+                        gestioná turnos, recibí notificaciones y organizá la atención médica
+                        desde un solo lugar.
                     </p>
 
                     <div className="home-actions">
                         <Link to="/login" className="home-login-button">
                             Iniciar sesión
                         </Link>
-                    </div>
-                </div>
-
-                <div className="home-card">
-                    <div className="home-card-header">
-
-                        <div>
-                            <h2>Atencion medica organizada</h2>
-                            <p>Turnos, servicios y notificaciones en un solo lugar</p>
-                        </div>
-                    </div>
-
-                    <div className="home-card-info">
-                        <p>
-                            <strong>Pacientes:</strong> buscá servicios y gestioná tus turnos.
-                        </p>
-                        <p>
-                            <strong>Médicos:</strong> administrá tu disponibilidad y atención.
-                        </p>
-                        <p>
-                            <strong>Plataforma:</strong> simple, intuitiva y responsive.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -54,7 +31,6 @@ function Home() {
 
                 <div className="home-features">
                     <article className="home-feature">
-                        <span className="home-feature-icon" aria-hidden="true">🔎</span>
                         <h3>Búsqueda de servicios</h3>
                         <p>
                             Consultá especialidades y prácticas médicas disponibles de forma
@@ -63,7 +39,6 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon" aria-hidden="true">🗓️</span>
                         <h3>Gestión de turnos</h3>
                         <p>
                             Los pacientes pueden visualizar sus turnos y los médicos pueden
@@ -72,7 +47,6 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon" aria-hidden="true">🔔</span>
                         <h3>Notificaciones</h3>
                         <p>
                             Recibí avisos importantes sobre turnos, cambios, confirmaciones y
@@ -98,7 +72,9 @@ function Home() {
                         <span aria-hidden="true">2</span>
                         <div>
                             <h3>Accedés a tu panel</h3>
-                            <p>Según tu rol, vas a ver las funcionalidades correspondientes.</p>
+                            <p>
+                                Según tu rol, vas a ver las funcionalidades correspondientes.
+                            </p>
                         </div>
                     </div>
 
@@ -113,10 +89,9 @@ function Home() {
             </div>
 
             <div className="home-cta">
-                <h2>Unite a Sweet Medical</h2>
+                <h2>Organizá tu atención médica con Sweet Medical</h2>
                 <p>
-                    Accedé a una experiencia moderna para organizar la atención médica de
-                    pacientes y profesionales.
+                    Una experiencia simple, moderna y pensada para pacientes y profesionales.
                 </p>
 
                 <Link to="/login" className="home-login-button secondary">
