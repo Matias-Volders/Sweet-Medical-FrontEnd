@@ -24,7 +24,7 @@
 .home-badge {
     display: inline-block;
     background: #dff5ec;
-    color: #0f766e;
+    color: #0a4f49;
     padding: 9px 18px;
     border-radius: 1000px;
     font-size: 15px;
@@ -44,7 +44,7 @@
 .home-description {
     font-size: 18px;
     line-height: 1.7;
-    color: #52616b;
+    color: #3d4e57;
     max-width: 720px;
     margin: 0 auto;
 }
@@ -57,7 +57,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #00897b;
+    background: #00574f;
     color: white;
     text-decoration: none;
     padding: 14px 26px;
@@ -68,7 +68,7 @@
 }
 
 .home-login-button:hover {
-    background: #00695c;
+    background: #003d36;
     transform: translateY(-2px);
 }
 
@@ -138,7 +138,7 @@
     min-width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #00897b;
+    background:  #00574f;
     color: white;
     display: flex;
     align-items: center;
@@ -181,13 +181,13 @@
 
 .home-login-button.secondary {
     background: white;
-    color: #00897b;
+    color: #00574f;
     box-shadow: none;
 }
 
 .home-login-button.secondary:hover {
     background: #effaf6;
-    color: #00695c;
+    color:  #003d36;
 }
 
 @media (max-width: 900px) {
