@@ -8,7 +8,6 @@ import Skeleton from "../../components/skeleton/Skeleton";
 function ServiciosMedico() {
     const { usuario } = useAuth();
 
-    const [medico, setMedico] = useState(null);
     const [servicios, setServicios] = useState([]);
     const [busqueda, setBusqueda] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
@@ -32,7 +31,6 @@ function ServiciosMedico() {
 
                 const response = await apiClient.get(`/medicos/${medicoId}`);
 
-                setMedico(response.data);
                 setServicios(response.data.servicios || []);
             } catch (error) {
                 console.error("Error al cargar servicios del médico:", error);
@@ -61,22 +59,11 @@ function ServiciosMedico() {
     return (
         <section className="servicio-page" aria-label="Mis servicios médicos">
             <div className="medico-servicios-header">
-                <div>
-                    <h1>Mis servicios</h1>
-                    <p>Estos son los servicios que ofrecés como profesional.</p>
-                </div>
-
-                {medico && (
-                    <div className="medico-servicios-resumen">
-                        <span>Médico</span>
-                        <strong>{medico.nombre}</strong>
-                    </div>
-                )}
+                <h1>Mis servicios</h1>
             </div>
 
             <div className="servicio-buscador">
                 <div className="servicio-buscador-wrapper">
-                    <span className="servicio-buscador-icon" aria-hidden="true">🔍</span>
                     <input
                         type="text"
                         placeholder="Buscar entre mis servicios..."
