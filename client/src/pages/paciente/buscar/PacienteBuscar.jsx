@@ -11,6 +11,7 @@ import Popup from "../../../components/popup/Popup";
 import Select from "../../../components/select/Select";
 import TurnoCard from "../../../components/turnoCard/TurnoCard";
 import Input from "../../../components/input/Input";
+import Spinner from "../../../components/spinner/Spinner";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
@@ -144,7 +145,9 @@ function PacienteBuscar() {
                 <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando}>Buscar</Button>
             </form>
 
-            {turnosDisponibles.length > 0 && (
+            {cargando && <Spinner />}
+
+            {cargando && turnosDisponibles.length > 0 && (
                 <div className="resultados" role="list" aria-label="Turnos disponibles">
                     <div className="resultados-header">
                         <h2>Resultados disponibles</h2>
