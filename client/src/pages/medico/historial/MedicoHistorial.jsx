@@ -7,7 +7,7 @@ function MedicoHistorial() {
     const [inputBusqueda, setBusqueda] = useState("");
 
     return (
-        <section className="medico-page">
+        <section className="medico-page" aria-label="Historial de turnos por paciente">
             <h1>Historial de paciente</h1>
 
             <form className="medico-form">
@@ -16,15 +16,17 @@ function MedicoHistorial() {
                     placeholder="Nombre, apellido o DNI"
                     value={inputBusqueda}
                     onChange={e => setBusqueda(e.target.value)}
+                    required
                 />
 
                 <Button tipo="confirmar" ariaLabel="Buscar historial de turnos">Buscar historial</Button>
             </form>
 
-            <div className="historial-lista">
+            <div className="historial-lista" role="list" aria-label="Resultados del historial">
                 <h2>Resultados</h2>
 
-                <div className="historial-card">
+                { /*Cambiar aria-label despues */ }
+                <div className="historial-card" role="listitem" aria-label="Turno de María González - Consulta clínica - Realizado">
                     <p><strong>Paciente:</strong> María González</p>
                     <p><strong>Servicio:</strong> Consulta clínica</p>
                     <p><strong>Fecha:</strong> 02/05/2026</p>
@@ -32,7 +34,7 @@ function MedicoHistorial() {
                     <p><strong>Observación:</strong> Control general.</p>
                 </div>
 
-                <div className="historial-card">
+                <div className="historial-card" role="listitem" aria-label="Turno de María González - Cardiología - Cancelado">
                     <p><strong>Paciente:</strong> María González</p>
                     <p><strong>Servicio:</strong> Cardiología</p>
                     <p><strong>Fecha:</strong> 18/04/2026</p>

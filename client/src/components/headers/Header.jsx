@@ -13,10 +13,10 @@ function Header() {
         return "/";
     };
     return (
-        <header className="header">
+        <header className="header" aria-label="Encabezado principal">
             <div className="header-container">
                 <div className="header-logo">
-                    <Link to={obtenerRutaHome()} className="header-logo">
+                    <Link to={obtenerRutaHome()} className="header-logo" aria-label="Ir a la página principal de Sweet Medical">
                     <img src="/logo.png" alt="Sweet Medical logo" className="header-logo-icon" />
                     <div>
                             Sweet Medical

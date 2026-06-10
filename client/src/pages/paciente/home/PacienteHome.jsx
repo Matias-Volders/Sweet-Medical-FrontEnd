@@ -11,7 +11,6 @@ const ITEMS_PACIENTE = [
     { to: "/paciente/historial", titulo: "Historial",         descripcion: "Revisá todos tus turnos anteriores y su estado final." },
     { to: "/servicios",          titulo: "Servicios",         descripcion: "Explorá las especialidades y prácticas disponibles en la plataforma." },
     { to: "/notificaciones",     titulo: "Notificaciones",    descripcion: "Leé avisos sobre confirmaciones, cancelaciones y recordatorios de turnos." },
-    { to: "/perfil",             titulo: "Perfil",            descripcion: "Consultá tus datos personales, obra social y plan de cobertura." },
 ];
 
 function PacienteHome() {

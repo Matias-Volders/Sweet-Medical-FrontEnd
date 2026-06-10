@@ -1,6 +1,6 @@
 import "./Select.css";
 
-function Select({ label, value, onChange, options = [], disabled = false }) {
+function Select({ label, value, onChange, options = [], disabled = false, required = false }) {
     const selectId = label?.toLowerCase().replace(/\s+/g, "-");
 
     return (
@@ -11,6 +11,8 @@ function Select({ label, value, onChange, options = [], disabled = false }) {
                 value={value}
                 onChange={onChange}
                 disabled={disabled}
+                aria-disabled={disabled}
+                aria-required={required}
             >
                 {options.map(opt => (
                     <option key={opt.value} value={opt.value}>{opt.label}</option>

@@ -23,7 +23,7 @@ function Notificaciones() {
     ];
 
     return (
-        <section className="notificaciones-page">
+        <section className="notificaciones-page" aria-label="Centro de notificaciones">
             <h1>Notificaciones</h1>
 
             <p className="notificaciones-description">
@@ -31,7 +31,7 @@ function Notificaciones() {
                 modificaciones, cancelaciones y recordatorios.
             </p>
 
-            <div className="notificaciones-lista">
+            <div className="notificaciones-lista" role="list" aria-label="Listado de notificaciones">
                 {notificaciones.map((notificacion) => (
                     <NotificationCard
                         key={notificacion.id}

@@ -83,7 +83,7 @@ function PacienteBuscar() {
     };
 
     return (
-        <section className="paciente-buscar-page">
+        <section className="paciente-buscar-page" aria-label="Búsqueda de turnos disponibles">
             <h1>Buscar turnos</h1>
 
             <p>
@@ -110,6 +110,7 @@ function PacienteBuscar() {
                     value={inputNombreServicio}
                     onChange={e => setNombreServicio(e.target.value)}
                     disabled={!inputTipoServicio}
+                    aria-disabled={!inputTipoServicio}
                 />
 
                 <Select
@@ -138,7 +139,7 @@ function PacienteBuscar() {
             </form>
 
             {turnosDisponibles.length > 0 && (
-                <div className="resultados">
+                <div className="resultados" role="list" aria-label="Turnos disponibles">
                     <div className="resultados-header">
                         <h2>Resultados disponibles</h2>
                         <Link to="/carrito" className="ver-carrito-link" aria-label="Ver carrito">

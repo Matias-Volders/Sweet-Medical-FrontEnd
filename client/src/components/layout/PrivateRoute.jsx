@@ -15,7 +15,10 @@ function PrivateRoute({ children, rolRequerido }) {
     const { estaLogueado, usuario, cargandoSesion } = useAuth();
 
     // Espera a que termine de leer el localStorage
-    if (cargandoSesion) return null;
+    if (cargandoSesion) return (
+        <div aria-live="polite" aria-busy="true" aria-label="Verificando sesión...">
+        </div>
+    )
 
     if (!estaLogueado) {
         return <Navigate to="/login" replace />;

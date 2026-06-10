@@ -44,13 +44,14 @@ const Login = () => {
             <section className="login-card">
                 <h1>Iniciar sesión</h1>
 
-                <form onSubmit={handleSubmit} className="login-form">
+                <form onSubmit={handleSubmit} className="login-form" aria-busy={cargando}>
                     <Input
                         label="Email"
                         type="email"
                         value={email}
                         placeholder="ejemplo@mail.com"
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
 
                     <Input
@@ -59,9 +60,10 @@ const Login = () => {
                         value={password}
                         placeholder="Ingresá tu contraseña"
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
 
-                    {error && <p className="login-error">{error}</p>}
+                    {error && <p className="login-error" role="alert" aria-live="assertive">{error}</p>}
 
                     <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando}>
                         {cargando ? "Ingresando..." : "Ingresar"}

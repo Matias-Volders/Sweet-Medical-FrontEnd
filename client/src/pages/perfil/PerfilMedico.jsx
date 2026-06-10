@@ -34,23 +34,27 @@ function PerfilMedico({ usuario }) {
 
     if (cargando) {
         return (
-            <section className="perfil-page">
+            <section className="perfil-page" aria-busy="true" aria-live="polite">
                 <p>Cargando datos del médico...</p>
             </section>
         );
     }
 
     return (
-        <section className="perfil-page">
+        <section className="perfil-page" aria-label="Perfil del médico">
             <div className="perfil-header">
                 <h1>Mi perfil profesional</h1>
                 <p>Consultá la información principal de tu cuenta médica.</p>
             </div>
 
-            {error && <div className="perfil-alert">{error}</div>}
+            {error && <div className="perfil-alert" role="alert" aria-live="assertive">{error}</div>}
 
             <div className="perfil-card">
-                <div className="perfil-avatar medico">
+                <div
+                    className="perfil-avatar medico"
+                    aria-label={`Inicial del nombre: ${medico?.nombre?.charAt(0).toUpperCase() || usuario.email?.charAt(0).toUpperCase() || "M"}`}
+                    aria-hidden="true"
+                >
                     {medico?.nombre?.charAt(0).toUpperCase() || usuario.email?.charAt(0).toUpperCase() || "M"}
                 </div>
 
@@ -78,7 +82,7 @@ function PerfilMedico({ usuario }) {
             </div>
 
             {!usuario.perfilId && (
-                <div className="perfil-alert">
+                <div className="perfil-alert" role="alert">
                     Este usuario todavía no tiene un perfil médico asociado.
                 </div>
             )}

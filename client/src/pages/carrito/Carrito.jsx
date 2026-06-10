@@ -19,7 +19,7 @@ function Carrito() {
                 <div className="carrito-vacio">
                     <h2>No hay turnos preseleccionados</h2>
                     <p>Volvé a la búsqueda para agregar turnos al carrito.</p>
-                    <Link to="/buscar-turnos" className="carrito-link">
+                    <Link to="/buscar-turnos" className="carrito-link" aria-label="Ir a buscar turnos disponibles">
                         Buscar turnos
                     </Link>
                 </div>
@@ -45,7 +45,7 @@ function Carrito() {
 
                     <div className="carrito-resumen">
                         <h2>Resumen</h2>
-                        <p>
+                        <p aria-live="polite">
                             <strong>Cantidad de turnos:</strong> {turnosSeleccionados.length}
                         </p>
                         <div className="carrito-resumen-acciones">

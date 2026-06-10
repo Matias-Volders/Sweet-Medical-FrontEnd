@@ -9,6 +9,7 @@ function NotificationCard({
 }) {
     return (
         <article
+            role="listitem"
             className={`notification-card ${
                 leida ? "notification-card-leida" : "notification-card-noLeida"
             }`}

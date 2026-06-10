@@ -3,14 +3,14 @@ import "./DashboardGrid.css";
 
 function DashboardGrid({ items }) {
     return (
-        <div className="dashboard-grid">
+        <nav className="dashboard-grid" aria-label="Opciones del dashboard">
             {items.map((item) => (
                 <Link key={item.to} to={item.to} aria-label={item.titulo} className="dashboard-card">
                     <h2>{item.titulo}</h2>
                     <p>{item.descripcion}</p>
                 </Link>
             ))}
-        </div>
+        </nav>
     );
 }
 
