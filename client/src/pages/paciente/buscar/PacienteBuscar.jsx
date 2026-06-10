@@ -75,6 +75,7 @@ function PacienteBuscar() {
     };
 
     const handlePageChange = (page) => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         const params = {};
         if (inputTipoServicio && inputNombreServicio) {
             params.tipoServicio = inputTipoServicio;
