@@ -1,55 +1,114 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import Button from "../button/Button";
 import "./Navbar.css";
 
 const Navbar = () => {
     const navigate = useNavigate();
-    const { usuario, estaLogueado, esPaciente, esMedico, logout } = useAuth();
+    const { estaLogueado, esPaciente, esMedico, logout } = useAuth();
+    const [menuAbierto, setMenuAbierto] = useState(false);
+
+    const cerrarMenu = () => {
+        setMenuAbierto(false);
+    };
 
     const handleLogout = () => {
         logout();
+        cerrarMenu();
         navigate("/");
     };
 
     return (
         <nav className="navbar" aria-label="Navegación principal">
+            <Button
+                type="button"
+                tipo="simple"
+                id="navbar-toggle"
+                onClick={() => setMenuAbierto(!menuAbierto)}
+                ariaLabel={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+                aria-expanded={menuAbierto}
+            >
+                ☰
+            </Button>
 
-            <div className="navbar-links">
+            <div className={`navbar-links ${menuAbierto ? "open" : ""}`}>
                 {!estaLogueado && (
-                    <>
-                        <Link to="/login">Login</Link>
-                    </>
+                    <Link to="/login" onClick={cerrarMenu}>
+                        Login
+                    </Link>
                 )}
 
                 {estaLogueado && esPaciente && (
                     <>
+                        <Link
+                            to="/buscar-turnos"
+                            aria-label="Buscar turnos disponibles"
+                            onClick={cerrarMenu}
+                        >
+                            Buscar turnos
+                        </Link>
 
-                        <Link to="/buscar-turnos" aria-label="Buscar turnos disopnibles">Buscar turnos</Link>
-                        <Link to="/paciente/turnos">Mis turnos</Link>
-                        <Link to="/paciente/historial">Historial</Link>
-                        <Link to="/notificaciones">Notificaciones</Link>
-                        <Link to="/carrito">Carrito</Link>
-                        <Link to="/perfil">Perfil</Link>
+                        <Link to="/paciente/turnos" onClick={cerrarMenu}>
+                            Mis turnos
+                        </Link>
+
+                        <Link to="/paciente/historial" onClick={cerrarMenu}>
+                            Historial
+                        </Link>
+
+                        <Link to="/notificaciones" onClick={cerrarMenu}>
+                            Notificaciones
+                        </Link>
+
+                        <Link to="/carrito" onClick={cerrarMenu}>
+                            Carrito
+                        </Link>
+
+                        <Link to="/perfil" onClick={cerrarMenu}>
+                            Perfil
+                        </Link>
                     </>
                 )}
 
                 {estaLogueado && esMedico && (
                     <>
+                        <Link to="/medico/turnos" onClick={cerrarMenu}>
+                            Mis turnos
+                        </Link>
 
-                        <Link to="/medico/turnos">Mis turnos</Link>
-                        <Link to="/medico/disponibilidad">Disponibilidad</Link>
-                        <Link to="/servicios">Servicios</Link>
-                        <Link to="/medico/historial">Historial</Link>
-                        <Link to="/notificaciones">Notificaciones</Link>
-                        <Link to="/perfil">Perfil</Link>
+                        <Link to="/medico/disponibilidad" onClick={cerrarMenu}>
+                            Disponibilidad
+                        </Link>
+
+                        <Link to="/servicios" onClick={cerrarMenu}>
+                            Servicios
+                        </Link>
+
+                        <Link to="/medico/historial" onClick={cerrarMenu}>
+                            Historial
+                        </Link>
+
+                        <Link to="/notificaciones" onClick={cerrarMenu}>
+                            Notificaciones
+                        </Link>
+
+                        <Link to="/perfil" onClick={cerrarMenu}>
+                            Perfil
+                        </Link>
                     </>
                 )}
 
                 {estaLogueado && (
-                    <button type="button" onClick={handleLogout} className="navbar-logout" aria-label="Cerrar sesión de Sweet Medical">
+                    <Button
+                        type="button"
+                        tipo="simple"
+                        id="navbar-logout"
+                        onClick={handleLogout}
+                        ariaLabel="Cerrar sesión de Sweet Medical"
+                    >
                         Cerrar sesión
-                    </button>
-
+                    </Button>
                 )}
             </div>
         </nav>
