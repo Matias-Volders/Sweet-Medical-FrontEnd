@@ -28,7 +28,7 @@
 
 .servicio-buscador-wrapper input {
     width: 100%;
-    padding: 14px 16px 14px 42px;
+    padding: 14px 16px 14px 14px;
     border: 1.5px solid #e0e0e0;
     border-radius: 12px;
     font-size: 15px;
@@ -185,7 +185,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 18px;
-    margin-bottom: 24px;
+    margin-bottom: 5px;
 }
 
 .medico-servicios-header h1 {
@@ -198,24 +198,6 @@
     line-height: 1.5;
 }
 
-.medico-servicios-resumen {
-    min-width: 190px;
-    border: 1px solid #dce7e5;
-    border-radius: 12px;
-    padding: 14px 16px;
-    background-color: #f7fffd;
-}
-
-.medico-servicios-resumen span {
-    display: block;
-    color: #546e7a;
-    font-size: 13px;
-    margin-bottom: 4px;
-}
-
-.medico-servicios-resumen strong {
-    color: #1a1a2e;
-}
 
 .medico-servicio-card {
     min-height: 190px;
@@ -257,11 +239,6 @@
 
     .medico-servicios-header {
         flex-direction: column;
-    }
-
-    .medico-servicios-resumen {
-        width: 100%;
-        box-sizing: border-box;
     }
 
     .modal {
