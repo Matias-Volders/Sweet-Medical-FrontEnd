@@ -1,17 +1,23 @@
 import "./Select.css";
 
-const Select = ({ label, value, onChange, options, placeholder = "Seleccioná una opción" }) => {
+function Select({ label, value, onChange, options = [], disabled = false }) {
+    const selectId = label?.toLowerCase().replace(/\s+/g, "-");
+
     return (
         <div className="form-group">
-            {label && <label>{label}</label>}
-            <select value={value} onChange={onChange}>
-                <option value="">{placeholder}</option>
-                {options.map(op => (
-                    <option key={op.value} value={op.value}>{op.label}</option>
+            {label && <label htmlFor={selectId}>{label}</label>}
+            <select
+                id={selectId}
+                value={value}
+                onChange={onChange}
+                disabled={disabled}
+            >
+                {options.map(opt => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
                 ))}
             </select>
         </div>
     );
-};
+}
 
 export default Select;
