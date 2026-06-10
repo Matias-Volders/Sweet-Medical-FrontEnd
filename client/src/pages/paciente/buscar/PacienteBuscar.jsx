@@ -11,6 +11,7 @@ import Popup from "../../../components/popup/Popup";
 import Select from "../../../components/select/Select";
 import TurnoCard from "../../../components/turnoCard/TurnoCard";
 import Input from "../../../components/input/Input";
+import Spinner from "../../../components/spinner/Spinner";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
@@ -26,18 +27,24 @@ function PacienteBuscar() {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [popupMensaje, setPopupMensaje] = useState('');
+    const [cargando, setCargando] = useState(false);
 
     useEffect(() => {
         apiClient.get('/medicos').then(res => setMedicos(res.data));
     }, []);
 
     const buscarTurnos = async (params = {}, page = 1) => {
-        const res = await apiClient.get('/turnos/buscar', {
-            params: { ...params, pacienteId: usuario?.pacienteId || usuario?._id, estado: 'DISPONIBLE', page, limit: 5 }
-        });
-        setTurnosDisponibles(res.data.resultados);
-        setTotalPaginas(res.data.totalPages);
-        setCurrentPage(page);
+        setCargando(true);
+        try {
+            const res = await apiClient.get('/turnos/buscar', {
+                params: { ...params, pacienteId: usuario?.pacienteId || usuario?._id, estado: 'DISPONIBLE', page, limit: 5 }
+            });
+            setTurnosDisponibles(res.data.resultados);
+            setTotalPaginas(res.data.totalPages);
+            setCurrentPage(page);
+        } finally {
+            setCargando(false);
+        }
     };
 
     const manejarBusqueda = async (e) => {
@@ -135,7 +142,7 @@ function PacienteBuscar() {
                     onChange={e => setFecha(e.target.value)}
                 />
 
-                <Button tipo="confirmar" ariaLabel="Buscar turnos">Buscar</Button>
+                <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando}>Buscar</Button>
             </form>
 
             {turnosDisponibles.length > 0 && (

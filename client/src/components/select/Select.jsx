@@ -20,6 +20,6 @@ function Select({ label, value, onChange, options = [], disabled = false, requir
             </select>
         </div>
     );
-}
+};
 
 export default Select;

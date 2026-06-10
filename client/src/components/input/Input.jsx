@@ -5,9 +5,8 @@ function Input({ label, type = "text", placeholder, value, onChange, disabled = 
 
     return (
         <div className="form-group">
-            {label && <label htmlFor={inputId}>{label}</label>}
+            {label && <label>{label}</label>}
             <input
-                id={inputId}
                 type={type}
                 placeholder={placeholder}
                 value={value}
