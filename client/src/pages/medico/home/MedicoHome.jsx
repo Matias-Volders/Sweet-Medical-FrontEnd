@@ -10,7 +10,6 @@ const ITEMS_MEDICO = [
     { to: "/servicios",             titulo: "Mis Servicios",             descripcion: "Administrá las especialidades y prácticas que ofrecés." },
     { to: "/medico/historial",      titulo: "Historial de paciente", descripcion: "Buscá un paciente y revisá el historial completo de sus turnos." },
     { to: "/notificaciones",        titulo: "Notificaciones",        descripcion: "Revisá avisos sobre nuevas reservas, cancelaciones y cambios de fecha." },
-    { to: "/perfil",                titulo: "Perfil",                descripcion: "Consultá tus datos profesionales." },
 ];
 
 function MedicoHome() {

@@ -1,6 +1,8 @@
 import "./Input.css";
 
-function Input({ label, type = "text", placeholder, value, onChange, disabled = false }) {
+function Input({ label, type = "text", placeholder, value, onChange, disabled = false, required = false}) {
+    const inputId = label?.toLowerCase().replace(/\s+/g, "-");
+
     return (
         <div className="form-group">
             {label && <label>{label}</label>}
@@ -10,6 +12,8 @@ function Input({ label, type = "text", placeholder, value, onChange, disabled = 
                 value={value}
                 onChange={onChange}
                 disabled={disabled}
+                aria-disabled={disabled}
+                aria-required={required}
             />
         </div>
     );

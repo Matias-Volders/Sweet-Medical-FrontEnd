@@ -3,6 +3,7 @@ import apiClient from "../../api/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import Paginacion from "../../components/paginacion/Paginacion";
 import ServicioBadge from "../../components/badge/ServicioBadge";
+import Skeleton from "../../components/skeleton/Skeleton";
 
 function ServiciosMedico() {
     const { usuario } = useAuth();
@@ -58,7 +59,7 @@ function ServiciosMedico() {
     const totalPaginas = Math.ceil(serviciosFiltrados.length / ITEMS_POR_PAGINA);
 
     return (
-        <section className="servicio-page">
+        <section className="servicio-page" aria-label="Mis servicios médicos">
             <div className="medico-servicios-header">
                 <div>
                     <h1>Mis servicios</h1>
@@ -75,11 +76,12 @@ function ServiciosMedico() {
 
             <div className="servicio-buscador">
                 <div className="servicio-buscador-wrapper">
-                    <span className="servicio-buscador-icon">🔍</span>
+                    <span className="servicio-buscador-icon" aria-hidden="true">🔍</span>
                     <input
                         type="text"
                         placeholder="Buscar entre mis servicios..."
                         value={busqueda}
+                        aria-label="Buscar entre mis servicios"
                         onChange={(e) => {
                             setBusqueda(e.target.value);
                             setCurrentPage(1);
@@ -88,16 +90,19 @@ function ServiciosMedico() {
                 </div>
             </div>
 
-            {cargando && <p>Cargando tus servicios...</p>}
-
-            {error && <div className="servicio-alert error">{error}</div>}
+            {error && <div className="servicio-alert error" role="alert" aria-live="assertive">{error}</div>}
 
             {!cargando && !error && serviciosFiltrados.length === 0 && (
-                <div className="servicio-empty">
+                <div className="servicio-empty" role="status" aria-live="polite">
                     Todavía no tenés servicios asociados.
                 </div>
             )}
 
+            {cargando ? (
+                <div className="servicio-grid" aria-busy="true" aria-live="polite">
+                    {[1,2,3,4,5,6].map(i => <Skeleton key={i} />)}
+                </div>
+            ) : (
             <div className="servicio-grid">
                 {serviciosPaginados.map(servicio => (
                     <article className="servicio-card medico-servicio-card" key={servicio._id}>
@@ -126,12 +131,14 @@ function ServiciosMedico() {
                     </article>
                 ))}
             </div>
-
+        )}
+            {!cargando && (
             <Paginacion
                 currentPage={currentPage}
                 totalPaginas={totalPaginas}
                 onPageChange={setCurrentPage}
             />
+            )}
         </section>
     );
 }

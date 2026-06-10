@@ -3,7 +3,7 @@ import "./Home.css";
 
 function Home() {
     return (
-        <section className="home">
+        <section className="home" aria-label="Área principal de Sweet Medical">
             <div className="home-hero">
                 <div className="home-hero-content">
                     <span className="home-badge">Sweet Medical</span>
@@ -54,7 +54,7 @@ function Home() {
 
                 <div className="home-features">
                     <article className="home-feature">
-                        <span className="home-feature-icon">🔎</span>
+                        <span className="home-feature-icon" aria-hidden="true">🔎</span>
                         <h3>Búsqueda de servicios</h3>
                         <p>
                             Consultá especialidades y prácticas médicas disponibles de forma
@@ -63,7 +63,7 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon">🗓️</span>
+                        <span className="home-feature-icon" aria-hidden="true">🗓️</span>
                         <h3>Gestión de turnos</h3>
                         <p>
                             Los pacientes pueden visualizar sus turnos y los médicos pueden
@@ -72,7 +72,7 @@ function Home() {
                     </article>
 
                     <article className="home-feature">
-                        <span className="home-feature-icon">🔔</span>
+                        <span className="home-feature-icon" aria-hidden="true">🔔</span>
                         <h3>Notificaciones</h3>
                         <p>
                             Recibí avisos importantes sobre turnos, cambios, confirmaciones y
@@ -87,7 +87,7 @@ function Home() {
 
                 <div className="home-steps">
                     <div className="home-step">
-                        <span>1</span>
+                        <span aria-hidden="true">1</span>
                         <div>
                             <h3>Ingresás a la plataforma</h3>
                             <p>Iniciás sesión con tu usuario de paciente o médico.</p>
@@ -95,7 +95,7 @@ function Home() {
                     </div>
 
                     <div className="home-step">
-                        <span>2</span>
+                        <span aria-hidden="true">2</span>
                         <div>
                             <h3>Accedés a tu panel</h3>
                             <p>Según tu rol, vas a ver las funcionalidades correspondientes.</p>
@@ -103,7 +103,7 @@ function Home() {
                     </div>
 
                     <div className="home-step">
-                        <span>3</span>
+                        <span aria-hidden="true">3</span>
                         <div>
                             <h3>Gestionás tu atención</h3>
                             <p>Consultás servicios, turnos, perfil y notificaciones.</p>

@@ -9,7 +9,7 @@ function Perfil() {
 
     if (cargandoSesion) {
         return (
-            <section className="perfil-page">
+            <section className="perfil-page" aria-busy="true" aria-live="polite">
                 <p>Cargando perfil...</p>
             </section>
         );
@@ -28,7 +28,7 @@ function Perfil() {
     }
 
     return (
-        <section className="perfil-page">
+        <section className="perfil-page" aria-label="Perfil no disponible">
             <div className="perfil-card">
                 <h1>Perfil no disponible</h1>
                 <p>No se pudo identificar el rol del usuario.</p>

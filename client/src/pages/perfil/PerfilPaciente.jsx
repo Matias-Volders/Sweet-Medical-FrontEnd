@@ -48,23 +48,23 @@ function PerfilPaciente({ usuario }) {
 
     if (cargando) {
         return (
-            <section className="perfil-page">
+            <section className="perfil-page" aria-busy="true" aria-live="polite">
                 <p>Cargando datos del paciente...</p>
             </section>
         );
     }
 
     return (
-        <section className="perfil-page">
+        <section className="perfil-page" aria-label="Perfil del paciente">
             <div className="perfil-header">
                 <h1>Mi perfil</h1>
                 <p>Consultá la información principal de tu cuenta de paciente.</p>
             </div>
 
-            {error && <div className="perfil-alert">{error}</div>}
+            {error && <div className="perfil-alert" role="alert" aria-live="assertive">{error}</div>}
 
             <div className="perfil-card">
-                <div className="perfil-avatar">
+                <div className="perfil-avatar" aria-hidden="true">
                     {paciente?.nombre?.charAt(0).toUpperCase() || usuario.email?.charAt(0).toUpperCase() || "P"}
                 </div>
 
@@ -83,7 +83,7 @@ function PerfilPaciente({ usuario }) {
             </div>
 
             {!usuario.perfilId && (
-                <div className="perfil-alert">
+                <div className="perfil-alert" role="alert">
                     Este usuario todavía no tiene un perfil de paciente asociado.
                 </div>
             )}

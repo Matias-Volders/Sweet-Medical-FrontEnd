@@ -12,7 +12,7 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="navbar">
+        <nav className="navbar" aria-label="Navegación principal">
 
             <div className="navbar-links">
                 {!estaLogueado && (
@@ -24,7 +24,7 @@ const Navbar = () => {
                 {estaLogueado && esPaciente && (
                     <>
 
-                        <Link to="/buscar-turnos">Buscar turnos</Link>
+                        <Link to="/buscar-turnos" aria-label="Buscar turnos disopnibles">Buscar turnos</Link>
                         <Link to="/paciente/turnos">Mis turnos</Link>
                         <Link to="/paciente/historial">Historial</Link>
                         <Link to="/notificaciones">Notificaciones</Link>
@@ -46,7 +46,7 @@ const Navbar = () => {
                 )}
 
                 {estaLogueado && (
-                    <button type="button" onClick={handleLogout} className="navbar-logout">
+                    <button type="button" onClick={handleLogout} className="navbar-logout" aria-label="Cerrar sesión de Sweet Medical">
                         Cerrar sesión
                     </button>
 
