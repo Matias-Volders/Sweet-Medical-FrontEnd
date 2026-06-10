@@ -11,7 +11,6 @@ import Popup from "../../../components/popup/Popup";
 import Select from "../../../components/select/Select";
 import TurnoCard from "../../../components/turnoCard/TurnoCard";
 import Input from "../../../components/input/Input";
-import Spinner from "../../../components/spinner/Spinner";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
