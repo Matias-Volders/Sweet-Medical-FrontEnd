@@ -1,0 +1,117 @@
+.paciente-page {
+    background-color: #ffffff;
+    color: #1a1a2e;
+    font-family: Arial, sans-serif;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.paciente-page h1 {
+    color: #00897b;
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.paciente-description {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 750px;
+    margin-bottom: 28px;
+    color: #546e7a;
+}
+
+.paciente-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.paciente-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: #1a1a2e;
+    background-color: #fff;
+    transition: 0.2s;
+}
+
+.paciente-card:hover {
+    border-color: #00897b;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
+}
+
+.paciente-card h2 {
+    color: #00897b;
+    margin-top: 0;
+}
+
+.turnos-lista,
+.historial-lista,
+.buscar-lista {
+    display: grid;
+    gap: 18px;
+    max-width: 700px;
+}
+
+.turno-paciente-card,
+.historial-card,
+.buscar-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px;
+    background-color: #fff;
+}
+
+.turno-paciente-card h2,
+.buscar-card h2 {
+    color: #00897b;
+    margin-top: 0;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.paciente-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 420px;
+    margin-bottom: 30px;
+}
+
+.paciente-form label {
+    font-weight: bold;
+    color: #546e7a;
+}
+
+.paciente-form input,
+.paciente-form select {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.paciente-form input:focus,
+.paciente-form select:focus {
+    outline: none;
+    border-color: #00897b;
+}
+
+@media (max-width: 850px) {
+    .paciente-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .paciente-page {
+        padding: 20px 16px;
+    }
+}

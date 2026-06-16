@@ -1,0 +1,76 @@
+.carrito-page {
+    background-color: #ffffff;
+    color: #1a1a2e;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.carrito-page h1 {
+    color: #00574f;
+    font-size: 30px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.carrito-description {
+    font-size: 16px;
+    color: #546e7a;
+    margin-bottom: 28px;
+}
+
+.carrito-vacio {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    background-color: white;
+}
+
+.carrito-vacio h2 {
+    color: #00574f;
+    margin-top: 0;
+}
+
+.carrito-link {
+    display: inline-block;
+    background-color: #00574f;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.carrito-link:hover {
+    background-color: #003d36;
+}
+
+.carrito-lista {
+    display: grid;
+    gap: 18px;
+    max-width: 750px;
+}
+
+.carrito-resumen {
+    margin-top: 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px;
+    max-width: 500px;
+    background-color: #e0f2f1;
+}
+
+.carrito-resumen h2 {
+    color: #0a4f49;
+    margin-top: 0;
+}
+
+.carrito-resumen-acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}

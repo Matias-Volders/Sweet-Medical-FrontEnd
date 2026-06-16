@@ -1,0 +1,19 @@
+.servicio-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.badge-especialidad {
+    background-color: #e0f2f1;
+    color: #00574f;
+}
+
+.badge-practica {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+}

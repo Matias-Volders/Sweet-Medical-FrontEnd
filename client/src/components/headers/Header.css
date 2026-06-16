@@ -1,0 +1,64 @@
+.header {
+    background-color: #00574f;
+    color: white;
+    padding: 12px 32px;
+    border-bottom: 3px solid #00695c;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    gap: 40px;
+    background-color: #00574f;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0;
+    background-color: transparent;
+    object-fit: contain;
+}
+
+.header-logo h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-logo p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: #b2dfdb;
+}
+
+.header-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.header-logo:visited {
+    color: white;
+}
+
+.header-logo:hover {
+    color: white;
+    text-decoration: none;
+}
+
+@media (max-width: 800px) {
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}

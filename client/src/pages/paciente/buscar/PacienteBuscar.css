@@ -1,0 +1,43 @@
+.paciente-buscar-page h1 {
+    color: #00897b;
+    font-size: 32px;
+}
+
+.paciente-buscar-page p {
+    color: #546e7a;
+}
+
+.buscar-form {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+    max-width: 500px;
+}
+
+.resultados {
+    margin-top: 35px;
+    display: grid;
+    gap: 18px;
+    max-width: 700px;
+}
+
+.resultados-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.ver-carrito-link {
+    background-color: #00897b;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.ver-carrito-link:hover {
+    background-color: #00695c;
+}
