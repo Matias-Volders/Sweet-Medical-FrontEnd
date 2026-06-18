@@ -105,12 +105,61 @@
     border-color: #00897b;
 }
 
-@media (max-width: 850px) {
-    .medico-grid {
-        grid-template-columns: 1fr;
-    }
+.mensaje-error {
+    max-width: 700px;
+    padding: 12px 14px;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    background-color: #ffebee;
+    color: #8e0000;
+}
 
-    .medico-page {
-        padding: 20px 16px;
+.mensaje-vacio {
+    max-width: 700px;
+    padding: 16px;
+    border: 1px dashed #b0bec5;
+    border-radius: 8px;
+    color: #546e7a;
+    background-color: #fafafa;
+}
+
+.resultados-pacientes {
+    display: grid;
+    gap: 12px;
+    max-width: 700px;
+    margin-bottom: 28px;
+}
+
+.paciente-resultado-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    background-color: #ffffff;
+}
+
+.paciente-resultado-card p {
+    margin: 5px 0;
+}
+
+.paciente-seleccionado {
+    max-width: 700px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.paciente-seleccionado h2,
+.resultados-pacientes h2 {
+    color: #00897b;
+}
+
+@media (max-width: 600px) {
+    .paciente-resultado-card {
+        align-items: stretch;
+        flex-direction: column;
     }
 }
