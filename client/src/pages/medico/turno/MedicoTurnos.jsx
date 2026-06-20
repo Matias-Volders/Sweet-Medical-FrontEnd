@@ -1,42 +1,101 @@
 import "../Medico.css";
-import Button from "../../../components/button/Button";
+
+import Spinner from "../../../components/spinner/Spinner";
+import { useAuth } from "../../../context/AuthContext";
+import { useMedicoTurnos } from "../../../hooks/useMedicoTurnos";
+
+import {
+    formatearEstado,
+    formatearFecha,
+    formatearHora,
+} from "../../../utils/turnoUtils";
 
 function MedicoTurnos() {
+    const { usuario } = useAuth();
+
+    const medicoId =
+        usuario?.perfilId ||
+        usuario?.medicoId;
+
+    const {
+        turnos,
+        cargando,
+        error,
+    } = useMedicoTurnos(medicoId);
+
     return (
-        <section className="medico-page" aria-label="Listado de turnos del médico">
+        <section
+            className="medico-page"
+            aria-label="Listado de turnos del médico"
+        >
             <h1>Mis turnos</h1>
 
-            <div className="turnos-lista" role="list" aria-label="Mis turnos">
-                <article className="turno-medico-card" role="listitem" aria-label="Turno de Consulta clínica con María González">
-                    <h2>Consulta clínica</h2>
-                    <p><strong>Paciente:</strong> María González</p>
-                    <p><strong>Fecha:</strong> 12/06/2026</p>
-                    <p><strong>Horario:</strong> 10:30 hs</p>
-                    <p><strong>Sede:</strong> Palermo</p>
-                    <p><strong>Estado:</strong> Confirmado</p>
+            {cargando && <Spinner />}
 
-                    <div className="acciones">
-                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
-                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
-                    </div>
-                </article>
+            {error && (
+                <p className="mensaje-error" role="alert">
+                    {error}
+                </p>
+            )}
 
-                <article className="turno-medico-card" role="listitem" aria-label="Turno de Cardiología con Juan Pérez">
-                    <h2>Cardiología</h2>
-                    <p><strong>Paciente:</strong> Juan Pérez</p>
-                    <p><strong>Fecha:</strong> 14/06/2026</p>
-                    <p><strong>Horario:</strong> 15:00 hs</p>
-                    <p><strong>Sede:</strong> Recoleta</p>
-                    <p><strong>Estado:</strong> Pendiente</p>
+            {!cargando && !error && turnos.length === 0 && (
+                <p className="mensaje-vacio" role="status">
+                    No tenés turnos futuros.
+                </p>
+            )}
 
-                    <div className="acciones">
-                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
-                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
-                    </div>
-                </article>
-            </div>
+            {!cargando && !error && turnos.length > 0 && (
+                <div
+                    className="turnos-lista"
+                    role="list"
+                    aria-label="Mis turnos"
+                >
+                    {turnos.map((turno) => (
+                        <article
+                            className="turno-medico-card"
+                            role="listitem"
+                            key={turno._id}
+                        >
+                            <h2>
+                                {turno.servicio?.nombre ||
+                                    "Servicio no informado"}
+                            </h2>
+
+                            <p>
+                                <strong>Paciente:</strong>{" "}
+                                {turno.paciente?.nombre ||
+                                    "No informado"}
+                            </p>
+
+                            <p>
+                                <strong>DNI:</strong>{" "}
+                                {turno.paciente?.dni ||
+                                    "No informado"}
+                            </p>
+
+                            <p>
+                                <strong>Fecha:</strong>{" "}
+                                {formatearFecha(turno.fechaHora)}
+                            </p>
+
+                            <p>
+                                <strong>Horario:</strong>{" "}
+                                {formatearHora(turno.fechaHora)}
+                            </p>
+
+                            <p>
+                                <strong>Sede:</strong>{" "}
+                                {turno.sede || "No informada"}
+                            </p>
+
+                            <p>
+                                <strong>Estado:</strong>{" "}
+                                {formatearEstado(turno.estado)}
+                            </p>
+                        </article>
+                    ))}
+                </div>
+            )}
         </section>
     );
 }

@@ -1,47 +1,196 @@
 import "../Medico.css";
+
 import Button from "../../../components/button/Button";
 import Input from "../../../components/input/Input";
-import { useState } from "react";
+import Spinner from "../../../components/spinner/Spinner";
+import { useAuth } from "../../../context/AuthContext";
+import { useMedicoHistorial } from "../../../hooks/useMedicoHistorial";
+
+import {
+    formatearEstado,
+    formatearFecha,
+    formatearHora,
+} from "../../../utils/turnoUtils";
 
 function MedicoHistorial() {
-    const [inputBusqueda, setBusqueda] = useState("");
+    const { usuario } = useAuth();
+
+    const medicoId =
+        usuario?.perfilId ||
+        usuario?.medicoId;
+
+    const {
+        busqueda,
+        setBusqueda,
+        resultados,
+        pacienteSeleccionado,
+        historial,
+        cargandoPacientes,
+        cargandoHistorial,
+        error,
+        mensaje,
+        buscarPacientes,
+        seleccionarPaciente,
+    } = useMedicoHistorial(medicoId);
+
+    const manejarSubmit = (event) => {
+        event.preventDefault();
+        buscarPacientes();
+    };
 
     return (
-        <section className="medico-page" aria-label="Historial de turnos por paciente">
+        <section
+            className="medico-page"
+            aria-label="Historial de turnos por paciente"
+        >
             <h1>Historial de paciente</h1>
 
-            <form className="medico-form">
+            <form
+                className="medico-form"
+                onSubmit={manejarSubmit}
+            >
                 <Input
                     label="Buscar paciente"
-                    placeholder="Nombre, apellido o DNI"
-                    value={inputBusqueda}
-                    onChange={e => setBusqueda(e.target.value)}
+                    placeholder="Nombre, usuario, correo o DNI"
+                    value={busqueda}
+                    onChange={(event) =>
+                        setBusqueda(event.target.value)
+                    }
                     required
                 />
 
-                <Button tipo="confirmar" ariaLabel="Buscar historial de turnos">Buscar historial</Button>
+                <Button
+                    type="submit"
+                    tipo="confirmar"
+                    disabled={cargandoPacientes}
+                >
+                    Buscar historial
+                </Button>
             </form>
 
-            <div className="historial-lista" role="list" aria-label="Resultados del historial">
-                <h2>Resultados</h2>
+            {cargandoPacientes && <Spinner />}
 
-                { /*Cambiar aria-label despues */ }
-                <div className="historial-card" role="listitem" aria-label="Turno de María González - Consulta clínica - Realizado">
-                    <p><strong>Paciente:</strong> María González</p>
-                    <p><strong>Servicio:</strong> Consulta clínica</p>
-                    <p><strong>Fecha:</strong> 02/05/2026</p>
-                    <p><strong>Estado:</strong> Realizado</p>
-                    <p><strong>Observación:</strong> Control general.</p>
-                </div>
+            {error && (
+                <p className="mensaje-error" role="alert">
+                    {error}
+                </p>
+            )}
 
-                <div className="historial-card" role="listitem" aria-label="Turno de María González - Cardiología - Cancelado">
-                    <p><strong>Paciente:</strong> María González</p>
-                    <p><strong>Servicio:</strong> Cardiología</p>
-                    <p><strong>Fecha:</strong> 18/04/2026</p>
-                    <p><strong>Estado:</strong> Cancelado</p>
-                    <p><strong>Observación:</strong> Cancelado por el paciente.</p>
+            {mensaje && (
+                <p className="mensaje-vacio" role="status">
+                    {mensaje}
+                </p>
+            )}
+
+            {resultados.length > 0 && (
+                <div className="resultados-pacientes">
+                    <h2>Pacientes encontrados</h2>
+
+                    {resultados.map((paciente) => (
+                        <article
+                            className="paciente-resultado-card"
+                            key={paciente._id}
+                        >
+                            <div>
+                                <p>
+                                    <strong>Nombre:</strong>{" "}
+                                    {paciente.nombre}
+                                </p>
+
+                                <p>
+                                    <strong>DNI:</strong>{" "}
+                                    {paciente.dni}
+                                </p>
+                            </div>
+
+                            <Button
+                                type="button"
+                                tipo="simple"
+                                onClick={() =>
+                                    seleccionarPaciente(
+                                        paciente
+                                    )
+                                }
+                            >
+                                Ver historial
+                            </Button>
+                        </article>
+                    ))}
                 </div>
-            </div>
+            )}
+
+            {pacienteSeleccionado && (
+                <div className="paciente-seleccionado">
+                    <h2>
+                        Historial de{" "}
+                        {pacienteSeleccionado.nombre}
+                    </h2>
+
+                    <p>
+                        <strong>DNI:</strong>{" "}
+                        {pacienteSeleccionado.dni}
+                    </p>
+                </div>
+            )}
+
+            {cargandoHistorial && <Spinner />}
+
+            {pacienteSeleccionado &&
+                !cargandoHistorial &&
+                !error &&
+                historial.length === 0 && (
+                    <p className="mensaje-vacio">
+                        No hay turnos anteriores con este
+                        paciente.
+                    </p>
+                )}
+
+            {!cargandoHistorial &&
+                historial.length > 0 && (
+                    <div className="historial-lista">
+                        {historial.map((turno) => (
+                            <article
+                                className="historial-card"
+                                key={turno._id}
+                            >
+                                <p>
+                                    <strong>Paciente:</strong>{" "}
+                                    {
+                                        pacienteSeleccionado
+                                            .nombre
+                                    }
+                                </p>
+
+                                <p>
+                                    <strong>Servicio:</strong>{" "}
+                                    {turno.servicio?.nombre ||
+                                        "No informado"}
+                                </p>
+
+                                <p>
+                                    <strong>Fecha:</strong>{" "}
+                                    {formatearFecha(
+                                        turno.fechaHora
+                                    )}
+                                </p>
+
+                                <p>
+                                    <strong>Horario:</strong>{" "}
+                                    {formatearHora(
+                                        turno.fechaHora
+                                    )}
+                                </p>
+
+                                <p>
+                                    <strong>Estado:</strong>{" "}
+                                    {formatearEstado(
+                                        turno.estado
+                                    )}
+                                </p>
+                            </article>
+                        ))}
+                    </div>
+                )}
         </section>
     );
 }

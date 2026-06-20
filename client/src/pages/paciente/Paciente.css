@@ -105,7 +105,23 @@
     outline: none;
     border-color: #00897b;
 }
+.mensaje-error {
+    max-width: 700px;
+    padding: 12px 14px;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    background-color: #ffebee;
+    color: #8e0000;
+}
 
+.mensaje-vacio {
+    max-width: 700px;
+    padding: 16px;
+    border: 1px dashed #b0bec5;
+    border-radius: 8px;
+    color: #546e7a;
+    background-color: #fafafa;
+}
 @media (max-width: 850px) {
     .paciente-grid {
         grid-template-columns: 1fr;
