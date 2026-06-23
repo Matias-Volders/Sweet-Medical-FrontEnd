@@ -26,3 +26,13 @@ export const obtenerHistorialPacientePorMedico = async (
 
     return response.data;
 };
+
+export const reservarTurno = async (
+    turnoId,
+    pacienteId
+) => {
+    const response = await apiClient.patch(`/turnos/${turnoId}/reservar`, {
+        pacienteId,
+    });
+    return response.data;
+};

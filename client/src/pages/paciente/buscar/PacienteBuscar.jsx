@@ -12,6 +12,8 @@ import Select from "../../../components/select/Select";
 import TurnoCard from "../../../components/turnoCard/TurnoCard";
 import Input from "../../../components/input/Input";
 import Spinner from "../../../components/spinner/Spinner";
+import ToastContainer from "../../../components/toasts/ToastContainer";
+import {useToast} from "../../../hooks/useToast";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
@@ -28,6 +30,7 @@ function PacienteBuscar() {
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [popupMensaje, setPopupMensaje] = useState('');
     const [cargando, setCargando] = useState(false);
+    const { toasts, agregarToast, quitarToast } = useToast();
 
     useEffect(() => {
         apiClient.get('/medicos').then(res => setMedicos(res.data));
@@ -170,7 +173,10 @@ function PacienteBuscar() {
                                     tipo="confirmar"
                                     ariaLabel="Preseleccionar turno"
                                     disabled={estaEnCarrito(turno._id)}
-                                    onClick={() => agregarTurno(turno)}
+                                    onClick={() => {
+                                        agregarTurno(turno);
+                                        agregarToast( "Turno preseleccionado con éxito", "exito");
+                                    }}
                                 >
                                     {estaEnCarrito(turno._id) ? "Ya preseleccionado" : "Preseleccionar turno"}
                                 </Button>
@@ -190,6 +196,9 @@ function PacienteBuscar() {
                 mensaje={popupMensaje}
                 onClose={() => setPopupMensaje('')}
             />
+
+            <ToastContainer toasts={toasts} onClose={quitarToast} />
+
         </section>
     );
 }

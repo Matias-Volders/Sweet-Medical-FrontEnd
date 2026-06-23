@@ -1,11 +1,37 @@
+import { useState } from 'react';
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext";
+import { useAuth } from "../../context/AuthContext";
+import { reservarTurno  } from "../../api/turnosApi"
 import "./Carrito.css";
 import Button from "../../components/button/Button";
 import TurnoCard from "../../components/turnoCard/TurnoCard";
+import ToastContainer from "../../components/toasts/ToastContainer";
+import {useToast} from "../../hooks/useToast";
+import {useMedicoDisponibilidad} from "../../hooks/useMedicoDisponibilidad";
 
 function Carrito() {
     const { turnosSeleccionados, eliminarTurno, vaciarCarrito } = useCarrito();
+    const { usuario } = useAuth();
+    const [cargando, setCargando] = useState(false);
+    const { toasts, agregarToast, quitarToast } = useToast();
+
+    const handleConfirmar = async () => {
+        setCargando(true);
+        try {
+            await Promise.all(
+                turnosSeleccionados.map((turno) =>
+                    reservarTurno(turno._id, usuario.pacienteId)
+                )
+            );
+            vaciarCarrito();
+            agregarToast( "Turnos confirmados con éxito", "exito");
+        } catch (error) {
+            agregarToast( "No se pudieron confirmar los turnos. Intente nuevamente en unos minutos.", "error");
+        } finally {
+            setCargando(false);
+        }
+    };
 
     return (
         <section className="carrito-page">
@@ -33,7 +59,10 @@ function Carrito() {
                                 accion={
                                     <Button
                                         tipo="cancelar"
-                                        onClick={() => eliminarTurno(turno._id)}
+                                        onClick={() => {
+                                            eliminarTurno(turno._id)
+                                            agregarToast( "Turno eliminado de preselección con éxito", "exito");
+                                        }}
                                         ariaLabel="Eliminar turno del carrito"
                                     >
                                         Eliminar
@@ -52,13 +81,20 @@ function Carrito() {
                             <Button tipo="simple" ariaLabel="Vaciar carrito" onClick={vaciarCarrito}>
                                 Vaciar carrito
                             </Button>
-                            <Button tipo="confirmar" ariaLabel="Confirmar preselección">
-                                Confirmar preselección
+                            <Button
+                                tipo="confirmar"
+                                ariaLabel="Confirmar preselección"
+                                onClick={handleConfirmar}
+                                disabled={cargando}
+                            >
+                                { cargando ? "Confirmando..." : "Confirmar preselección" }
                             </Button>
                         </div>
                     </div>
                 </>
             )}
+
+            <ToastContainer toasts={toasts} onClose={quitarToast} />
         </section>
     );
 }
