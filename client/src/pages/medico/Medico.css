@@ -156,7 +156,9 @@
 .resultados-pacientes h2 {
     color: #00897b;
 }
-
+.medico-form {
+    scroll-margin-top: 60px;
+}
 @media (max-width: 600px) {
     .paciente-resultado-card {
         align-items: stretch;

@@ -1,6 +1,14 @@
 import { useState, useEffect, useCallback } from "react";
 import { obtenerServicios } from "../api/serviciosApi";
-import {guardarDisponibilidad, obtenerDisponibilidad} from "../api/disponibilidadesApi";
+import {guardarDisponibilidad, obtenerDisponibilidad, actualizarDisponibilidad, eliminarDisponibilidad} from "../api/disponibilidadesApi";
+
+const estadoInicialFormulario = {
+    dia: "",
+    desde: "",
+    hasta: "",
+    servicio: "",
+    sede: ""
+};
 
 export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const [inputDia, setDia] = useState("");
@@ -8,10 +16,21 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const [inputHasta, setHasta] = useState("");
     const [inputSede, setSede] = useState("");
     const [inputServicio, setServicio] = useState("");
+
     const [servicios, setServicios] = useState([]);
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState("");
     const [disponibilidades, setDisponibilidades] = useState([]);
+    const [disponibilidadEditandoId, setDisponibilidadEditandoId] = useState(null)
+
+    const limpiarFormulario = useCallback(() => {
+        setDia(estadoInicialFormulario.dia);
+        setDesde(estadoInicialFormulario.desde);
+        setHasta(estadoInicialFormulario.hasta);
+        setServicio(estadoInicialFormulario.servicio);
+        setSede(estadoInicialFormulario.sede)
+        setDisponibilidadEditandoId(null);
+    }, []);
 
     const cargarDisponibilidades = useCallback(async () => {
         if (!medicoId) return;
@@ -32,40 +51,113 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         e.preventDefault();
         setCargando(true);
         setError("");
-        try {
-            await guardarDisponibilidad({
-                medicoId,
-                servicioId: inputServicio,
-                diaSemana: inputDia,
-                horaDesde: inputDesde,
-                horaHasta: inputHasta,
-            });
-            setDia("");
-            setDesde("");
-            setHasta("");
-            setSede("");
-            setServicio("");
 
-            agregarToast("Disponibilidad guardada con éxito", "exito");
+        const disponibilidad = {
+            medicoId,
+            servicioId: inputServicio,
+            diaSemana: inputDia,
+            horaDesde: inputDesde,
+            horaHasta: inputHasta,
+            sede: inputSede
+        }
+
+        try {
+            if (disponibilidadEditandoId) {
+                await actualizarDisponibilidad(
+                    disponibilidadEditandoId,
+                    disponibilidad
+                );
+                agregarToast("Disponibilidad actualizada con éxito", "exito");
+            } else {
+                await guardarDisponibilidad(disponibilidad);
+                agregarToast("Disponibilidad guardada con éxito", "exito");
+            }
+
+            limpiarFormulario();
             await cargarDisponibilidades();
         } catch (err) {
             const mensaje = err.response?.data?.message || "No se pudo guardar la disponibilidad"
+            setError(mensaje);
             agregarToast(mensaje, "error");
         } finally {
             setCargando(false);
         }
-    }, [medicoId, inputDia, inputDesde, inputHasta, inputServicio]);
+    }, [
+        medicoId,
+        inputDia,
+        inputDesde,
+        inputHasta,
+        inputServicio,
+        inputSede,
+        disponibilidadEditandoId,
+        limpiarFormulario,
+        cargarDisponibilidades,
+        agregarToast,
+    ]);
+
+    const iniciarEdicion = useCallback((disponibilidad) => {
+        setDisponibilidadEditandoId(disponibilidad._id);
+        setDia(disponibilidad.diaSemana || "");
+        setDesde(disponibilidad.horaDesde || "");
+        setHasta(disponibilidad.horaHasta || "");
+        setServicio(disponibilidad.servicioId?._id || disponibilidad.servicioId || "");
+        setSede(disponibilidad.sede || "");
+    }, []);
+
+    const cancelarEdicion = useCallback(() => {
+        limpiarFormulario();
+    }, [limpiarFormulario]);
+
+    const handleEliminar = useCallback(async (disponibilidadId) => {
+        const confirma = window.confirm(
+            "¿Seguro que querés eliminar esta disponibilidad?"
+        );
+
+        if (!confirma) return;
+
+        setCargando(true);
+        setError("");
+
+        try {
+            await eliminarDisponibilidad(disponibilidadId);
+            agregarToast("Disponibilidad eliminada con éxito", "exito");
+
+            if (disponibilidadEditandoId === disponibilidadId) {
+                limpiarFormulario();
+            }
+
+            await cargarDisponibilidades();
+        } catch (err) {
+            const mensaje =
+                err.response?.data?.message ||
+                "No se pudo eliminar la disponibilidad";
+
+            setError(mensaje);
+            agregarToast(mensaje, "error");
+        } finally {
+            setCargando(false);
+        }
+    }, [
+        agregarToast,
+        cargarDisponibilidades,
+        disponibilidadEditandoId,
+        limpiarFormulario,
+    ]);
 
     return {
         inputDia, setDia,
         inputDesde, setDesde,
         inputHasta, setHasta,
-        inputSede, setSede,
         inputServicio, setServicio,
+        inputSede, setSede,
         servicios,
         cargando,
         error,
         handleGuardar,
         disponibilidades,
-    }
+        disponibilidadEditandoId,
+        iniciarEdicion,
+        cancelarEdicion,
+        handleEliminar,
+    };
 }

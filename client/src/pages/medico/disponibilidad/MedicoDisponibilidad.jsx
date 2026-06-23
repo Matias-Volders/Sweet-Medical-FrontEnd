@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import "../Medico.css";
 import Button from "../../../components/button/Button";
 import Input from "../../../components/input/Input";
@@ -8,26 +9,41 @@ import {useToast} from "../../../hooks/useToast";
 import ToastContainer from "../../../components/toasts/ToastContainer";
 
 function MedicoDisponibilidad() {
+    const formularioRef = useRef(null);
     const { usuario } = useAuth();
     const { toasts, agregarToast, quitarToast } = useToast();
+    const medicoId = usuario?.perfilId || usuario?.medicoId;
+
     const {
         inputDia, setDia,
         inputDesde, setDesde,
         inputHasta, setHasta,
-        inputSede, setSede,
         inputServicio, setServicio,
+        inputSede, setSede,
         servicios,
         cargando,
-        error,
         handleGuardar,
         disponibilidades,
-    } = useMedicoDisponibilidad(usuario.medicoId, agregarToast);
+        disponibilidadEditandoId,
+        iniciarEdicion,
+        cancelarEdicion,
+        handleEliminar,
+    } = useMedicoDisponibilidad(medicoId, agregarToast);
 
+    const estaEditando = Boolean(disponibilidadEditandoId);
+    const handleEditar = (disponibilidad) => {
+        iniciarEdicion(disponibilidad);
+
+        formularioRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+    };
     return (
         <section className="medico-page" aria-label="Gestión de disponibilidad médica">
             <h1>Disponibilidad médica</h1>
 
-            <form className="medico-form" onSubmit={handleGuardar}>
+            <form ref={formularioRef} className="medico-form" onSubmit={handleGuardar}>
                 <Select
                     label="Día de atención"
                     value={inputDia}
@@ -39,6 +55,8 @@ function MedicoDisponibilidad() {
                         { value: "MIERCOLES", label: "Miércoles" },
                         { value: "JUEVES", label: "Jueves" },
                         { value: "VIERNES", label: "Viernes" },
+                        { value: "SABADO", label: "Sabado" },
+                        { value: "DOMINGO", label: "Domingo" }
                     ]}
                 />
 
@@ -72,7 +90,27 @@ function MedicoDisponibilidad() {
                     required
                 />
 
-                <Button tipo="confirmar" ariaLabel="Guardar disponibilidad" disabled={cargando}>Guardar disponibilidad</Button>
+                <div className="acciones">
+                    <Button
+                        tipo="confirmar"
+                        ariaLabel={estaEditando ? "Guardar cambios de disponibilidad" : "Guardar disponibilidad"}
+                        disabled={cargando}
+                    >
+                        {estaEditando ? "Guardar cambios" : "Guardar disponibilidad"}
+                    </Button>
+
+                    {estaEditando && (
+                        <Button
+                            tipo="simple"
+                            ariaLabel="Cancelar edición de disponibilidad"
+                            type="button"
+                            onClick={cancelarEdicion}
+                            disabled={cargando}
+                        >
+                            Cancelar edición
+                        </Button>
+                    )}
+                </div>
             </form>
 
             {disponibilidades.length > 0 && (
@@ -83,6 +121,27 @@ function MedicoDisponibilidad() {
                             <p><strong>Día:</strong> {d.diaSemana}</p>
                             <p><strong>Horario:</strong> {d.horaDesde} a {d.horaHasta}</p>
                             <p><strong>Servicio:</strong> {d.servicioId?.nombre || "No informado"}</p>
+                            <div className="acciones">
+                                <Button
+                                    tipo="simple"
+                                    type="button"
+                                    ariaLabel={`Editar disponibilidad del ${d.diaSemana}`}
+                                    onClick={() => handleEditar(d)}
+                                    disabled={cargando}
+                                >
+                                    Editar
+                                </Button>
+
+                                <Button
+                                    tipo="cancelar"
+                                    type="button"
+                                    ariaLabel={`Eliminar disponibilidad del ${d.diaSemana}`}
+                                    onClick={() => handleEliminar(d._id)}
+                                    disabled={cargando}
+                                >
+                                    Eliminar
+                                </Button>
+                            </div>
                         </article>
                     ))}
                 </div>
