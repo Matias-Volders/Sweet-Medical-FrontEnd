@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
-import { obtenerTurnosMedico } from "../api/turnosApi";
+import {
+    cancelarTurnoMedico,
+    marcarTurnoRealizado,
+    obtenerTurnosMedico,
+    proponerCambioFecha,
+    responderPropuestaCambio,
+} from "../api/turnosApi";
 import { obtenerPacientes } from "../api/pacienteApi";
 import apiClient from "../api/apiClient";
 
-const ESTADOS_FUTUROS = ["RESERVADO", "CONFIRMADO"];
+const ESTADOS_ACCIONABLES = ["RESERVADO", "CONFIRMADO"];
 
-const esTurnoFuturo = (turno) => {
-    const fecha = new Date(turno.fechaHora);
-
-    return (
-        !Number.isNaN(fecha.getTime()) &&
-        fecha >= new Date() &&
-        ESTADOS_FUTUROS.includes(turno.estado)
-    );
+const esTurnoAccionable = (turno) => {
+    return ESTADOS_ACCIONABLES.includes(turno.estado);
 };
 
 const obtenerId = (relacion) => {
@@ -28,6 +28,7 @@ const obtenerId = (relacion) => {
 export const useMedicoTurnos = (medicoId) => {
     const [turnos, setTurnos] = useState([]);
     const [cargando, setCargando] = useState(true);
+    const [cargandoAccion, setCargandoAccion] = useState(false);
     const [error, setError] = useState("");
 
     const cargarTurnos = useCallback(async () => {
@@ -66,7 +67,7 @@ export const useMedicoTurnos = (medicoId) => {
             );
 
             const turnosCompletos = (turnosObtenidos || [])
-                .filter(esTurnoFuturo)
+                .filter(esTurnoAccionable)
                 .map((turno) => ({
                     ...turno,
 
@@ -110,10 +111,87 @@ export const useMedicoTurnos = (medicoId) => {
         cargarTurnos();
     }, [cargarTurnos]);
 
+    const ejecutarAccion = useCallback(async (
+        accion,
+        mensajeError
+    ) => {
+        try {
+            setCargandoAccion(true);
+            setError("");
+
+            await accion();
+            await cargarTurnos();
+
+            return true;
+        } catch (error) {
+            console.error(mensajeError, error);
+
+            setError(
+                error.response?.data?.message ||
+                mensajeError
+            );
+
+            return false;
+        } finally {
+            setCargandoAccion(false);
+        }
+    }, [cargarTurnos]);
+
+    const cancelarTurno = useCallback(async (
+        turnoId,
+        motivo
+    ) => {
+        return ejecutarAccion(
+            () => cancelarTurnoMedico(turnoId, medicoId, motivo),
+            "No se pudo cancelar el turno."
+        );
+    }, [medicoId, ejecutarAccion]);
+
+    const marcarRealizado = useCallback(async (
+        turnoId
+    ) => {
+        return ejecutarAccion(
+            () => marcarTurnoRealizado(turnoId, medicoId),
+            "No se pudo marcar el turno como realizado."
+        );
+    }, [medicoId, ejecutarAccion]);
+
+    const proponerCambio = useCallback(async (
+        turnoId,
+        nuevaFechaHora
+    ) => {
+        return ejecutarAccion(
+            () => proponerCambioFecha(turnoId, {
+                nuevaFechaHora,
+                propuestoPor: "MEDICO",
+                actorId: medicoId,
+            }),
+            "No se pudo proponer el cambio de fecha."
+        );
+    }, [medicoId, ejecutarAccion]);
+
+    const responderCambioFecha = useCallback(async (
+        turnoId,
+        aceptar
+    ) => {
+        return ejecutarAccion(
+            () => responderPropuestaCambio(turnoId, {
+                aceptar,
+                actorId: medicoId,
+            }),
+            "No se pudo responder la propuesta de cambio."
+        );
+    }, [medicoId, ejecutarAccion]);
+
     return {
         turnos,
         cargando,
+        cargandoAccion,
         error,
         recargarTurnos: cargarTurnos,
+        cancelarTurno,
+        marcarRealizado,
+        proponerCambio,
+        responderCambioFecha,
     };
 };

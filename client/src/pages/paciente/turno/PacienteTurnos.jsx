@@ -1,14 +1,9 @@
 import "../Paciente.css";
 
 import Spinner from "../../../components/spinner/Spinner";
+import TurnoPacienteCard from "../../../components/turnos/TurnoPacienteCard";
 import { useAuth } from "../../../context/AuthContext";
 import { usePacienteTurnos } from "../../../hooks/usePacienteTurnos";
-
-import {
-    formatearEstado,
-    formatearFecha,
-    formatearHora,
-} from "../../../utils/turnoUtils";
 
 function PacienteTurnos() {
     const { usuario } = useAuth();
@@ -20,7 +15,11 @@ function PacienteTurnos() {
     const {
         turnos,
         cargando,
+        cargandoAccion,
         error,
+        cancelarTurno,
+        solicitarCambioFecha,
+        responderCambioFecha,
     } = usePacienteTurnos(pacienteId);
 
     return (
@@ -31,7 +30,8 @@ function PacienteTurnos() {
             <h1>Mis turnos</h1>
 
             <p className="paciente-description">
-                Acá podés consultar tus próximos turnos.
+                Acá podés consultar tus próximos turnos, cancelarlos o solicitar
+                un cambio de fecha.
             </p>
 
             {cargando && <Spinner />}
@@ -55,42 +55,14 @@ function PacienteTurnos() {
                     aria-label="Turnos futuros"
                 >
                     {turnos.map((turno) => (
-                        <article
-                            className="turno-paciente-card"
-                            role="listitem"
+                        <TurnoPacienteCard
                             key={turno._id}
-                        >
-                            <h2>
-                                {turno.servicio?.nombre ||
-                                    "Servicio no informado"}
-                            </h2>
-
-                            <p>
-                                <strong>Médico:</strong>{" "}
-                                {turno.profesional?.nombre ||
-                                    "No informado"}
-                            </p>
-
-                            <p>
-                                <strong>Fecha:</strong>{" "}
-                                {formatearFecha(turno.fechaHora)}
-                            </p>
-
-                            <p>
-                                <strong>Horario:</strong>{" "}
-                                {formatearHora(turno.fechaHora)}
-                            </p>
-
-                            <p>
-                                <strong>Sede:</strong>{" "}
-                                {turno.sede || "No informada"}
-                            </p>
-
-                            <p>
-                                <strong>Estado:</strong>{" "}
-                                {formatearEstado(turno.estado)}
-                            </p>
-                        </article>
+                            turno={turno}
+                            cargandoAccion={cargandoAccion}
+                            cancelarTurno={cancelarTurno}
+                            solicitarCambioFecha={solicitarCambioFecha}
+                            responderCambioFecha={responderCambioFecha}
+                        />
                     ))}
                 </div>
             )}
