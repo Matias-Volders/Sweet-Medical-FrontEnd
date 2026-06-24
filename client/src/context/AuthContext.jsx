@@ -80,6 +80,7 @@ export const AuthProvider = ({ children }) => {
                 login,
                 logout,
                 cargandoSesion,
+                setUsuario,
                 estaLogueado: !!usuario,
                 esPaciente: usuario?.rol === "PACIENTE",
                 esMedico: usuario?.rol === "MEDICO",
