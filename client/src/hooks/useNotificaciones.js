@@ -44,18 +44,13 @@ export function useNotificaciones(usuarioId) {
         try {
             await marcarNotificacionComoLeida(notificacionId);
 
-            setNoLeidas((prev) => {
-                const notificacion = prev.find((n) => n._id === notificacionId);
+            const notificacion = noLeidas.find((n) => n._id === notificacionId);
 
-                if (notificacion) {
-                    setLeidas((leidasPrev) => [
-                        { ...notificacion, leida: true },
-                        ...leidasPrev,
-                    ]);
-                }
+            setNoLeidas((prev) => prev.filter((n) => n._id !== notificacionId));
 
-                return prev.filter((n) => n._id !== notificacionId);
-            });
+            if (notificacion) {
+                setLeidas((prev) => [{ ...notificacion, leida: true }, ...prev]);
+            }
         } catch (e) {
             console.error("Error al marcar notificación como leída:", e);
         }
