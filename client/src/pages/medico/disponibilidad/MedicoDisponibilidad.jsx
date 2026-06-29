@@ -5,6 +5,7 @@ import Button from "../../../components/button/Button";
 import Input from "../../../components/input/Input";
 import Select from "../../../components/select/Select";
 import Modal from "../../../components/modal/Modal";
+import Skeleton from "../../../components/skeleton/Skeleton";
 import { useAuth } from "../../../context/AuthContext";
 import { useMedicoDisponibilidad } from "../../../hooks/useMedicoDisponibilidad";
 import { useToast } from "../../../hooks/useToast";
@@ -37,6 +38,7 @@ function MedicoDisponibilidad() {
         inputServicio, setServicio,
         servicios,
         cargando,
+        cargandoLista,
         handleGuardar,
         disponibilidades,
         disponibilidadEditandoId,
@@ -91,7 +93,11 @@ function MedicoDisponibilidad() {
                 </Button>
             </div>
 
-            {disponibilidadesOrdenadas.length === 0 ? (
+            {cargandoLista ? (
+                <div className="disponibilidad-grid" aria-busy="true" aria-live="polite">
+                    {[1, 2, 3].map((i) => <Skeleton key={i} />)}
+                </div>
+            ) : disponibilidadesOrdenadas.length === 0 ? (
                 <div className="disponibilidad-empty" role="status" aria-live="polite">
                     Todavía no tenés disponibilidad configurada.
                 </div>

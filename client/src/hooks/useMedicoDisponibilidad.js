@@ -17,6 +17,7 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
 
     const [servicios, setServicios] = useState([]);
     const [cargando, setCargando] = useState(false);
+    const [cargandoLista, setCargandoLista] = useState(true);
     const [error, setError] = useState("");
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [disponibilidadEditandoId, setDisponibilidadEditandoId] = useState(null)
@@ -32,12 +33,14 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const cargarDisponibilidades = useCallback(async () => {
         if (!medicoId) return;
         const data = await obtenerDisponibilidad(medicoId);
-        console.log(data);
         setDisponibilidades(data);
     }, [medicoId]);
 
     useEffect(() => {
-        cargarDisponibilidades().catch(console.error); // para que no se pierda el error si falla la llamada
+        setCargandoLista(true);
+        cargarDisponibilidades()
+            .catch(console.error)
+            .finally(() => setCargandoLista(false));
     }, [cargarDisponibilidades]);
 
     useEffect(() => {
@@ -148,6 +151,7 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         inputServicio, setServicio,
         servicios,
         cargando,
+        cargandoLista,
         error,
         handleGuardar,
         disponibilidades,
