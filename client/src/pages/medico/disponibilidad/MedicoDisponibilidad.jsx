@@ -47,6 +47,12 @@ function MedicoDisponibilidad() {
 
     const estaEditando = Boolean(disponibilidadEditandoId);
 
+    const ordenDias = DIAS.map((d) => d.value);
+
+    const disponibilidadesOrdenadas = [...disponibilidades].sort(
+        (a, b) => ordenDias.indexOf(a.diaSemana?.toLowerCase()) - ordenDias.indexOf(b.diaSemana?.toLowerCase())
+    );
+
     const abrirModalNueva = () => {
         cancelarEdicion();
         setModalAbierto(true);
@@ -85,13 +91,13 @@ function MedicoDisponibilidad() {
                 </Button>
             </div>
 
-            {disponibilidades.length === 0 ? (
+            {disponibilidadesOrdenadas.length === 0 ? (
                 <div className="disponibilidad-empty" role="status" aria-live="polite">
                     Todavía no tenés disponibilidad configurada.
                 </div>
             ) : (
                 <div className="disponibilidad-grid" role="list" aria-label="Disponibilidad actual del médico">
-                    {disponibilidades.map((d) => (
+                    {disponibilidadesOrdenadas.map((d) => (
                         <article className="disponibilidad-card" key={d._id} role="listitem">
                             <h3>{formatearDia(d.diaSemana)}</h3>
 
