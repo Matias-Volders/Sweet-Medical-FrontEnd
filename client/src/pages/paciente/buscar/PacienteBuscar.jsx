@@ -146,7 +146,7 @@ function PacienteBuscar() {
                     onChange={e => setFecha(e.target.value)}
                 />
 
-                <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando}>Buscar</Button>
+                <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando} type="submit">Buscar</Button>
             </form>
 
             {cargando &&

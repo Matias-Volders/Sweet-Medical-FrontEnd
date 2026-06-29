@@ -68,7 +68,7 @@ const Login = () => {
 
                     {cargando && <Spinner />}
 
-                    <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando}>
+                    <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando} type="submit">
                         {cargando ? "Ingresando..." : "Ingresar"}
                     </Button>
                 </form>
