@@ -35,7 +35,6 @@ function MedicoDisponibilidad() {
         inputDesde, setDesde,
         inputHasta, setHasta,
         inputServicio, setServicio,
-        inputSede, setSede,
         servicios,
         cargando,
         handleGuardar,
@@ -98,7 +97,6 @@ function MedicoDisponibilidad() {
 
                             <p><strong>Horario:</strong> {d.horaDesde} a {d.horaHasta}</p>
                             <p><strong>Servicio:</strong> {d.servicioId?.nombre || "No informado"}</p>
-                            <p><strong>Sede:</strong> {d.sede}</p>
 
                             <div className="acciones">
                                 <Button
@@ -161,14 +159,6 @@ function MedicoDisponibilidad() {
                             type="time"
                             value={inputHasta}
                             onChange={(e) => setHasta(e.target.value)}
-                            required
-                        />
-
-                        <Input
-                            label="Sede"
-                            placeholder="Ej: Palermo"
-                            value={inputSede}
-                            onChange={(e) => setSede(e.target.value)}
                             required
                         />
 

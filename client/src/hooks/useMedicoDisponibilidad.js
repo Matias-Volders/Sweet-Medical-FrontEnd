@@ -7,14 +7,12 @@ const estadoInicialFormulario = {
     desde: "",
     hasta: "",
     servicio: "",
-    sede: ""
 };
 
 export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const [inputDia, setDia] = useState("");
     const [inputDesde, setDesde] = useState("");
     const [inputHasta, setHasta] = useState("");
-    const [inputSede, setSede] = useState("");
     const [inputServicio, setServicio] = useState("");
 
     const [servicios, setServicios] = useState([]);
@@ -28,7 +26,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         setDesde(estadoInicialFormulario.desde);
         setHasta(estadoInicialFormulario.hasta);
         setServicio(estadoInicialFormulario.servicio);
-        setSede(estadoInicialFormulario.sede)
         setDisponibilidadEditandoId(null);
     }, []);
 
@@ -59,7 +56,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
             diaSemana: inputDia,
             horaDesde: inputDesde,
             horaHasta: inputHasta,
-            sede: inputSede
         }
 
         try {
@@ -91,7 +87,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         inputDesde,
         inputHasta,
         inputServicio,
-        inputSede,
         disponibilidadEditandoId,
         limpiarFormulario,
         cargarDisponibilidades,
@@ -104,7 +99,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         setDesde(disponibilidad.horaDesde || "");
         setHasta(disponibilidad.horaHasta || "");
         setServicio(disponibilidad.servicioId?._id || disponibilidad.servicioId || "");
-        setSede(disponibilidad.sede || "");
     }, []);
 
     const cancelarEdicion = useCallback(() => {
@@ -152,7 +146,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         inputDesde, setDesde,
         inputHasta, setHasta,
         inputServicio, setServicio,
-        inputSede, setSede,
         servicios,
         cargando,
         error,
