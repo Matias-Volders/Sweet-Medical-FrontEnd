@@ -75,10 +75,12 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
 
             limpiarFormulario();
             await cargarDisponibilidades();
+            return true;
         } catch (err) {
             const mensaje = err.response?.data?.message || "No se pudo guardar la disponibilidad"
             setError(mensaje);
             agregarToast(mensaje, "error");
+            return false;
         } finally {
             setCargando(false);
         }
