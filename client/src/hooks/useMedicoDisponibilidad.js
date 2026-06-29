@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { obtenerServicios } from "../api/serviciosApi";
+import { obtenerServiciosDelMedico } from "../api/serviciosApi";
 import {guardarDisponibilidad, obtenerDisponibilidad, actualizarDisponibilidad, eliminarDisponibilidad} from "../api/disponibilidadesApi";
 
 const estadoInicialFormulario = {
@@ -7,18 +7,17 @@ const estadoInicialFormulario = {
     desde: "",
     hasta: "",
     servicio: "",
-    sede: ""
 };
 
 export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const [inputDia, setDia] = useState("");
     const [inputDesde, setDesde] = useState("");
     const [inputHasta, setHasta] = useState("");
-    const [inputSede, setSede] = useState("");
     const [inputServicio, setServicio] = useState("");
 
     const [servicios, setServicios] = useState([]);
     const [cargando, setCargando] = useState(false);
+    const [cargandoLista, setCargandoLista] = useState(true);
     const [error, setError] = useState("");
     const [disponibilidades, setDisponibilidades] = useState([]);
     const [disponibilidadEditandoId, setDisponibilidadEditandoId] = useState(null)
@@ -28,24 +27,26 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         setDesde(estadoInicialFormulario.desde);
         setHasta(estadoInicialFormulario.hasta);
         setServicio(estadoInicialFormulario.servicio);
-        setSede(estadoInicialFormulario.sede)
         setDisponibilidadEditandoId(null);
     }, []);
 
     const cargarDisponibilidades = useCallback(async () => {
         if (!medicoId) return;
         const data = await obtenerDisponibilidad(medicoId);
-        console.log(data);
         setDisponibilidades(data);
     }, [medicoId]);
 
     useEffect(() => {
-        cargarDisponibilidades().catch(console.error); // para que no se pierda el error si falla la llamada
+        setCargandoLista(true);
+        cargarDisponibilidades()
+            .catch(console.error)
+            .finally(() => setCargandoLista(false));
     }, [cargarDisponibilidades]);
 
     useEffect(() => {
-        obtenerServicios().then(setServicios)
-    }, []);
+        if (!medicoId) return;
+        obtenerServiciosDelMedico(medicoId).then(setServicios);
+    }, [medicoId]);
 
     const handleGuardar = useCallback(async (e) => {
         e.preventDefault();
@@ -58,7 +59,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
             diaSemana: inputDia,
             horaDesde: inputDesde,
             horaHasta: inputHasta,
-            sede: inputSede
         }
 
         try {
@@ -75,10 +75,12 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
 
             limpiarFormulario();
             await cargarDisponibilidades();
+            return true;
         } catch (err) {
             const mensaje = err.response?.data?.message || "No se pudo guardar la disponibilidad"
             setError(mensaje);
             agregarToast(mensaje, "error");
+            return false;
         } finally {
             setCargando(false);
         }
@@ -88,7 +90,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         inputDesde,
         inputHasta,
         inputServicio,
-        inputSede,
         disponibilidadEditandoId,
         limpiarFormulario,
         cargarDisponibilidades,
@@ -101,7 +102,6 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         setDesde(disponibilidad.horaDesde || "");
         setHasta(disponibilidad.horaHasta || "");
         setServicio(disponibilidad.servicioId?._id || disponibilidad.servicioId || "");
-        setSede(disponibilidad.sede || "");
     }, []);
 
     const cancelarEdicion = useCallback(() => {
@@ -149,9 +149,9 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         inputDesde, setDesde,
         inputHasta, setHasta,
         inputServicio, setServicio,
-        inputSede, setSede,
         servicios,
         cargando,
+        cargandoLista,
         error,
         handleGuardar,
         disponibilidades,
