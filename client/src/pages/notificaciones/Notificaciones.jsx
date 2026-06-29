@@ -4,7 +4,9 @@ import NotificationCard from "../../components/cards/NotificationCard";
 import Skeleton from "../../components/skeleton/Skeleton";
 import Button from "../../components/button/Button";
 import { useAuth } from "../../context/AuthContext";
+import {useEffect} from "react";
 import { useNotificaciones } from "../../hooks/useNotificaciones";
+import Paginacion from "../../components/paginacion/Paginacion";
 
 const TIPO_LABELS = {
     TURNO_RESERVADO: "Turno reservado",
@@ -16,13 +18,31 @@ const TIPO_LABELS = {
     PROPUESTA_RECHAZADA: "Propuesta rechazada",
     RECORDATORIO: "Recordatorio",
 };
+const PAGE_SIZE = 5;
 
 function Notificaciones() {
     const { usuario } = useAuth();
     const { noLeidas, leidas, cargando, error, marcarComoLeida } = useNotificaciones(usuario?.id);
     const [tab, setTab] = useState("no-leidas");
 
-    const notificacionesAMostrar = tab === "no-leidas" ? noLeidas : leidas;
+    const [paginasNoLeidas, setPaginasNoLeidas] = useState(1);
+    const [paginaLeidas, setPaginaLeidas] = useState(1);
+
+    const paginaActual = tab === "no-leidas" ? paginasNoLeidas : paginaLeidas
+    const setPaginaActual = tab === "no-leidas" ? setPaginasNoLeidas : setPaginaLeidas
+
+    const listaCompleta = tab === "no-leidas" ? noLeidas : leidas;
+    const totalPaginas = Math.max(1, Math.ceil(listaCompleta.length / PAGE_SIZE));
+
+    const notificacionesAMostrar = listaCompleta.slice(
+        (paginaActual - 1) * PAGE_SIZE,
+        paginaActual * PAGE_SIZE
+    );
+
+    useEffect(() => {
+        const total = Math.max(1, Math.ceil(noLeidas.length / PAGE_SIZE));
+        if (paginasNoLeidas > total) setPaginasNoLeidas(total);
+    }, [noLeidas.length, paginasNoLeidas]);
 
     return (
         <section className="notificaciones-page" aria-label="Centro de notificaciones">
@@ -68,6 +88,7 @@ function Notificaciones() {
                         : "Todavía no leíste ninguna notificación."}
                 </div>
             ) : (
+                <>
                 <div className="notificaciones-lista" role="list" aria-label="Listado de notificaciones">
                     {notificacionesAMostrar.map((notificacion) => (
                         <button
@@ -87,7 +108,15 @@ function Notificaciones() {
                         </button>
                     ))}
                 </div>
-            )}
+            {totalPaginas > 1 && (
+                    <Paginacion
+                        currentPage={paginaActual}
+                        totalPaginas={totalPaginas}
+                        onPageChange={setPaginaActual}
+                    />
+                )}
+            </>
+        )}
         </section>
     );
 }
