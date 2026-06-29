@@ -86,7 +86,6 @@ function MedicoDisponibilidad() {
                 <Button
                     tipo="confirmar"
                     type="button"
-                    ariaLabel="Agregar nueva disponibilidad"
                     onClick={abrirModalNueva}
                 >
                     Agregar disponibilidad
@@ -105,7 +104,7 @@ function MedicoDisponibilidad() {
                 <div className="disponibilidad-grid" role="list" aria-label="Disponibilidad actual del médico">
                     {disponibilidadesOrdenadas.map((d) => (
                         <article className="disponibilidad-card" key={d._id} role="listitem">
-                            <h3>{formatearDia(d.diaSemana)}</h3>
+                            <h2>{formatearDia(d.diaSemana)}</h2>
 
                             <p><strong>Horario:</strong> {d.horaDesde} a {d.horaHasta}</p>
                             <p><strong>Servicio:</strong> {d.servicioId?.nombre || "No informado"}</p>
