@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { obtenerServicios } from "../api/serviciosApi";
+import { obtenerServiciosDelMedico } from "../api/serviciosApi";
 import {guardarDisponibilidad, obtenerDisponibilidad, actualizarDisponibilidad, eliminarDisponibilidad} from "../api/disponibilidadesApi";
 
 const estadoInicialFormulario = {
@@ -44,8 +44,9 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     }, [cargarDisponibilidades]);
 
     useEffect(() => {
-        obtenerServicios().then(setServicios)
-    }, []);
+        if (!medicoId) return;
+        obtenerServiciosDelMedico(medicoId).then(setServicios);
+    }, [medicoId]);
 
     const handleGuardar = useCallback(async (e) => {
         e.preventDefault();
