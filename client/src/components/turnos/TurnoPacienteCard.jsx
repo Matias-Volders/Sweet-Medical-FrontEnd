@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "../button/Button";
 import FormularioCambioFecha from "./FormularioCambioFecha";
+import FormularioCancelacion from "./FormularioCancelacion";
 
 import {
     formatearEstado,
@@ -16,6 +17,7 @@ function TurnoPacienteCard({
                                responderCambioFecha,
                            }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
+    const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
 
     const propuestaPendiente =
         turno.propuestaCambio?.estado === "PENDIENTE";
@@ -28,24 +30,11 @@ function TurnoPacienteCard({
         propuestaPendiente &&
         turno.propuestaCambio?.propuestoPor === "PACIENTE";
 
-    const handleCancelarTurno = async () => {
-        const motivo = window.prompt("Ingresá el motivo de cancelación:");
-
-        if (!motivo || !motivo.trim()) {
-            return;
-        }
-
-        const confirma = window.confirm(
-            "¿Seguro que querés cancelar este turno?"
-        );
-
-        if (!confirma) {
-            return;
-        }
-
-        const cancelado = await cancelarTurno(turno._id, motivo.trim());
+    const handleCancelarTurno = async (motivo) => {
+        const cancelado = await cancelarTurno(turno._id, motivo);
 
         if (cancelado) {
+            setMostrarFormularioCancelacion(false);
             alert("Turno cancelado correctamente.");
         }
     };
@@ -131,7 +120,7 @@ function TurnoPacienteCard({
                     tipo="cancelar"
                     type="button"
                     ariaLabel="Cancelar turno"
-                    onClick={handleCancelarTurno}
+                    onClick={() => setMostrarFormularioCancelacion(true)}
                     disabled={cargandoAccion}
                 >
                     Cancelar turno
@@ -152,11 +141,19 @@ function TurnoPacienteCard({
 
             {mostrarFormularioCambio && (
                 <FormularioCambioFecha
+                    titulo="Solicitar cambio de fecha"
                     onSubmit={handleSolicitarCambio}
                     onClose={() => setMostrarFormularioCambio(false)}
                     disabled={cargandoAccion}
                     textoBoton="Enviar solicitud"
-                    className="paciente-form"
+                />
+            )}
+
+            {mostrarFormularioCancelacion && (
+                <FormularioCancelacion
+                    onConfirmar={handleCancelarTurno}
+                    onClose={() => setMostrarFormularioCancelacion(false)}
+                    disabled={cargandoAccion}
                 />
             )}
 

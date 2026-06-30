@@ -184,11 +184,11 @@ function TurnoMedicoCard({
 
             {mostrarFormularioCambio && (
                 <FormularioCambioFecha
+                    titulo="Proponer cambio de fecha"
                     onSubmit={handleProponerCambio}
                     onClose={() => setMostrarFormularioCambio(false)}
                     disabled={cargandoAccion}
                     textoBoton="Enviar propuesta"
-                    className="medico-form"
                 />
             )}
 
