@@ -1,16 +1,17 @@
+import { useState } from "react";
 import "../Medico.css";
 
 import Button from "../../../components/button/Button";
 import Input from "../../../components/input/Input";
 import Spinner from "../../../components/spinner/Spinner";
+import Skeleton from "../../../components/skeleton/Skeleton";
+import Paginacion from "../../../components/paginacion/Paginacion";
+import TurnoResumen from "../../../components/turnos/TurnoResumen";
 import { useAuth } from "../../../context/AuthContext";
 import { useMedicoHistorial } from "../../../hooks/useMedicoHistorial";
+import { claseEstado } from "../../../utils/turnoUtils";
 
-import {
-    formatearEstado,
-    formatearFecha,
-    formatearHora,
-} from "../../../utils/turnoUtils";
+const ITEMS_POR_PAGINA = 6;
 
 function MedicoHistorial() {
     const { usuario } = useAuth();
@@ -33,8 +34,19 @@ function MedicoHistorial() {
         seleccionarPaciente,
     } = useMedicoHistorial(medicoId);
 
+    const [paginaActual, setPaginaActual] = useState(1);
+
+    const totalPaginas = Math.max(1, Math.ceil(historial.length / ITEMS_POR_PAGINA));
+    const paginaSegura = Math.min(paginaActual, totalPaginas);
+
+    const historialDeLaPagina = historial.slice(
+        (paginaSegura - 1) * ITEMS_POR_PAGINA,
+        paginaSegura * ITEMS_POR_PAGINA
+    );
+
     const manejarSubmit = (event) => {
         event.preventDefault();
+        setPaginaActual(1);
         buscarPacientes();
     };
 
@@ -106,11 +118,10 @@ function MedicoHistorial() {
                             <Button
                                 type="button"
                                 tipo="simple"
-                                onClick={() =>
-                                    seleccionarPaciente(
-                                        paciente
-                                    )
-                                }
+                                onClick={() => {
+                                    setPaginaActual(1);
+                                    seleccionarPaciente(paciente);
+                                }}
                             >
                                 Ver historial
                             </Button>
@@ -133,64 +144,47 @@ function MedicoHistorial() {
                 </div>
             )}
 
-            {cargandoHistorial && <Spinner />}
+            {cargandoHistorial && (
+                <div className="historial-grid" aria-busy="true" aria-live="polite">
+                    {[1, 2, 3].map((i) => <Skeleton key={i} />)}
+                </div>
+            )}
 
             {pacienteSeleccionado &&
                 !cargandoHistorial &&
                 !error &&
                 historial.length === 0 && (
-                    <p className="mensaje-vacio">
-                        No hay turnos anteriores con este
-                        paciente.
+                    <p className="mensaje-vacio" role="status">
+                        No hay turnos anteriores con este paciente.
                     </p>
                 )}
 
-            {!cargandoHistorial &&
-                historial.length > 0 && (
-                    <div className="historial-lista">
-                        {historial.map((turno) => (
+            {!cargandoHistorial && historial.length > 0 && (
+                <>
+                    <div className="historial-grid" role="list" aria-label="Historial del paciente">
+                        {historialDeLaPagina.map((turno) => (
                             <article
-                                className="historial-card"
+                                className={`historial-card ${claseEstado(turno.estado)}`}
+                                role="listitem"
                                 key={turno._id}
                             >
-                                <p>
-                                    <strong>Paciente:</strong>{" "}
-                                    {
-                                        pacienteSeleccionado
-                                            .nombre
-                                    }
-                                </p>
-
-                                <p>
-                                    <strong>Servicio:</strong>{" "}
-                                    {turno.servicio?.nombre ||
-                                        "No informado"}
-                                </p>
-
-                                <p>
-                                    <strong>Fecha:</strong>{" "}
-                                    {formatearFecha(
-                                        turno.fechaHora
-                                    )}
-                                </p>
-
-                                <p>
-                                    <strong>Horario:</strong>{" "}
-                                    {formatearHora(
-                                        turno.fechaHora
-                                    )}
-                                </p>
-
-                                <p>
-                                    <strong>Estado:</strong>{" "}
-                                    {formatearEstado(
-                                        turno.estado
-                                    )}
-                                </p>
+                                <TurnoResumen turno={turno}>
+                                    <p>
+                                        <strong>Paciente:</strong>{" "}
+                                        {pacienteSeleccionado?.nombre || "No informado"}
+                                    </p>
+                                </TurnoResumen>
                             </article>
                         ))}
                     </div>
-                )}
+
+                    <Paginacion
+                        currentPage={paginaSegura}
+                        totalPaginas={totalPaginas}
+                        onPageChange={setPaginaActual}
+                    />
+                </>
+            )}
         </section>
     );
 }

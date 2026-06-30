@@ -110,3 +110,9 @@ export const formatearCobertura = (cobertura = "") => {
 
     return coberturas[cobertura] || cobertura;
 };
+
+export const claseEstado = (estado) => {
+    if (estado === "REALIZADO") return "historial-card-realizado";
+    if (estado === "CANCELADO") return "historial-card-cancelado";
+    return "";
+};

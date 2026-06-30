@@ -6,14 +6,9 @@ import Paginacion from "../../../components/paginacion/Paginacion";
 import TurnoResumen from "../../../components/turnos/TurnoResumen";
 import { useAuth } from "../../../context/AuthContext";
 import { usePacienteHistorial } from "../../../hooks/usePacienteHistorial";
+import { claseEstado } from "../../../utils/turnoUtils";
 
 const ITEMS_POR_PAGINA = 6;
-
-const claseEstado = (estado) => {
-    if (estado === "REALIZADO") return "historial-card-realizado";
-    if (estado === "CANCELADO") return "historial-card-cancelado";
-    return "";
-};
 
 function PacienteHistorial() {
     const { usuario } = useAuth();
