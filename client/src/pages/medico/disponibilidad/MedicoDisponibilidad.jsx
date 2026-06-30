@@ -79,7 +79,7 @@ function MedicoDisponibilidad() {
     };
 
     return (
-        <section className="medico-page" aria-label="Gestión de disponibilidad médica">
+        <section className="page-container" aria-label="Gestión de disponibilidad médica">
             <div className="disponibilidad-header">
                 <h1>Disponibilidad médica</h1>
 
@@ -140,7 +140,7 @@ function MedicoDisponibilidad() {
                     titulo={estaEditando ? "Editar disponibilidad" : "Agregar disponibilidad"}
                     onClose={cerrarModal}
                 >
-                    <form className="medico-form" onSubmit={handleSubmit}>
+                    <form className="role-form" onSubmit={handleSubmit}>
                         <Select
                             label="Día de atención"
                             value={inputDia}

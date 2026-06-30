@@ -40,13 +40,13 @@ function MedicoHistorial() {
 
     return (
         <section
-            className="medico-page"
+            className="page-container"
             aria-label="Historial de turnos por paciente"
         >
             <h1>Historial de paciente</h1>
 
             <form
-                className="medico-form"
+                className="role-form"
                 onSubmit={manejarSubmit}
             >
                 <Input

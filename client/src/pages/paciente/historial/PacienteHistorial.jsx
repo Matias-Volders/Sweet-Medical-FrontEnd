@@ -25,12 +25,12 @@ function PacienteHistorial() {
 
     return (
         <section
-            className="paciente-page"
+            className="page-container"
             aria-label="Mi historial de turnos"
         >
             <h1>Mi historial</h1>
 
-            <p className="paciente-description">
+            <p className="page-description">
                 Acá podés consultar tus turnos anteriores.
             </p>
 

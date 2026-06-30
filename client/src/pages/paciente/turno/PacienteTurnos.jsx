@@ -24,12 +24,12 @@ function PacienteTurnos() {
 
     return (
         <section
-            className="paciente-page"
+            className="page-container"
             aria-label="Mis turnos futuros"
         >
             <h1>Mis turnos</h1>
 
-            <p className="paciente-description">
+            <p className="page-description">
                 Acá podés consultar tus próximos turnos, cancelarlos o solicitar
                 un cambio de fecha.
             </p>
