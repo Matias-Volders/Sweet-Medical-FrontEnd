@@ -50,6 +50,21 @@
     transition: box-shadow 0.2s;
 }
 
+.turno-paciente-card h2,
+.turno-medico-card h2,
+.historial-card h2,
+.turno-card h2 {
+    color: #00897b;
+    margin-top: 0;
+}
+
+.turno-paciente-card p,
+.turno-medico-card p,
+.historial-card p,
+.turno-card p {
+    color: #546e7a;
+}
+
 .historial-card:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }

@@ -3,9 +3,9 @@ import Button from "../button/Button";
 import FormularioCambioFecha from "./FormularioCambioFecha";
 import FormularioCancelacion from "./FormularioCancelacion";
 import ModalConfirmacion from "../modal/ModalConfirmacion";
+import TurnoResumen from "./TurnoResumen";
 
 import {
-    formatearEstado,
     formatearFecha,
     formatearHora,
 } from "../../utils/turnoUtils";
@@ -65,34 +65,12 @@ function TurnoPacienteCard({
 
     return (
         <article className="turno-paciente-card" role="listitem">
-            <h2>
-                {turno.servicio?.nombre || "Servicio no informado"}
-            </h2>
-
-            <p>
-                <strong>Médico:</strong>{" "}
-                {turno.profesional?.nombre || "No informado"}
-            </p>
-
-            <p>
-                <strong>Fecha:</strong>{" "}
-                {formatearFecha(turno.fechaHora)}
-            </p>
-
-            <p>
-                <strong>Horario:</strong>{" "}
-                {formatearHora(turno.fechaHora)}
-            </p>
-
-            <p>
-                <strong>Sede:</strong>{" "}
-                {turno.sede || "No informada"}
-            </p>
-
-            <p>
-                <strong>Estado:</strong>{" "}
-                {formatearEstado(turno.estado)}
-            </p>
+            <TurnoResumen turno={turno}>
+                <p>
+                    <strong>Médico:</strong>{" "}
+                    {turno.profesional?.nombre || "No informado"}
+                </p>
+            </TurnoResumen>
 
             {propuestaPendiente && (
                 <p>

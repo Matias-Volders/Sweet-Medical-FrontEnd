@@ -25,11 +25,6 @@
     box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
 }
 
-.turno-paciente-card h2 {
-    color: #00897b;
-    margin-top: 0;
-}
-
 @media (max-width: 850px) {
     .page-container {
         padding: 20px 16px;
