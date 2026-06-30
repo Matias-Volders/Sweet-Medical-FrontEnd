@@ -1,5 +1,17 @@
 @import '../../styles/shared.css';
 
+.turno-paciente-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px;
+    background-color: #fff;
+}
+
+.turno-paciente-card h2 {
+    color: #00897b;
+    margin-top: 0;
+}
+
 @media (max-width: 850px) {
     .page-container {
         padding: 20px 16px;
