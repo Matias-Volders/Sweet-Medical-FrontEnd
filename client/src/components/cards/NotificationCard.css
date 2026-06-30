@@ -1,9 +1,9 @@
 .notification-card {
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 18px;
     border: 1px solid #e0e0e0;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
 }
 
 .notification-card-noLeida {
@@ -14,29 +14,75 @@
     opacity: 0.85;
 }
 
-.notification-header {
+.notification-summary {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 14px;
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
 }
 
 .notification-type {
     font-weight: bold;
     color: #00574f;
     text-transform: capitalize;
+    flex-shrink: 0;
 }
 
-.notification-badge {
-    background-color: #00574f;
-    color: white;
-    font-size: 12px;
-    padding: 4px 8px;
-    border-radius: 999px;
+.notification-fecha-resumen {
+    color: #546e7a;
+    font-size: 14px;
+    flex: 1;
+}
+
+.notification-check {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid #b0bec5;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.notification-check:hover:not(:disabled) {
+    border-color: #00897b;
+}
+
+.notification-check-marcada {
+    background-color: #00897b;
+    border-color: #00897b;
+    cursor: default;
+}
+
+.notification-chevron {
+    flex-shrink: 0;
+    color: #546e7a;
+    transition: transform 0.2s;
+}
+
+.notification-chevron-abierta {
+    transform: rotate(180deg);
+}
+
+.notification-detalle {
+    padding: 0 18px 18px;
+    border-top: 1px solid #f0f0f0;
 }
 
 .notification-message {
-    margin: 0;
+    margin: 14px 0 0;
     line-height: 1.5;
     color: #1a1a2e;
 }
@@ -49,4 +95,15 @@
     gap: 8px;
     font-size: 14px;
     color: #546e7a;
+}
+
+@media (max-width: 500px) {
+    .notification-summary {
+        flex-wrap: wrap;
+    }
+
+    .notification-fecha-resumen {
+        order: 3;
+        flex-basis: 100%;
+    }
 }
