@@ -10,8 +10,8 @@ describe('Flujo completo paciente - E2E', () => {
         // ── 1. LOGIN PACIENTE ──────────────────────────────
         cy.visit('http://localhost:3000/login');
 
-        cy.get('input[type="email"]').type('carlos@gmail.com');
-        cy.get('input[type="password"]').type('123456');
+        cy.get('input[type="email"]').type('paciente3@test.com');
+        cy.get('input[type="password"]').type('1234');
         cy.get('button[type="submit"]').click();
         cy.wait(2000);
         cy.url().should('include', '/paciente');
@@ -80,8 +80,8 @@ describe('Flujo completo paciente - E2E', () => {
         // ── 6. LOGIN MÉDICO ──────────────────────────────
         cy.visit('http://localhost:3000/login');
 
-        cy.get('input[type="email"]').type('juan@gmail.com');
-        cy.get('input[type="password"]').type('123456');
+        cy.get('input[type="email"]').type('medico@test.com');
+        cy.get('input[type="password"]').type('1234');
         cy.get('button[type="submit"]').click();
         cy.wait(2000);
         cy.url().should('include', '/medico');
@@ -157,7 +157,7 @@ describe('Flujo completo paciente - E2E', () => {
                         .trim();
 
                     const [dia, mes, anio] = fecha.split('/');
-                    const fechaDate = new Date(`2026-12-25T15:00:00.000Z`);
+                    const fechaDate = new Date(`2026-12-25T16:00:00.000Z`);
 
                     fechaDate.setDate(fechaDate.getDate() + 1);
 
