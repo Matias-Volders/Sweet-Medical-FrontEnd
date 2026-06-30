@@ -2,10 +2,10 @@ describe('Flujo completo paciente - E2E', () => {
 
     it('login -> buscar turno -> preseleccionar -> carrito', () => {
 
-        // ── 1. LOGIN ──────────────────────────────
+        // ── 1. LOGIN ────────────────────────────── PACIENTE
         cy.visit('http://localhost:3000/login');
-        cy.get('input[type="email"]').type('aaajksdkj@gmail.com');
-        cy.get('input[type="password"]').type('1234');
+        cy.get('input[type="email"]').type('carlos@gmail.com'); ///// ACA VA MAIL
+        cy.get('input[type="password"]').type('123456'); ////// ACA VA PASSWORD
         cy.get('button[type="submit"]').click();
         cy.url().should('include', '/paciente');
 
@@ -20,16 +20,23 @@ describe('Flujo completo paciente - E2E', () => {
         cy.get('.popup-overlay').should('not.exist');
 
         // Completamos con Cardiología para buscar turnos correctamente
-        cy.get('input[id="nombre"]').type('Cardiologia');
+        cy.get('input[id="nombre"]').type('Cardiología');
         cy.get('button[type="submit"]').click();
         cy.contains('Resultados disponibles').should('be.visible');
 
         // ── 3. Preseleccionamos turnos  ──────────────────────────────
         // Seleccionamos el turno 4 de esta página, y nos movemos a la siguiente y también seleccionamos
-        cy.get('button[aria-label="Preseleccionar turno"]').eq(3).click();
-        cy.get('button[aria-label="Página siguiente"]').click();
-        cy.get('button[aria-label="Preseleccionar turno"]').should('be.visible');
-        cy.get('button[aria-label="Preseleccionar turno"]').eq(0).click();
+        cy.get('button[aria-label="Preseleccionar turno"]')
+            .first()
+            .should('be.visible')
+            .and('not.be.disabled')
+            .click();
+
+        cy.contains('Turno preseleccionado con éxito').should('be.visible');
+
+        cy.get('button[aria-label="Preseleccionar turno"]')
+            .first()
+            .should('be.disabled');
 
         // ── 4. CONFIRMAR PRESELECCIÓN ──────────────────────────────
         cy.get('a[aria-label="Ver carrito"]').click();
@@ -42,8 +49,8 @@ describe('Flujo completo paciente - E2E', () => {
         cy.get('button[id="navbar-logout"]').click();
         cy.url().should('eq', 'http://localhost:3000/');
         cy.visit('http://localhost:3000/login');
-        cy.get('input[type="email"]').type('jedrez@gmail.com');
-        cy.get('input[type="password"]').type('1234');
+        cy.get('input[type="email"]').type('juan@gmail.com'); ///// EMAIL MEDICO
+        cy.get('input[type="password"]').type('123456'); /////// PASSWORD MEDICO
         cy.get('button[type="submit"]').click();
         cy.url().should('include', '/medico');
 
@@ -68,6 +75,7 @@ describe('Flujo completo paciente - E2E', () => {
                 .find('button[aria-label="Proponer cambio de fecha"]')
                 .click();
         });
+
         // ── 6. PROPONER CAMBIO DE FECHA ──────────────────────────────
         cy.contains('Fecha:').invoke('text').then((fechaTexto) => {
             cy.contains('Horario:').invoke('text').then((horarioTexto) => {
@@ -84,11 +92,25 @@ describe('Flujo completo paciente - E2E', () => {
         });
         cy.get('button[aria-label="Enviar propuesta"]').click();
         // ── 6. CANCELAR TURNO ──────────────────────────────
+        cy.intercept('PATCH', '**/turnos/*/cancelar-medico').as('cancelarTurno');
+
         cy.window().then((win) => {
             cy.stub(win, 'prompt').returns('No puedo en ese día, problemas personales');
+            cy.stub(win, 'confirm').returns(true);
+            cy.stub(win, 'alert').as('alert');
         });
-        cy.get('button[aria-label="Cancelar turno"]').eq(1).click();
+        cy.get('@dniPaciente').then((dni) => {
+            cy.contains(`DNI: ${dni}`)
+                .closest('.turno-medico-card')
+                .find('button[aria-label="Cancelar turno"]')
+                .click();
+        });
+        cy.wait('@cancelarTurno')
+            .its('response.statusCode')
+            .should('be.oneOf', [200, 201]);
+
+        cy.get('@alert').should('have.been.calledWith', 'Turno cancelado correctamente.');
+
         cy.get('button[id="navbar-logout"]').click();
-        cy.url().should('eq', 'http://localhost:3000/');
     });
 });
