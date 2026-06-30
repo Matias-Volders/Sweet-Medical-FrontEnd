@@ -88,7 +88,7 @@ function MedicoDisponibilidad() {
                     type="button"
                     onClick={abrirModalNueva}
                 >
-                    Agregar disponibilidad
+                    + Agregar disponibilidad
                 </Button>
             </div>
 
