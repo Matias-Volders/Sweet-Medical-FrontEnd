@@ -25,25 +25,62 @@ function PacienteBuscar() {
     const [inputMedico, setMedico] = useState('');
     const [medicos, setMedicos] = useState([]);
     const [inputSede, setSede] = useState('');
-    const [inputFecha, setFecha] = useState('');
-    const [currentPage, setCurrentPage] = useState(1);
+    const [inputFechaDesde, setFechaDesde] = useState("");
+    const [inputFechaHasta, setFechaHasta] = useState("");
+    const [inputOrden, setOrden] = useState("fechaHora-asc");    const [currentPage, setCurrentPage] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [popupMensaje, setPopupMensaje] = useState('');
     const [cargando, setCargando] = useState(false);
     const { toasts, agregarToast, quitarToast } = useToast();
 
+    const ITEMS_POR_PAGINA = 5;
     useEffect(() => {
         apiClient.get('/medicos').then(res => setMedicos(res.data));
     }, []);
 
+    const armarParametrosBusqueda = () => {
+        const [ordenCampo, ordenDireccion] = inputOrden.split("-");
+
+        const params = {
+            pacienteId: usuario?.perfilId || usuario?.pacienteId,
+            tipoServicio: inputTipoServicio,
+            nombreServicio: inputNombreServicio,
+            ordenCampo,
+            ordenDireccion,
+        };
+
+        if (inputSede && inputSede.length >= 3) {
+            params.sede = inputSede;
+        }
+
+        if (inputMedico) {
+            params.medicoId = inputMedico;
+        }
+
+        if (inputFechaDesde) {
+            params.fechaDesde = `${inputFechaDesde}T00:00:00.000Z`;
+        }
+
+        if (inputFechaHasta) {
+            params.fechaHasta = `${inputFechaHasta}T23:59:59.999Z`;
+        }
+
+        return params;
+    };
     const buscarTurnos = async (params = {}, page = 1) => {
         setCargando(true);
+
         try {
-            const res = await apiClient.get('/turnos/buscar', {
-                params: { ...params, pacienteId: usuario?.pacienteId || usuario?._id, estado: 'DISPONIBLE', page, limit: 5 }
+            const res = await apiClient.get("/turnos/buscar", {
+                params: {
+                    ...params,
+                    page,
+                    limit: ITEMS_POR_PAGINA,
+                },
             });
-            setTurnosDisponibles(res.data.resultados);
-            setTotalPaginas(res.data.totalPages);
+
+            setTurnosDisponibles(res.data.resultados || []);
+            setTotalPaginas(res.data.totalPages || 1);
             setCurrentPage(page);
         } finally {
             setCargando(false);
@@ -63,36 +100,20 @@ function PacienteBuscar() {
             return;
         }
 
-        const params = {};
-        params.tipoServicio = inputTipoServicio;
-        params.nombreServicio = inputNombreServicio;
-
-        if (inputSede && inputSede.length >= 3) { params.sede = inputSede; }
-        if (inputMedico) { params.medicoId = inputMedico; }
-        if (inputFecha) {
-            params.fechaDesde = inputFecha + 'T00:00:00.000Z';
-            params.fechaHasta = inputFecha + 'T23:59:59.999Z';
+        if (inputFechaDesde && inputFechaHasta && inputFechaDesde > inputFechaHasta) {
+            setPopupMensaje("La fecha desde no puede ser mayor que la fecha hasta.");
+            return;
         }
+
+        const params = armarParametrosBusqueda();
 
         buscarTurnos(params, 1);
     };
-
     const handlePageChange = (page) => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const params = {};
-        if (inputTipoServicio && inputNombreServicio) {
-            params.tipoServicio = inputTipoServicio;
-            params.nombreServicio = inputNombreServicio;
-        }
-        if (inputSede) { params.sede = inputSede; }
-        if (inputMedico) { params.medicoId = inputMedico; }
-        if (inputFecha) {
-            params.fechaDesde = inputFecha + 'T00:00:00.000Z';
-            params.fechaHasta = inputFecha + 'T23:59:59.999Z';
-        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const params = armarParametrosBusqueda();
         buscarTurnos(params, page);
     };
-
     return (
         <section className="paciente-buscar-page" aria-label="Búsqueda de turnos disponibles">
             <h1>Buscar turnos</h1>
@@ -140,10 +161,29 @@ function PacienteBuscar() {
                 />
 
                 <Input
-                    label="Fecha"
+                    label="Fecha desde"
                     type="date"
-                    value={inputFecha}
-                    onChange={e => setFecha(e.target.value)}
+                    value={inputFechaDesde}
+                    onChange={(e) => setFechaDesde(e.target.value)}
+                />
+
+                <Input
+                    label="Fecha hasta"
+                    type="date"
+                    value={inputFechaHasta}
+                    onChange={(e) => setFechaHasta(e.target.value)}
+                />
+
+                <Select
+                    label="Ordenar por"
+                    value={inputOrden}
+                    onChange={(e) => setOrden(e.target.value)}
+                    options={[
+                        { value: "fechaHora-asc", label: "Fecha más cercana" },
+                        { value: "fechaHora-desc", label: "Fecha más lejana" },
+                        { value: "costo-asc", label: "Costo mayor a menor" },
+                        { value: "costo-desc", label: "Costo menor a mayor" },
+                    ]}
                 />
 
                 <Button tipo="confirmar" ariaLabel="Buscar turnos" disabled={cargando} type="submit">Buscar</Button>

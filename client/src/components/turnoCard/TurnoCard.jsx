@@ -9,6 +9,7 @@ function TurnoCard({ turno, accion }) {
             <p><strong>Horario:</strong> {new Date(turno.fechaHora).toLocaleTimeString()}</p>
             <p><strong>Sede:</strong> {turno.sede}</p>
             <p><strong>Costo estimado:</strong> ${turno.costo}</p>
+            <p><strong>Cobertura:</strong> {turno.cobertura}</p>
             {accion}
         </article>
     );
