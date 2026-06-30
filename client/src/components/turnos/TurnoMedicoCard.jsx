@@ -17,6 +17,7 @@ function TurnoMedicoCard({
                              marcarRealizado,
                              proponerCambio,
                              responderCambioFecha,
+                             agregarToast,
                          }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
     const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
@@ -39,7 +40,7 @@ function TurnoMedicoCard({
 
         if (cancelado) {
             setMostrarFormularioCancelacion(false);
-            alert("Turno cancelado correctamente.");
+            agregarToast("Turno cancelado correctamente.", "exito");
         }
     };
 
@@ -48,7 +49,7 @@ function TurnoMedicoCard({
 
         if (realizado) {
             setMostrarConfirmacionRealizado(false);
-            alert("Turno marcado como realizado.");
+            agregarToast("Turno marcado como realizado.", "exito");
         }
     };
 
@@ -59,7 +60,7 @@ function TurnoMedicoCard({
         );
 
         if (propuesto) {
-            alert("Propuesta de cambio enviada correctamente.");
+            agregarToast("Propuesta de cambio enviada correctamente.", "exito");
             setMostrarFormularioCambio(false);
         }
     };
@@ -69,7 +70,7 @@ function TurnoMedicoCard({
 
         if (respondido) {
             setAccionPropuestaPendiente(null);
-            alert("Respuesta registrada correctamente.");
+            agregarToast("Respuesta registrada correctamente.", "exito");
         }
     };
 

@@ -3,22 +3,12 @@ import "../Paciente.css";
 
 import Skeleton from "../../../components/skeleton/Skeleton";
 import Paginacion from "../../../components/paginacion/Paginacion";
+import TurnoResumen from "../../../components/turnos/TurnoResumen";
 import { useAuth } from "../../../context/AuthContext";
 import { usePacienteHistorial } from "../../../hooks/usePacienteHistorial";
-
-import {
-    formatearEstado,
-    formatearFecha,
-    formatearHora,
-} from "../../../utils/turnoUtils";
+import { claseEstado } from "../../../utils/turnoUtils";
 
 const ITEMS_POR_PAGINA = 6;
-
-const claseEstado = (estado) => {
-    if (estado === "REALIZADO") return "historial-card-realizado";
-    if (estado === "CANCELADO") return "historial-card-cancelado";
-    return "";
-};
 
 function PacienteHistorial() {
     const { usuario } = useAuth();
@@ -81,35 +71,12 @@ function PacienteHistorial() {
                                 role="listitem"
                                 key={turno._id}
                             >
-                                <p>
-                                    <strong>Servicio:</strong>{" "}
-                                    {turno.servicio?.nombre || "No informado"}
-                                </p>
-
-                                <p>
-                                    <strong>Médico:</strong>{" "}
-                                    {turno.profesional?.nombre || "No informado"}
-                                </p>
-
-                                <p>
-                                    <strong>Fecha:</strong>{" "}
-                                    {formatearFecha(turno.fechaHora)}
-                                </p>
-
-                                <p>
-                                    <strong>Horario:</strong>{" "}
-                                    {formatearHora(turno.fechaHora)}
-                                </p>
-
-                                <p>
-                                    <strong>Sede:</strong>{" "}
-                                    {turno.sede || "No informada"}
-                                </p>
-
-                                <p>
-                                    <strong>Estado:</strong>{" "}
-                                    {formatearEstado(turno.estado)}
-                                </p>
+                                <TurnoResumen turno={turno}>
+                                    <p>
+                                        <strong>Médico:</strong>{" "}
+                                        {turno.profesional?.nombre || "No informado"}
+                                    </p>
+                                </TurnoResumen>
 
                                 {turno.motivoCancelacion && (
                                     <p>
