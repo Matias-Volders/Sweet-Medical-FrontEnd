@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { obtenerMedicos } from "../api/medicosAPI";
+import { obtenerServicios } from "../api/serviciosApi";
 import { buscarTurnosDisponibles } from "../api/turnosApi";
 import { usePeticion } from "./usePeticion";
 
@@ -7,6 +8,8 @@ const ITEMS_POR_PAGINA = 5;
 
 export function usePacienteBuscar(pacienteId) {
     const [medicos, setMedicos] = useState([]);
+    const [servicios, setServicios] = useState([]);
+    const [todosLosServicios, setTodosLosServicios] = useState([]);
     const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
@@ -22,6 +25,23 @@ export function usePacienteBuscar(pacienteId) {
     useEffect(() => {
         cargarMedicos();
     }, [cargarMedicos]);
+
+    const cargarTodosLosServicios = useCallback(async () => {
+        const data = await ejecutar(() => obtenerServicios());
+        if (data) setTodosLosServicios(data);
+    }, [ejecutar]);
+
+    useEffect(() => {
+        cargarTodosLosServicios();
+    }, [cargarTodosLosServicios]);
+
+    const cargarServicios = useCallback((tipo) => {
+        if (!tipo) {
+            setServicios([]);
+            return;
+        }
+        setServicios(todosLosServicios.filter(s => s.tipo === tipo));
+    }, [todosLosServicios]);
 
     const buscarTurnos = useCallback(async (params = {}, page = 1) => {
         setCargando(true);
@@ -47,6 +67,8 @@ export function usePacienteBuscar(pacienteId) {
 
     return {
         medicos,
+        servicios,
+        cargarServicios,
         turnosDisponibles,
         currentPage,
         totalPaginas,

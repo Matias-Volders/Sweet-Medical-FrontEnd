@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import { useAuth } from "../../../context/AuthContext";
@@ -21,7 +21,7 @@ function PacienteBuscar() {
     const pacienteId = usuario?.perfilId || usuario?.pacienteId;
 
     const [inputTipoServicio, setTipoServicio] = useState('');
-    const [inputNombreServicio, setNombreServicio] = useState('');
+    const [inputServicioId, setServicioId] = useState('');
     const [inputMedico, setMedico] = useState('');
     const [inputSede, setSede] = useState('');
     const [inputFechaDesde, setFechaDesde] = useState("");
@@ -32,6 +32,8 @@ function PacienteBuscar() {
 
     const {
         medicos,
+        servicios,
+        cargarServicios,
         turnosDisponibles,
         currentPage,
         totalPaginas,
@@ -40,12 +42,17 @@ function PacienteBuscar() {
         cambiarPagina,
     } = usePacienteBuscar(pacienteId);
 
+    useEffect(() => {
+        cargarServicios(inputTipoServicio);
+        setServicioId('');
+    }, [inputTipoServicio, cargarServicios]);
+
     const armarParametrosBusqueda = () => {
         const [ordenCampo, ordenDireccion] = inputOrden.split("-");
 
         const params = {
             tipoServicio: inputTipoServicio,
-            nombreServicio: inputNombreServicio,
+            servicioId: inputServicioId,
             ordenCampo,
             ordenDireccion,
         };
@@ -72,13 +79,8 @@ function PacienteBuscar() {
     const manejarBusqueda = async (e) => {
         e.preventDefault();
 
-        if (!inputTipoServicio || !inputNombreServicio) {
-            setPopupMensaje('Seleccioná un tipo de servicio e ingresá un nombre para buscar.');
-            return;
-        }
-
-        if (inputNombreServicio.length < 3) {
-            setPopupMensaje('El nombre debe tener al menos 3 caracteres.');
+        if (!inputTipoServicio || !inputServicioId) {
+            setPopupMensaje('Seleccioná un tipo de servicio y una especialidad/práctica para buscar.');
             return;
         }
 
@@ -116,13 +118,13 @@ function PacienteBuscar() {
                     ]}
                 />
 
-                <Input
+                <Select
                     label="Nombre"
-                    placeholder="Ej: Cardiología, Electrocardiograma..."
-                    value={inputNombreServicio}
-                    onChange={e => setNombreServicio(e.target.value)}
+                    value={inputServicioId}
+                    onChange={e => setServicioId(e.target.value)}
+                    placeholder="Seleccioná una especialidad/práctica"
                     disabled={!inputTipoServicio}
-                    aria-disabled={!inputTipoServicio}
+                    options={servicios.map(s => ({ value: s._id, label: s.nombre }))}
                 />
 
                 <Select
