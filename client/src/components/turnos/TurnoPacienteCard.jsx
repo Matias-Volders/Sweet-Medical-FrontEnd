@@ -16,6 +16,7 @@ function TurnoPacienteCard({
                                cancelarTurno,
                                solicitarCambioFecha,
                                responderCambioFecha,
+                               agregarToast,
                            }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
     const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
@@ -37,7 +38,7 @@ function TurnoPacienteCard({
 
         if (cancelado) {
             setMostrarFormularioCancelacion(false);
-            alert("Turno cancelado correctamente.");
+            agregarToast("Turno cancelado correctamente.", "exito");
         }
     };
 
@@ -48,7 +49,7 @@ function TurnoPacienteCard({
         );
 
         if (solicitado) {
-            alert("Solicitud de cambio enviada correctamente.");
+            agregarToast("Solicitud de cambio enviada correctamente.", "exito");
             setMostrarFormularioCambio(false);
         }
     };
@@ -58,7 +59,7 @@ function TurnoPacienteCard({
 
         if (respondido) {
             setAccionPropuestaPendiente(null);
-            alert("Respuesta registrada correctamente.");
+            agregarToast("Respuesta registrada correctamente.", "exito");
         }
     };
 

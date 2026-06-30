@@ -1,5 +1,17 @@
 @import '../../styles/shared.css';
 
+.turnos-grid-paciente {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+@media (max-width: 700px) {
+    .turnos-grid-paciente {
+        grid-template-columns: 1fr;
+    }
+}
+
 .turno-paciente-card {
     border: 1px solid #e0e0e0;
     border-radius: 12px;
