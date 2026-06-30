@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {cancelarTurnoPaciente, obtenerTurnosPaciente, proponerCambioFecha, responderPropuestaCambio,} from "../api/turnosApi";
+import { cancelarTurnoPaciente, obtenerTurnosPaciente, proponerCambioFecha, responderPropuestaCambio } from "../api/turnosApi";
+import { usePeticion } from "./usePeticion";
 
 const ESTADOS_FUTUROS = ["RESERVADO", "CONFIRMADO"];
 
@@ -15,92 +16,58 @@ const esTurnoFuturo = (turno) => {
 
 export const usePacienteTurnos = (pacienteId) => {
     const [turnos, setTurnos] = useState([]);
-    const [cargando, setCargando] = useState(true);
     const [cargandoAccion, setCargandoAccion] = useState(false);
-    const [error, setError] = useState("");
+    const { cargando, error, setError, ejecutar } = usePeticion(true);
 
     const cargarTurnos = useCallback(async () => {
-        if (!pacienteId) {
-            setError("No se encontró el perfil del paciente.");
-            setCargando(false);
-            return;
-        }
+        const turnosObtenidos = await ejecutar(
+            async () => {
+                if (!pacienteId) throw new Error("No se encontró el perfil del paciente.");
+                return obtenerTurnosPaciente(pacienteId);
+            },
+            "No se pudieron cargar tus turnos."
+        );
 
-        try {
-            setCargando(true);
-            setError("");
-
-            const turnosObtenidos =
-                await obtenerTurnosPaciente(pacienteId);
-
-            const turnosFuturos = (turnosObtenidos || [])
-                .filter(esTurnoFuturo)
-                .sort(
-                    (turnoA, turnoB) =>
-                        new Date(turnoA.fechaHora).getTime() -
-                        new Date(turnoB.fechaHora).getTime()
-                );
-
-            setTurnos(turnosFuturos);
-        } catch (error) {
-            console.error(
-                "Error al cargar los turnos del paciente:",
-                error
+        if (turnosObtenidos) {
+            setTurnos(
+                (turnosObtenidos || [])
+                    .filter(esTurnoFuturo)
+                    .sort(
+                        (turnoA, turnoB) =>
+                            new Date(turnoA.fechaHora).getTime() -
+                            new Date(turnoB.fechaHora).getTime()
+                    )
             );
-
-            setError(
-                error.response?.data?.message ||
-                "No se pudieron cargar tus turnos."
-            );
-        } finally {
-            setCargando(false);
         }
-    }, [pacienteId]);
+    }, [pacienteId, ejecutar]);
 
     useEffect(() => {
         cargarTurnos();
     }, [cargarTurnos]);
 
-    const ejecutarAccion = useCallback(async (
-        accion,
-        mensajeError
-    ) => {
+    const ejecutarAccion = useCallback(async (accion, mensajeError) => {
         try {
             setCargandoAccion(true);
             setError("");
-
             await accion();
             await cargarTurnos();
-
             return true;
-        } catch (error) {
-            console.error(mensajeError, error);
-
-            setError(
-                error.response?.data?.message ||
-                mensajeError
-            );
-
+        } catch (err) {
+            setError(err.response?.data?.message || mensajeError);
             return false;
         } finally {
             setCargandoAccion(false);
         }
-    }, [cargarTurnos]);
+    }, [cargarTurnos, setError]);
 
-    const cancelarTurno = useCallback(async (
-        turnoId,
-        motivo
-    ) => {
+    const cancelarTurno = useCallback(async (turnoId, motivo) => {
         return ejecutarAccion(
             () => cancelarTurnoPaciente(turnoId, pacienteId, motivo),
             "No se pudo cancelar el turno."
         );
     }, [pacienteId, ejecutarAccion]);
 
-    const solicitarCambioFecha = useCallback(async (
-        turnoId,
-        nuevaFechaHora
-    ) => {
+    const solicitarCambioFecha = useCallback(async (turnoId, nuevaFechaHora) => {
         return ejecutarAccion(
             () => proponerCambioFecha(turnoId, {
                 nuevaFechaHora,
@@ -111,10 +78,7 @@ export const usePacienteTurnos = (pacienteId) => {
         );
     }, [pacienteId, ejecutarAccion]);
 
-    const responderCambioFecha = useCallback(async (
-        turnoId,
-        aceptar
-    ) => {
+    const responderCambioFecha = useCallback(async (turnoId, aceptar) => {
         return ejecutarAccion(
             () => responderPropuestaCambio(turnoId, {
                 aceptar,

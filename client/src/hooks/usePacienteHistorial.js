@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { obtenerTurnosPaciente } from "../api/turnosApi";
+import { usePeticion } from "./usePeticion";
 
 const ESTADOS_FINALIZADOS = ["CANCELADO", "REALIZADO"];
 
@@ -17,46 +18,29 @@ const esTurnoHistorico = (turno) => {
 
 export const usePacienteHistorial = (pacienteId) => {
     const [historial, setHistorial] = useState([]);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
+    const { cargando, error, ejecutar } = usePeticion(true);
 
     const cargarHistorial = useCallback(async () => {
-        if (!pacienteId) {
-            setError("No se encontró el perfil del paciente.");
-            setCargando(false);
-            return;
-        }
+        const turnos = await ejecutar(
+            async () => {
+                if (!pacienteId) throw new Error("No se encontró el perfil del paciente.");
+                return obtenerTurnosPaciente(pacienteId);
+            },
+            "No se pudo cargar tu historial."
+        );
 
-        try {
-            setCargando(true);
-            setError("");
-
-            const turnos =
-                await obtenerTurnosPaciente(pacienteId);
-
-            const turnosHistoricos = (turnos || [])
-                .filter(esTurnoHistorico)
-                .sort(
-                    (turnoA, turnoB) =>
-                        new Date(turnoB.fechaHora).getTime() -
-                        new Date(turnoA.fechaHora).getTime()
-                );
-
-            setHistorial(turnosHistoricos);
-        } catch (error) {
-            console.error(
-                "Error al cargar el historial del paciente:",
-                error
+        if (turnos) {
+            setHistorial(
+                (turnos || [])
+                    .filter(esTurnoHistorico)
+                    .sort(
+                        (turnoA, turnoB) =>
+                            new Date(turnoB.fechaHora).getTime() -
+                            new Date(turnoA.fechaHora).getTime()
+                    )
             );
-
-            setError(
-                error.response?.data?.message ||
-                "No se pudo cargar tu historial."
-            );
-        } finally {
-            setCargando(false);
         }
-    }, [pacienteId]);
+    }, [pacienteId, ejecutar]);
 
     useEffect(() => {
         cargarHistorial();

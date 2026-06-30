@@ -4,37 +4,31 @@ import {
     obtenerNotificacionesLeidas,
     marcarNotificacionComoLeida,
 } from "../api/notificacionesApi";
+import { usePeticion } from "./usePeticion";
 
 export function useNotificaciones(usuarioId) {
     const [noLeidas, setNoLeidas] = useState([]);
     const [leidas, setLeidas] = useState([]);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
+    const { cargando, error, ejecutar } = usePeticion(true);
 
     const cargarNotificaciones = useCallback(async () => {
-        if (!usuarioId) {
-            setCargando(false);
-            return;
+        const result = await ejecutar(
+            async () => {
+                if (!usuarioId) throw new Error("");
+                const [noLeidasData, leidasData] = await Promise.all([
+                    obtenerNotificacionesNoLeidas(usuarioId),
+                    obtenerNotificacionesLeidas(usuarioId),
+                ]);
+                return { noLeidasData, leidasData };
+            },
+            "No se pudieron cargar las notificaciones."
+        );
+
+        if (result) {
+            setNoLeidas(result.noLeidasData);
+            setLeidas(result.leidasData);
         }
-
-        try {
-            setCargando(true);
-            setError("");
-
-            const [noLeidasResponse, leidasResponse] = await Promise.all([
-                obtenerNotificacionesNoLeidas(usuarioId),
-                obtenerNotificacionesLeidas(usuarioId),
-            ]);
-
-            setNoLeidas(noLeidasResponse);
-            setLeidas(leidasResponse);
-        } catch (e) {
-            console.error("Error al cargar notificaciones:", e);
-            setError("No se pudieron cargar las notificaciones.");
-        } finally {
-            setCargando(false);
-        }
-    }, [usuarioId]);
+    }, [usuarioId, ejecutar]);
 
     useEffect(() => {
         cargarNotificaciones();

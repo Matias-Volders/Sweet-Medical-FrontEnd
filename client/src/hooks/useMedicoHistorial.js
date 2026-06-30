@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-
 import { obtenerPacientes } from "../api/pacienteApi";
-import {
-    obtenerHistorialPacientePorMedico,
-} from "../api/turnosApi";
+import { obtenerHistorialPacientePorMedico } from "../api/turnosApi";
+import { usePeticion } from "./usePeticion";
 
 const ESTADOS_FINALIZADOS = ["CANCELADO", "REALIZADO"];
 
@@ -23,7 +21,7 @@ const normalizarTexto = (texto = "") =>
     texto
         .toString()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .trim();
 
@@ -31,47 +29,20 @@ export const useMedicoHistorial = (medicoId) => {
     const [busqueda, setBusqueda] = useState("");
     const [pacientes, setPacientes] = useState([]);
     const [resultados, setResultados] = useState([]);
-    const [
-        pacienteSeleccionado,
-        setPacienteSeleccionado,
-    ] = useState(null);
+    const [pacienteSeleccionado, setPacienteSeleccionado] = useState(null);
     const [historial, setHistorial] = useState([]);
-
-    const [
-        cargandoPacientes,
-        setCargandoPacientes,
-    ] = useState(true);
-
-    const [
-        cargandoHistorial,
-        setCargandoHistorial,
-    ] = useState(false);
-
-    const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
+    const [cargandoHistorial, setCargandoHistorial] = useState(false);
+
+    const { cargando: cargandoPacientes, error, setError, ejecutar } = usePeticion(true);
 
     const cargarPacientes = useCallback(async () => {
-        try {
-            setCargandoPacientes(true);
-            setError("");
-
-            const pacientesObtenidos =
-                await obtenerPacientes();
-
-            setPacientes(pacientesObtenidos || []);
-        } catch (error) {
-            console.error(
-                "Error al cargar pacientes:",
-                error
-            );
-
-            setError(
-                "No se pudo cargar la lista de pacientes."
-            );
-        } finally {
-            setCargandoPacientes(false);
-        }
-    }, []);
+        const data = await ejecutar(
+            () => obtenerPacientes(),
+            "No se pudo cargar la lista de pacientes."
+        );
+        if (data) setPacientes(data || []);
+    }, [ejecutar]);
 
     useEffect(() => {
         cargarPacientes();
@@ -86,39 +57,27 @@ export const useMedicoHistorial = (medicoId) => {
 
         if (!termino) {
             setResultados([]);
-            setMensaje(
-                "Ingresá un nombre, usuario, correo o DNI."
-            );
+            setMensaje("Ingresá un nombre, usuario, correo o DNI.");
             return;
         }
 
-        const pacientesEncontrados = pacientes.filter(
-            (paciente) => {
-                const datos = normalizarTexto(`
-                    ${paciente.nombre || ""}
-                    ${paciente.dni || ""}
-                    ${paciente.usuario || ""}
-                    ${paciente.usuarioId?.email || ""}
-                `);
-
-                return datos.includes(termino);
-            }
-        );
+        const pacientesEncontrados = pacientes.filter((paciente) => {
+            const datos = normalizarTexto(`
+                ${paciente.nombre || ""}
+                ${paciente.dni || ""}
+                ${paciente.usuario || ""}
+                ${paciente.usuarioId?.email || ""}
+            `);
+            return datos.includes(termino);
+        });
 
         setResultados(pacientesEncontrados);
-
-        setMensaje(
-            pacientesEncontrados.length === 0
-                ? "No se encontraron pacientes."
-                : ""
-        );
+        setMensaje(pacientesEncontrados.length === 0 ? "No se encontraron pacientes." : "");
     };
 
     const seleccionarPaciente = async (paciente) => {
         if (!medicoId) {
-            setError(
-                "No se encontró el perfil del médico."
-            );
+            setError("No se encontró el perfil del médico.");
             return;
         }
 
@@ -129,11 +88,7 @@ export const useMedicoHistorial = (medicoId) => {
             setPacienteSeleccionado(paciente);
             setHistorial([]);
 
-            const turnos =
-                await obtenerHistorialPacientePorMedico(
-                    medicoId,
-                    paciente._id
-                );
+            const turnos = await obtenerHistorialPacientePorMedico(medicoId, paciente._id);
 
             const historialOrdenado = (turnos || [])
                 .filter(esTurnoHistorico)
@@ -144,16 +99,9 @@ export const useMedicoHistorial = (medicoId) => {
                 );
 
             setHistorial(historialOrdenado);
-        } catch (error) {
-            console.error(
-                "Error al cargar el historial:",
-                error
-            );
-
-            setError(
-                error.response?.data?.message ||
-                "No se pudo cargar el historial."
-            );
+        } catch (err) {
+            console.error("Error al cargar el historial:", err);
+            setError(err.response?.data?.message || "No se pudo cargar el historial.");
         } finally {
             setCargandoHistorial(false);
         }
