@@ -1,9 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import apiClient from "../../api/apiClient";
 import { useAuth } from "../../context/AuthContext";
 import Paginacion from "../../components/paginacion/Paginacion";
 import ServicioBadge from "../../components/badge/ServicioBadge";
 import Skeleton from "../../components/skeleton/Skeleton";
+import Modal from "../../components/modal/Modal";
+import Button from "../../components/button/Button";
+import Spinner from "../../components/spinner/Spinner";
+import {useToast} from "../../hooks/useToast";
+import ToastContainer from "../../components/toasts/ToastContainer";
+import {agregarServicio, removerServicio} from "../../api/medicosAPI";
 
 function ServiciosMedico() {
     const { usuario } = useAuth();
@@ -13,35 +19,87 @@ function ServiciosMedico() {
     const [currentPage, setCurrentPage] = useState(1);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    const [catalogo, setCatalogo] = useState([]);
+    const [modalAbierto, setModalAbierto] = useState(false);
+    const [servicioSeleccionado, setServicioSeleccionado] = useState("");
+    const [cargandoAccion, setCargandoAccion] = useState(false);
+    const [cargandoCatalogo, setCargandoCatalogo] = useState(false);
+    const {toasts, agregarToast, quitarToast} = useToast();
 
     const ITEMS_POR_PAGINA = 6;
     const medicoId = usuario?.perfilId || usuario?.medicoId;
 
-    useEffect(() => {
-        const cargarServiciosMedico = async () => {
-            if (!medicoId) {
-                setError("No se encontró el perfil médico asociado al usuario.");
-                setCargando(false);
-                return;
-            }
+    const cargarServiciosMedico = useCallback (async () => {
+        if (!medicoId) {
+            setError("No se encontró el perfil médico asociado al usuario.");
+            setCargando(false);
+            return;
+        }
 
-            try {
-                setCargando(true);
-                setError("");
+        try {
+            setCargando(true);
+            setError("");
 
-                const response = await apiClient.get(`/medicos/${medicoId}`);
+            const response = await apiClient.get(`/medicos/${medicoId}`);
 
-                setServicios(response.data.servicios || []);
-            } catch (error) {
-                console.error("Error al cargar servicios del médico:", error);
-                setError("No se pudieron cargar los servicios del médico.");
-            } finally {
-                setCargando(false);
-            }
-        };
-
-        cargarServiciosMedico();
+            setServicios(response.data.servicios || []);
+        } catch (error) {
+            setError("No se pudieron cargar los servicios del médico.");
+        } finally {
+            setCargando(false);
+        }
     }, [medicoId]);
+
+    useEffect(() => {
+        cargarServiciosMedico();
+    }, [cargarServiciosMedico]);
+
+    const abrirModal = async () => {
+        setModalAbierto(true);
+        setServicioSeleccionado("");
+        setCatalogo([]);
+        setCargandoCatalogo(true);
+        try{
+            const response = await apiClient.get("/servicios");
+            const idsActuales = servicios.map(s => s._id);
+            setCatalogo(response.data.filter(s => !idsActuales.includes(s._id)));
+
+
+        } catch {
+            setError("No se pudo agregar el catálogo de servicios");
+            setModalAbierto(false);
+        } finally {
+            setCargandoCatalogo(false);
+        }
+    }
+
+    const handleAgregarServicio = async () => {
+        if (!servicioSeleccionado) return;
+        try {
+            setCargandoAccion(true);
+            await agregarServicio(medicoId, servicioSeleccionado);
+            await cargarServiciosMedico();
+            setModalAbierto(false);
+            agregarToast("Servicio agregado con éxito", "exito");
+        } catch {
+            agregarToast("No se pudo agregar el servicio", "error");
+        } finally {
+            setCargandoAccion(false);
+        }
+    }
+
+    const handleRemoverServicio = async (servicioId) => {
+        try {
+            setCargandoAccion(true);
+            await removerServicio(medicoId, servicioId);
+            await cargarServiciosMedico();
+            agregarToast("Servicio removido con éxito", "exito");
+        } catch {
+            agregarToast("No se pudo remover el servicio", "error");
+        } finally {
+            setCargandoAccion(false);
+        }
+    }
 
     const serviciosFiltrados = useMemo(() => {
         return servicios.filter(servicio =>
@@ -60,6 +118,9 @@ function ServiciosMedico() {
         <section className="servicio-page" aria-label="Mis servicios médicos">
             <div className="medico-servicios-header">
                 <h1>Mis servicios</h1>
+                <Button tipo="confirmar" onClick={abrirModal} ariaLabel="Agregar servicio">
+                    + Agregar servicio
+                </Button>
             </div>
 
             <div className="servicio-buscador">
@@ -115,6 +176,14 @@ function ServiciosMedico() {
                             <strong>Estado:</strong>{" "}
                             {servicio.activo === false ? "Inactivo" : "Activo"}
                         </p>
+                        <Button
+                            tipo="cancelar"
+                            onClick={() => handleRemoverServicio(servicio._id)}
+                            ariaLabel={`Quitar servicio ${servicio.nombre}`}
+                            disabled={cargandoAccion}
+                        >
+                            Quitar
+                        </Button>
                     </article>
                 ))}
             </div>
@@ -126,6 +195,45 @@ function ServiciosMedico() {
                 onPageChange={setCurrentPage}
             />
             )}
+
+            {modalAbierto && (
+                <Modal
+                    titulo="Agregar servicio"
+                    onClose = {() => setModalAbierto(false)}
+                >
+                    {cargandoCatalogo ? (
+                        <Spinner size={30} />
+                    ) : catalogo.length === 0 ? (
+                            <p>No hay servicios disponibles para agregar.</p>
+                        ) : (
+                            <select
+                                value={servicioSeleccionado}
+                                onChange={(e) => setServicioSeleccionado(e.target.value)}
+                                aria-label="Seleccionar servicio"
+                            >
+                            <option value="">Seleccioná un servicio</option>
+                            {catalogo.map(s => (
+                                <option key={s._id} value={s._id}>
+                                    {s.nombre} ({s.tipo === "ESPECIALIDAD" ? "Especialidad" : "Practica"})
+                                </option>
+                            ))}
+                        </select>
+                    )}
+
+                    <div className="modal-actions">
+                        <Button tipo="simple" onClick={() => setModalAbierto(false)}>Cancelar</Button>
+                        <Button
+                            tipo="confirmar"
+                            onClick={handleAgregarServicio}
+                            disabled={!servicioSeleccionado || cargandoAccion}
+                            ariaLabel="Confirmar agregar servicio"
+                        >
+                            {cargandoAccion ? "Agregando..." : "Agregar"}
+                        </Button>
+                    </div>
+                </Modal>
+            )}
+            <ToastContainer toasts={toasts} onClose={quitarToast} />
         </section>
     );
 }
