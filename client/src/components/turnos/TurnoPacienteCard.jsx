@@ -2,6 +2,7 @@ import { useState } from "react";
 import Button from "../button/Button";
 import FormularioCambioFecha from "./FormularioCambioFecha";
 import FormularioCancelacion from "./FormularioCancelacion";
+import ModalConfirmacion from "../modal/ModalConfirmacion";
 
 import {
     formatearEstado,
@@ -18,6 +19,7 @@ function TurnoPacienteCard({
                            }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
     const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
+    const [accionPropuestaPendiente, setAccionPropuestaPendiente] = useState(null);
 
     const propuestaPendiente =
         turno.propuestaCambio?.estado === "PENDIENTE";
@@ -52,19 +54,10 @@ function TurnoPacienteCard({
     };
 
     const handleResponderCambio = async (aceptar) => {
-        const texto = aceptar ? "aceptar" : "rechazar";
-
-        const confirma = window.confirm(
-            `¿Seguro que querés ${texto} esta propuesta de cambio?`
-        );
-
-        if (!confirma) {
-            return;
-        }
-
         const respondido = await responderCambioFecha(turno._id, aceptar);
 
         if (respondido) {
+            setAccionPropuestaPendiente(null);
             alert("Respuesta registrada correctamente.");
         }
     };
@@ -163,7 +156,7 @@ function TurnoPacienteCard({
                         tipo="confirmar"
                         type="button"
                         ariaLabel="Aceptar propuesta de cambio"
-                        onClick={() => handleResponderCambio(true)}
+                        onClick={() => setAccionPropuestaPendiente("aceptar")}
                         disabled={cargandoAccion}
                     >
                         Aceptar cambio
@@ -173,12 +166,28 @@ function TurnoPacienteCard({
                         tipo="cancelar"
                         type="button"
                         ariaLabel="Rechazar propuesta de cambio"
-                        onClick={() => handleResponderCambio(false)}
+                        onClick={() => setAccionPropuestaPendiente("rechazar")}
                         disabled={cargandoAccion}
                     >
                         Rechazar cambio
                     </Button>
                 </div>
+            )}
+
+            {accionPropuestaPendiente && (
+                <ModalConfirmacion
+                    titulo={
+                        accionPropuestaPendiente === "aceptar"
+                            ? "Aceptar cambio de fecha"
+                            : "Rechazar cambio de fecha"
+                    }
+                    mensaje={`¿Seguro que querés ${accionPropuestaPendiente} esta propuesta de cambio?`}
+                    onConfirmar={() => handleResponderCambio(accionPropuestaPendiente === "aceptar")}
+                    onClose={() => setAccionPropuestaPendiente(null)}
+                    disabled={cargandoAccion}
+                    textoConfirmar={accionPropuestaPendiente === "aceptar" ? "Aceptar cambio" : "Rechazar cambio"}
+                    tipoConfirmar={accionPropuestaPendiente === "aceptar" ? "confirmar" : "cancelar"}
+                />
             )}
         </article>
     );

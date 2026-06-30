@@ -11,12 +11,13 @@ function FormularioCambioFecha({
                                    textoBoton = "Enviar",
                                }) {
     const [nuevaFechaHora, setNuevaFechaHora] = useState("");
+    const [error, setError] = useState("");
 
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         if (!nuevaFechaHora) {
-            alert("Seleccioná una nueva fecha y hora.");
+            setError("Seleccioná una nueva fecha y hora.");
             return;
         }
 
@@ -31,9 +32,18 @@ function FormularioCambioFecha({
                     label="Nueva fecha y hora"
                     type="datetime-local"
                     value={nuevaFechaHora}
-                    onChange={(event) => setNuevaFechaHora(event.target.value)}
+                    onChange={(event) => {
+                        setNuevaFechaHora(event.target.value);
+                        setError("");
+                    }}
                     disabled={disabled}
                 />
+
+                {error && (
+                    <p className="mensaje-error" role="alert">
+                        {error}
+                    </p>
+                )}
 
                 <div className="acciones">
                     <Button
