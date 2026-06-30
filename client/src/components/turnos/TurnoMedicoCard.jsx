@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Button from "../button/Button";
 import FormularioCambioFecha from "./FormularioCambioFecha";
+import FormularioCancelacion from "./FormularioCancelacion";
+import ModalConfirmacion from "../modal/ModalConfirmacion";
 
 import {
     formatearEstado,
@@ -17,6 +19,9 @@ function TurnoMedicoCard({
                              responderCambioFecha,
                          }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
+    const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
+    const [mostrarConfirmacionRealizado, setMostrarConfirmacionRealizado] = useState(false);
+    const [accionPropuestaPendiente, setAccionPropuestaPendiente] = useState(null);
 
     const propuestaPendiente =
         turno.propuestaCambio?.estado === "PENDIENTE";
@@ -29,40 +34,20 @@ function TurnoMedicoCard({
         propuestaPendiente &&
         turno.propuestaCambio?.propuestoPor === "MEDICO";
 
-    const handleCancelarTurno = async () => {
-        const motivo = window.prompt("Ingresá el motivo de cancelación:");
-
-        if (!motivo || !motivo.trim()) {
-            return;
-        }
-
-        const confirma = window.confirm(
-            "¿Seguro que querés cancelar este turno?"
-        );
-
-        if (!confirma) {
-            return;
-        }
-
-        const cancelado = await cancelarTurno(turno._id, motivo.trim());
+    const handleCancelarTurno = async (motivo) => {
+        const cancelado = await cancelarTurno(turno._id, motivo);
 
         if (cancelado) {
+            setMostrarFormularioCancelacion(false);
             alert("Turno cancelado correctamente.");
         }
     };
 
     const handleMarcarRealizado = async () => {
-        const confirma = window.confirm(
-            "¿Seguro que querés marcar este turno como realizado?"
-        );
-
-        if (!confirma) {
-            return;
-        }
-
         const realizado = await marcarRealizado(turno._id);
 
         if (realizado) {
+            setMostrarConfirmacionRealizado(false);
             alert("Turno marcado como realizado.");
         }
     };
@@ -80,19 +65,10 @@ function TurnoMedicoCard({
     };
 
     const handleResponderCambio = async (aceptar) => {
-        const texto = aceptar ? "aceptar" : "rechazar";
-
-        const confirma = window.confirm(
-            `¿Seguro que querés ${texto} esta propuesta de cambio?`
-        );
-
-        if (!confirma) {
-            return;
-        }
-
         const respondido = await responderCambioFecha(turno._id, aceptar);
 
         if (respondido) {
+            setAccionPropuestaPendiente(null);
             alert("Respuesta registrada correctamente.");
         }
     };
@@ -153,7 +129,7 @@ function TurnoMedicoCard({
                     tipo="cancelar"
                     type="button"
                     ariaLabel="Cancelar turno"
-                    onClick={handleCancelarTurno}
+                    onClick={() => setMostrarFormularioCancelacion(true)}
                     disabled={cargandoAccion}
                 >
                     Cancelar turno
@@ -163,7 +139,7 @@ function TurnoMedicoCard({
                     tipo="confirmar"
                     type="button"
                     ariaLabel="Marcar turno como realizado"
-                    onClick={handleMarcarRealizado}
+                    onClick={() => setMostrarConfirmacionRealizado(true)}
                     disabled={cargandoAccion}
                 >
                     Marcar realizado
@@ -184,11 +160,30 @@ function TurnoMedicoCard({
 
             {mostrarFormularioCambio && (
                 <FormularioCambioFecha
+                    titulo="Proponer cambio de fecha"
                     onSubmit={handleProponerCambio}
                     onClose={() => setMostrarFormularioCambio(false)}
                     disabled={cargandoAccion}
                     textoBoton="Enviar propuesta"
-                    className="medico-form"
+                />
+            )}
+
+            {mostrarFormularioCancelacion && (
+                <FormularioCancelacion
+                    onConfirmar={handleCancelarTurno}
+                    onClose={() => setMostrarFormularioCancelacion(false)}
+                    disabled={cargandoAccion}
+                />
+            )}
+
+            {mostrarConfirmacionRealizado && (
+                <ModalConfirmacion
+                    titulo="Marcar turno como realizado"
+                    mensaje="¿Seguro que querés marcar este turno como realizado?"
+                    onConfirmar={handleMarcarRealizado}
+                    onClose={() => setMostrarConfirmacionRealizado(false)}
+                    disabled={cargandoAccion}
+                    textoConfirmar="Marcar realizado"
                 />
             )}
 
@@ -198,7 +193,7 @@ function TurnoMedicoCard({
                         tipo="confirmar"
                         type="button"
                         ariaLabel="Aceptar solicitud de cambio"
-                        onClick={() => handleResponderCambio(true)}
+                        onClick={() => setAccionPropuestaPendiente("aceptar")}
                         disabled={cargandoAccion}
                     >
                         Aceptar cambio
@@ -208,12 +203,28 @@ function TurnoMedicoCard({
                         tipo="cancelar"
                         type="button"
                         ariaLabel="Rechazar solicitud de cambio"
-                        onClick={() => handleResponderCambio(false)}
+                        onClick={() => setAccionPropuestaPendiente("rechazar")}
                         disabled={cargandoAccion}
                     >
                         Rechazar cambio
                     </Button>
                 </div>
+            )}
+
+            {accionPropuestaPendiente && (
+                <ModalConfirmacion
+                    titulo={
+                        accionPropuestaPendiente === "aceptar"
+                            ? "Aceptar cambio de fecha"
+                            : "Rechazar cambio de fecha"
+                    }
+                    mensaje={`¿Seguro que querés ${accionPropuestaPendiente} esta propuesta de cambio?`}
+                    onConfirmar={() => handleResponderCambio(accionPropuestaPendiente === "aceptar")}
+                    onClose={() => setAccionPropuestaPendiente(null)}
+                    disabled={cargandoAccion}
+                    textoConfirmar={accionPropuestaPendiente === "aceptar" ? "Aceptar cambio" : "Rechazar cambio"}
+                    tipoConfirmar={accionPropuestaPendiente === "aceptar" ? "confirmar" : "cancelar"}
+                />
             )}
         </article>
     );

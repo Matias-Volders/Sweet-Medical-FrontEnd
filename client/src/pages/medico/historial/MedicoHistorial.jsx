@@ -63,7 +63,6 @@ function MedicoHistorial() {
                     type="submit"
                     tipo="confirmar"
                     disabled={cargandoPacientes}
-                    id="buscar-historial"
                 >
                     Buscar historial
                 </Button>
@@ -107,7 +106,6 @@ function MedicoHistorial() {
                             <Button
                                 type="button"
                                 tipo="simple"
-                                id="btn-ver-historial"
                                 onClick={() =>
                                     seleccionarPaciente(
                                         paciente
