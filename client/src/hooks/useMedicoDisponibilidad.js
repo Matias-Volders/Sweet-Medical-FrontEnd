@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { obtenerServiciosDelMedico } from "../api/serviciosApi";
-import {guardarDisponibilidad, obtenerDisponibilidad, actualizarDisponibilidad, eliminarDisponibilidad} from "../api/disponibilidadesApi";
+import { guardarDisponibilidad, obtenerDisponibilidad, actualizarDisponibilidad, eliminarDisponibilidad } from "../api/disponibilidadesApi";
+import { usePeticion } from "./usePeticion";
 
 const estadoInicialFormulario = {
     dia: "",
@@ -14,13 +15,12 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     const [inputDesde, setDesde] = useState("");
     const [inputHasta, setHasta] = useState("");
     const [inputServicio, setServicio] = useState("");
-
     const [servicios, setServicios] = useState([]);
-    const [cargando, setCargando] = useState(false);
-    const [cargandoLista, setCargandoLista] = useState(true);
-    const [error, setError] = useState("");
     const [disponibilidades, setDisponibilidades] = useState([]);
-    const [disponibilidadEditandoId, setDisponibilidadEditandoId] = useState(null)
+    const [disponibilidadEditandoId, setDisponibilidadEditandoId] = useState(null);
+    const [cargando, setCargando] = useState(false);
+
+    const { cargando: cargandoLista, error, setError, ejecutar } = usePeticion(true);
 
     const limpiarFormulario = useCallback(() => {
         setDia(estadoInicialFormulario.dia);
@@ -31,22 +31,29 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     }, []);
 
     const cargarDisponibilidades = useCallback(async () => {
-        if (!medicoId) return;
-        const data = await obtenerDisponibilidad(medicoId);
-        setDisponibilidades(data);
-    }, [medicoId]);
+        const data = await ejecutar(
+            async () => {
+                if (!medicoId) return [];
+                return obtenerDisponibilidad(medicoId);
+            },
+            "No se pudieron cargar las disponibilidades."
+        );
+        if (data) setDisponibilidades(data);
+    }, [medicoId, ejecutar]);
 
     useEffect(() => {
-        setCargandoLista(true);
-        cargarDisponibilidades()
-            .catch(console.error)
-            .finally(() => setCargandoLista(false));
+        cargarDisponibilidades();
     }, [cargarDisponibilidades]);
 
-    useEffect(() => {
+    const cargarServicios = useCallback(async () => {
         if (!medicoId) return;
-        obtenerServiciosDelMedico(medicoId).then(setServicios);
+        const data = await obtenerServiciosDelMedico(medicoId);
+        setServicios(data);
     }, [medicoId]);
+
+    useEffect(() => {
+        cargarServicios();
+    }, [cargarServicios]);
 
     const handleGuardar = useCallback(async (e) => {
         e.preventDefault();
@@ -59,14 +66,11 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
             diaSemana: inputDia,
             horaDesde: inputDesde,
             horaHasta: inputHasta,
-        }
+        };
 
         try {
             if (disponibilidadEditandoId) {
-                await actualizarDisponibilidad(
-                    disponibilidadEditandoId,
-                    disponibilidad
-                );
+                await actualizarDisponibilidad(disponibilidadEditandoId, disponibilidad);
                 agregarToast("Disponibilidad actualizada con éxito", "exito");
             } else {
                 await guardarDisponibilidad(disponibilidad);
@@ -77,7 +81,7 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
             await cargarDisponibilidades();
             return true;
         } catch (err) {
-            const mensaje = err.response?.data?.message || "No se pudo guardar la disponibilidad"
+            const mensaje = err.response?.data?.message || "No se pudo guardar la disponibilidad";
             setError(mensaje);
             agregarToast(mensaje, "error");
             return false;
@@ -94,6 +98,7 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
         limpiarFormulario,
         cargarDisponibilidades,
         agregarToast,
+        setError,
     ]);
 
     const iniciarEdicion = useCallback((disponibilidad) => {
@@ -109,10 +114,7 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
     }, [limpiarFormulario]);
 
     const handleEliminar = useCallback(async (disponibilidadId) => {
-        const confirma = window.confirm(
-            "¿Seguro que querés eliminar esta disponibilidad?"
-        );
-
+        const confirma = window.confirm("¿Seguro que querés eliminar esta disponibilidad?");
         if (!confirma) return;
 
         setCargando(true);
@@ -128,21 +130,13 @@ export function useMedicoDisponibilidad(medicoId, agregarToast) {
 
             await cargarDisponibilidades();
         } catch (err) {
-            const mensaje =
-                err.response?.data?.message ||
-                "No se pudo eliminar la disponibilidad";
-
+            const mensaje = err.response?.data?.message || "No se pudo eliminar la disponibilidad";
             setError(mensaje);
             agregarToast(mensaje, "error");
         } finally {
             setCargando(false);
         }
-    }, [
-        agregarToast,
-        cargarDisponibilidades,
-        disponibilidadEditandoId,
-        limpiarFormulario,
-    ]);
+    }, [agregarToast, cargarDisponibilidades, disponibilidadEditandoId, limpiarFormulario, setError]);
 
     return {
         inputDia, setDia,

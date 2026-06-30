@@ -1,20 +1,17 @@
-import { useEffect, useState } from "react";
-import apiClient from "../../api/apiClient";
+import { useState } from "react";
 import "./VerServicios.css";
 import Paginacion from "../../components/paginacion/Paginacion";
 import Button from "../../components/button/Button";
 import ServicioBadge from "../../components/badge/ServicioBadge";
 import Skeleton from "../../components/skeleton/Skeleton";
+import { useServiciosPaciente } from "../../hooks/useServiciosPaciente";
 
 function ServiciosPaciente() {
-    const [especialidades, setEspecialidades] = useState([]);
-    const [practicas, setPracticas] = useState([]);
-    const [medicoPorServicio, setMedicoPorServicio] = useState({});
+    const { especialidades, practicas, medicoPorServicio, cargando, error } = useServiciosPaciente();
+
     const [busqueda, setBusqueda] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [servicioSeleccionado, setServicioSeleccionado] = useState(null);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
 
     const ITEMS_POR_PAGINA = 6;
 
@@ -30,50 +27,6 @@ function ServiciosPaciente() {
     );
 
     const totalPaginas = Math.ceil(serviciosFiltrados.length / ITEMS_POR_PAGINA);
-
-    useEffect(() => {
-        const cargarServicios = async () => {
-            try {
-                setCargando(true);
-                setError("");
-
-                const [especialidadesResponse, practicasResponse] = await Promise.all([
-                    apiClient.get("/servicios?tipo=ESPECIALIDAD"),
-                    apiClient.get("/servicios?tipo=PRACTICA"),
-                ]);
-
-                setEspecialidades(especialidadesResponse.data);
-                setPracticas(practicasResponse.data);
-            } catch (error) {
-                console.error("Error al cargar servicios:", error);
-                setError("No se pudieron cargar los servicios.");
-            } finally {
-                setCargando(false);
-            }
-        };
-
-        cargarServicios();
-    }, []);
-
-    /*
-    useEffect(() => {
-        apiClient.get('/servicios?tipo=ESPECIALIDAD').then(r => setEspecialidades(r.data));
-        apiClient.get('/servicios?tipo=PRACTICA').then(r => setPracticas(r.data));
-    }, []);
-    */
-
-    useEffect(() => {
-        const servicios = [...especialidades, ...practicas];
-
-        servicios.forEach(servicio => {
-            apiClient.get(`/medicos?servicioId=${servicio._id}`).then(r => {
-                setMedicoPorServicio(prev => ({
-                    ...prev,
-                    [servicio._id]: r.data,
-                }));
-            });
-        });
-    }, [especialidades, practicas]);
 
     return (
         <section className="servicio-page" aria-label="Servicios disponibles">
@@ -93,8 +46,6 @@ function ServiciosPaciente() {
                     />
                 </div>
             </div>
-
-            {/* {cargando && <p aria-live="polite" aria-busy="true">Cargando servicios...</p>} */ }
 
             {error && <div className="servicio-alert error" role="alert" aria-live="assertive">{error}</div>}
 

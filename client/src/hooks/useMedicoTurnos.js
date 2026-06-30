@@ -7,7 +7,8 @@ import {
     responderPropuestaCambio,
 } from "../api/turnosApi";
 import { obtenerPacientes } from "../api/pacienteApi";
-import apiClient from "../api/apiClient";
+import { obtenerServicios } from "../api/serviciosApi";
+import { usePeticion } from "./usePeticion";
 
 const ESTADOS_ACCIONABLES = ["RESERVADO", "CONFIRMADO"];
 
@@ -27,139 +28,94 @@ const obtenerId = (relacion) => {
 
 export const useMedicoTurnos = (medicoId) => {
     const [turnos, setTurnos] = useState([]);
-    const [cargando, setCargando] = useState(true);
     const [cargandoAccion, setCargandoAccion] = useState(false);
-    const [error, setError] = useState("");
+    const { cargando, error, setError, ejecutar } = usePeticion(true);
 
     const cargarTurnos = useCallback(async () => {
-        if (!medicoId) {
-            setError("No se encontró el perfil del médico.");
-            setCargando(false);
-            return;
-        }
+        const result = await ejecutar(
+            async () => {
+                if (!medicoId) throw new Error("No se encontró el perfil del médico.");
 
-        try {
-            setCargando(true);
-            setError("");
+                const [turnosObtenidos, pacientesObtenidos, serviciosObtenidos] = await Promise.all([
+                    obtenerTurnosMedico(medicoId),
+                    obtenerPacientes(),
+                    obtenerServicios(),
+                ]);
 
-            const [
-                turnosObtenidos,
-                pacientesObtenidos,
-                serviciosResponse,
-            ] = await Promise.all([
-                obtenerTurnosMedico(medicoId),
-                obtenerPacientes(),
-                apiClient.get("/servicios"),
-            ]);
-
-            const pacientesPorId = new Map(
-                pacientesObtenidos.map((paciente) => [
-                    String(paciente._id),
-                    paciente,
-                ])
-            );
-
-            const serviciosPorId = new Map(
-                (serviciosResponse.data || []).map((servicio) => [
-                    String(servicio._id),
-                    servicio,
-                ])
-            );
-
-            const turnosCompletos = (turnosObtenidos || [])
-                .filter(esTurnoAccionable)
-                .map((turno) => ({
-                    ...turno,
-
-                    paciente:
-                        pacientesPorId.get(
-                            String(
-                                obtenerId(turno.pacienteId)
-                            )
-                        ) || null,
-
-                    servicio:
-                        serviciosPorId.get(
-                            String(
-                                obtenerId(turno.servicioId)
-                            )
-                        ) || null,
-                }))
-                .sort(
-                    (turnoA, turnoB) =>
-                        new Date(turnoA.fechaHora).getTime() -
-                        new Date(turnoB.fechaHora).getTime()
+                const pacientesPorId = new Map(
+                    pacientesObtenidos.map((paciente) => [
+                        String(paciente._id),
+                        paciente,
+                    ])
                 );
 
-            setTurnos(turnosCompletos);
-        } catch (error) {
-            console.error(
-                "Error al cargar los turnos del médico:",
-                error
-            );
+                const serviciosPorId = new Map(
+                    (serviciosObtenidos || []).map((servicio) => [
+                        String(servicio._id),
+                        servicio,
+                    ])
+                );
 
-            setError(
-                error.response?.data?.message ||
-                "No se pudieron cargar tus turnos."
-            );
-        } finally {
-            setCargando(false);
-        }
-    }, [medicoId]);
+                return (turnosObtenidos || [])
+                    .filter(esTurnoAccionable)
+                    .map((turno) => ({
+                        ...turno,
+                        paciente:
+                            pacientesPorId.get(
+                                String(obtenerId(turno.pacienteId))
+                            ) || null,
+                        servicio:
+                            serviciosPorId.get(
+                                String(obtenerId(turno.servicioId))
+                            ) || null,
+                    }))
+                    .sort(
+                        (turnoA, turnoB) =>
+                            new Date(turnoA.fechaHora).getTime() -
+                            new Date(turnoB.fechaHora).getTime()
+                    );
+            },
+            "No se pudieron cargar tus turnos."
+        );
+
+        if (result) setTurnos(result);
+    }, [medicoId, ejecutar]);
 
     useEffect(() => {
         cargarTurnos();
     }, [cargarTurnos]);
 
-    const ejecutarAccion = useCallback(async (
-        accion,
-        mensajeError
-    ) => {
+    const ejecutarAccion = useCallback(async (accion, mensajeError) => {
         try {
             setCargandoAccion(true);
             setError("");
-
             await accion();
             await cargarTurnos();
-
             return true;
-        } catch (error) {
-            console.error(mensajeError, error);
-
-            setError(
-                error.response?.data?.message ||
-                mensajeError
-            );
-
+        } catch (err) {
+            console.error(mensajeError, err);
+            setError(err.response?.data?.message || mensajeError);
             return false;
         } finally {
             setCargandoAccion(false);
         }
-    }, [cargarTurnos]);
+    }, [cargarTurnos, setError]);
 
-    const cancelarTurno = useCallback(async (
-        turnoId,
-        motivo
-    ) => {
+    const cancelarTurno = useCallback(async (turnoId, motivo) => {
         return ejecutarAccion(
             () => cancelarTurnoMedico(turnoId, medicoId, motivo),
             "No se pudo cancelar el turno."
         );
     }, [medicoId, ejecutarAccion]);
 
-    const marcarRealizado = useCallback(async (
-        turnoId
-    ) => {
+    const marcarRealizado = useCallback(async (turnoId) => {
         return ejecutarAccion(
             () => marcarTurnoRealizado(turnoId, medicoId),
             "No se pudo marcar el turno como realizado."
         );
     }, [medicoId, ejecutarAccion]);
 
-    const proponerCambio = useCallback(async (
-        turnoId,
-        nuevaFechaHora
-    ) => {
+    const proponerCambio = useCallback(async (turnoId, nuevaFechaHora) => {
         return ejecutarAccion(
             () => proponerCambioFecha(turnoId, {
                 nuevaFechaHora,
@@ -170,10 +126,7 @@ export const useMedicoTurnos = (medicoId) => {
         );
     }, [medicoId, ejecutarAccion]);
 
-    const responderCambioFecha = useCallback(async (
-        turnoId,
-        aceptar
-    ) => {
+    const responderCambioFecha = useCallback(async (turnoId, aceptar) => {
         return ejecutarAccion(
             () => responderPropuestaCambio(turnoId, {
                 aceptar,

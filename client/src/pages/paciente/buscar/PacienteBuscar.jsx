@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import { useAuth } from "../../../context/AuthContext";
-import apiClient from "../../../api/apiClient";
 import "./PacienteBuscar.css";
 
 import Paginacion from "../../../components/paginacion/Paginacion";
@@ -14,37 +13,46 @@ import Input from "../../../components/input/Input";
 import Spinner from "../../../components/spinner/Spinner";
 import ToastContainer from "../../../components/toasts/ToastContainer";
 import {useToast} from "../../../hooks/useToast";
+import { usePacienteBuscar } from "../../../hooks/usePacienteBuscar";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
     const { usuario } = useAuth();
+    const pacienteId = usuario?.perfilId || usuario?.pacienteId;
 
-    const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [inputTipoServicio, setTipoServicio] = useState('');
-    const [inputNombreServicio, setNombreServicio] = useState('');
+    const [inputServicioId, setServicioId] = useState('');
     const [inputMedico, setMedico] = useState('');
-    const [medicos, setMedicos] = useState([]);
     const [inputSede, setSede] = useState('');
     const [inputFechaDesde, setFechaDesde] = useState("");
     const [inputFechaHasta, setFechaHasta] = useState("");
-    const [inputOrden, setOrden] = useState("fechaHora-asc");    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPaginas, setTotalPaginas] = useState(1);
+    const [inputOrden, setOrden] = useState("fechaHora-asc");
     const [popupMensaje, setPopupMensaje] = useState('');
-    const [cargando, setCargando] = useState(false);
     const { toasts, agregarToast, quitarToast } = useToast();
 
-    const ITEMS_POR_PAGINA = 5;
+    const {
+        medicos,
+        servicios,
+        cargarServicios,
+        turnosDisponibles,
+        currentPage,
+        totalPaginas,
+        cargando,
+        buscarTurnos,
+        cambiarPagina,
+    } = usePacienteBuscar(pacienteId);
+
     useEffect(() => {
-        apiClient.get('/medicos').then(res => setMedicos(res.data));
-    }, []);
+        cargarServicios(inputTipoServicio);
+        setServicioId('');
+    }, [inputTipoServicio, cargarServicios]);
 
     const armarParametrosBusqueda = () => {
         const [ordenCampo, ordenDireccion] = inputOrden.split("-");
 
         const params = {
-            pacienteId: usuario?.perfilId || usuario?.pacienteId,
             tipoServicio: inputTipoServicio,
-            nombreServicio: inputNombreServicio,
+            servicioId: inputServicioId,
             ordenCampo,
             ordenDireccion,
         };
@@ -67,36 +75,12 @@ function PacienteBuscar() {
 
         return params;
     };
-    const buscarTurnos = async (params = {}, page = 1) => {
-        setCargando(true);
-
-        try {
-            const res = await apiClient.get("/turnos/buscar", {
-                params: {
-                    ...params,
-                    page,
-                    limit: ITEMS_POR_PAGINA,
-                },
-            });
-
-            setTurnosDisponibles(res.data.resultados || []);
-            setTotalPaginas(res.data.totalPages || 1);
-            setCurrentPage(page);
-        } finally {
-            setCargando(false);
-        }
-    };
 
     const manejarBusqueda = async (e) => {
         e.preventDefault();
 
-        if (!inputTipoServicio || !inputNombreServicio) {
-            setPopupMensaje('Seleccioná un tipo de servicio e ingresá un nombre para buscar.');
-            return;
-        }
-
-        if (inputNombreServicio.length < 3) {
-            setPopupMensaje('El nombre debe tener al menos 3 caracteres.');
+        if (!inputTipoServicio || !inputServicioId) {
+            setPopupMensaje('Seleccioná un tipo de servicio y una especialidad/práctica para buscar.');
             return;
         }
 
@@ -105,15 +89,13 @@ function PacienteBuscar() {
             return;
         }
 
-        const params = armarParametrosBusqueda();
+        buscarTurnos(armarParametrosBusqueda(), 1);
+    };
 
-        buscarTurnos(params, 1);
-    };
     const handlePageChange = (page) => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        const params = armarParametrosBusqueda();
-        buscarTurnos(params, page);
+        cambiarPagina(armarParametrosBusqueda(), page);
     };
+
     return (
         <section className="paciente-buscar-page" aria-label="Búsqueda de turnos disponibles">
             <h1>Buscar turnos</h1>
@@ -136,13 +118,13 @@ function PacienteBuscar() {
                     ]}
                 />
 
-                <Input
+                <Select
                     label="Nombre"
-                    placeholder="Ej: Cardiología, Electrocardiograma..."
-                    value={inputNombreServicio}
-                    onChange={e => setNombreServicio(e.target.value)}
+                    value={inputServicioId}
+                    onChange={e => setServicioId(e.target.value)}
+                    placeholder="Seleccioná una especialidad/práctica"
                     disabled={!inputTipoServicio}
-                    aria-disabled={!inputTipoServicio}
+                    options={servicios.map(s => ({ value: s._id, label: s.nombre }))}
                 />
 
                 <Select

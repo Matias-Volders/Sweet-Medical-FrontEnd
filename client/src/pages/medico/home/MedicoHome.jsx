@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
-import apiClient from "../../../api/apiClient";
 import DashboardGrid from "../../../components/dashboard/DashboardGrid";
+import { useMedicoNombre } from "../../../hooks/useMedicoNombre";
 import "../Medico.css";
 
 const ITEMS_MEDICO = [
@@ -14,14 +13,8 @@ const ITEMS_MEDICO = [
 
 function MedicoHome() {
     const { usuario } = useAuth();
-    const [nombre, setNombre] = useState("");
-
-    useEffect(() => {
-        if (!usuario?.perfilId) return;
-        apiClient.get(`/medicos/${usuario.perfilId}`)
-            .then(res => setNombre(res.data.nombre))
-            .catch(() => {});
-    }, [usuario]);
+    const medicoId = usuario?.perfilId || usuario?.medicoId;
+    const { nombre } = useMedicoNombre(medicoId);
 
     return (
         <section className="page-container" aria-label="Panel principal del médico">

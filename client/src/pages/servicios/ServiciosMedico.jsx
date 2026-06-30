@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
-import apiClient from "../../api/apiClient";
+import { useMemo, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import Paginacion from "../../components/paginacion/Paginacion";
 import ServicioBadge from "../../components/badge/ServicioBadge";
@@ -9,97 +8,33 @@ import Button from "../../components/button/Button";
 import Spinner from "../../components/spinner/Spinner";
 import {useToast} from "../../hooks/useToast";
 import ToastContainer from "../../components/toasts/ToastContainer";
-import {agregarServicio, removerServicio} from "../../api/medicosAPI";
+import { useServiciosMedico } from "../../hooks/useServiciosMedico";
 
 function ServiciosMedico() {
     const { usuario } = useAuth();
-
-    const [servicios, setServicios] = useState([]);
-    const [busqueda, setBusqueda] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
-    const [catalogo, setCatalogo] = useState([]);
-    const [modalAbierto, setModalAbierto] = useState(false);
-    const [servicioSeleccionado, setServicioSeleccionado] = useState("");
-    const [cargandoAccion, setCargandoAccion] = useState(false);
-    const [cargandoCatalogo, setCargandoCatalogo] = useState(false);
-    const {toasts, agregarToast, quitarToast} = useToast();
-
-    const ITEMS_POR_PAGINA = 6;
     const medicoId = usuario?.perfilId || usuario?.medicoId;
 
-    const cargarServiciosMedico = useCallback (async () => {
-        if (!medicoId) {
-            setError("No se encontró el perfil médico asociado al usuario.");
-            setCargando(false);
-            return;
-        }
+    const [busqueda, setBusqueda] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const {toasts, agregarToast, quitarToast} = useToast();
 
-        try {
-            setCargando(true);
-            setError("");
+    const {
+        servicios,
+        catalogo,
+        cargando,
+        cargandoCatalogo,
+        cargandoAccion,
+        error,
+        modalAbierto,
+        servicioSeleccionado,
+        setServicioSeleccionado,
+        abrirModal,
+        cerrarModal,
+        handleAgregarServicio,
+        handleRemoverServicio,
+    } = useServiciosMedico(medicoId, agregarToast);
 
-            const response = await apiClient.get(`/medicos/${medicoId}`);
-
-            setServicios(response.data.servicios || []);
-        } catch (error) {
-            setError("No se pudieron cargar los servicios del médico.");
-        } finally {
-            setCargando(false);
-        }
-    }, [medicoId]);
-
-    useEffect(() => {
-        cargarServiciosMedico();
-    }, [cargarServiciosMedico]);
-
-    const abrirModal = async () => {
-        setModalAbierto(true);
-        setServicioSeleccionado("");
-        setCatalogo([]);
-        setCargandoCatalogo(true);
-        try{
-            const response = await apiClient.get("/servicios");
-            const idsActuales = servicios.map(s => s._id);
-            setCatalogo(response.data.filter(s => !idsActuales.includes(s._id)));
-
-
-        } catch {
-            setError("No se pudo agregar el catálogo de servicios");
-            setModalAbierto(false);
-        } finally {
-            setCargandoCatalogo(false);
-        }
-    }
-
-    const handleAgregarServicio = async () => {
-        if (!servicioSeleccionado) return;
-        try {
-            setCargandoAccion(true);
-            await agregarServicio(medicoId, servicioSeleccionado);
-            await cargarServiciosMedico();
-            setModalAbierto(false);
-            agregarToast("Servicio agregado con éxito", "exito");
-        } catch {
-            agregarToast("No se pudo agregar el servicio", "error");
-        } finally {
-            setCargandoAccion(false);
-        }
-    }
-
-    const handleRemoverServicio = async (servicioId) => {
-        try {
-            setCargandoAccion(true);
-            await removerServicio(medicoId, servicioId);
-            await cargarServiciosMedico();
-            agregarToast("Servicio removido con éxito", "exito");
-        } catch {
-            agregarToast("No se pudo remover el servicio", "error");
-        } finally {
-            setCargandoAccion(false);
-        }
-    }
+    const ITEMS_POR_PAGINA = 6;
 
     const serviciosFiltrados = useMemo(() => {
         return servicios.filter(servicio =>
@@ -199,7 +134,7 @@ function ServiciosMedico() {
             {modalAbierto && (
                 <Modal
                     titulo="Agregar servicio"
-                    onClose = {() => setModalAbierto(false)}
+                    onClose={cerrarModal}
                 >
                     {cargandoCatalogo ? (
                         <Spinner size={30} />
@@ -221,7 +156,7 @@ function ServiciosMedico() {
                     )}
 
                     <div className="modal-actions">
-                        <Button tipo="simple" onClick={() => setModalAbierto(false)}>Cancelar</Button>
+                        <Button tipo="simple" onClick={cerrarModal}>Cancelar</Button>
                         <Button
                             tipo="confirmar"
                             onClick={handleAgregarServicio}

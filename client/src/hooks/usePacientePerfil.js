@@ -1,40 +1,34 @@
-import { useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 import { obtenerPerfil, modificarPerfil, modificarUsuario } from "../api/perfilAPI";
-import { useAuth} from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
+import { usePeticion } from "./usePeticion";
 
 function usePacientePerfil(usuario) {
     const { setUsuario } = useAuth();
     const [paciente, setPaciente] = useState(null);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
     const [guardando, setGuardando] = useState(false);
+    const { cargando, error, setError, ejecutar } = usePeticion(true);
+
+    const cargarPaciente = useCallback(async () => {
+        const data = await ejecutar(
+            async () => {
+                if (!usuario?.perfilId) throw new Error("No se encontró el perfil.");
+                return obtenerPerfil("PACIENTE", usuario.perfilId);
+            },
+            "No se pudieron cargar los datos completos del paciente."
+        );
+        if (data) setPaciente(data);
+    }, [usuario?.perfilId, ejecutar]);
 
     useEffect(() => {
-        const cargarPaciente = async () => {
-            if (!usuario?.perfilId) {
-                setCargando(false);
-                return;
-            }
-
-            try {
-                setError("");
-                setCargando(true);
-                const data = await obtenerPerfil("PACIENTE", usuario.perfilId);
-                setPaciente(data);
-            } catch (error) {
-                setError("No se pudieron cargar los datos completos del paciente.");
-            } finally {
-                setCargando(false);
-            }
-        };
         cargarPaciente();
-    }, [usuario]);
+    }, [cargarPaciente]);
 
     const handleGuardar = async (form) => {
         setGuardando(true);
         setError("");
         try {
-            await modificarPerfil("PACIENTE", usuario.perfilId, { nombre: form.nombre, dni: form.dni })
+            await modificarPerfil("PACIENTE", usuario.perfilId, { nombre: form.nombre, dni: form.dni });
             if (form.email !== usuario.email) {
                 await modificarUsuario(usuario.id, { email: form.email });
                 const usuarioActualizado = { ...usuario, email: form.email };
@@ -43,7 +37,6 @@ function usePacientePerfil(usuario) {
             }
             const actualizado = await obtenerPerfil("PACIENTE", usuario.perfilId);
             setPaciente(actualizado);
-            // Actualizamos el usuario en el contexto y en el localStorage
             return true;
         } catch (e) {
             setError(e?.response?.data?.message || "No se pudo guardar el perfil. Intentá de nuevo.");
@@ -53,7 +46,7 @@ function usePacientePerfil(usuario) {
         }
     };
 
-    return { paciente, cargando, error, guardando, handleGuardar};
+    return { paciente, cargando, error, guardando, handleGuardar };
 }
 
 export default usePacientePerfil;
