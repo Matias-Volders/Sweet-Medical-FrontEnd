@@ -51,7 +51,7 @@ function MedicoTurnos() {
 
             {!cargando && !error && turnos.length > 0 && (
                 <div
-                    className="turnos-lista"
+                    className="turnos-grid"
                     role="list"
                     aria-label="Mis turnos"
                 >

@@ -5,6 +5,12 @@
     border-radius: 12px;
     padding: 18px;
     background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.turno-paciente-card:hover {
+    border-color: #00897b;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.15);
 }
 
 .turno-paciente-card h2 {
