@@ -25,12 +25,12 @@ function MedicoTurnos() {
 
     return (
         <section
-            className="medico-page"
+            className="page-container"
             aria-label="Listado de turnos del médico"
         >
             <h1>Mis turnos</h1>
 
-            <p className="medico-description">
+            <p className="page-description">
                 Acá podés ver tus turnos reservados, cancelarlos, marcarlos como
                 realizados o gestionar cambios de fecha.
             </p>
