@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import { useAuth } from "../../../context/AuthContext";
-import apiClient from "../../../api/apiClient";
 import "./PacienteBuscar.css";
 
 import Paginacion from "../../../components/paginacion/Paginacion";
@@ -14,35 +13,37 @@ import Input from "../../../components/input/Input";
 import Spinner from "../../../components/spinner/Spinner";
 import ToastContainer from "../../../components/toasts/ToastContainer";
 import {useToast} from "../../../hooks/useToast";
+import { usePacienteBuscar } from "../../../hooks/usePacienteBuscar";
 
 function PacienteBuscar() {
     const { agregarTurno, estaEnCarrito } = useCarrito();
     const { usuario } = useAuth();
+    const pacienteId = usuario?.perfilId || usuario?.pacienteId;
 
-    const [turnosDisponibles, setTurnosDisponibles] = useState([]);
     const [inputTipoServicio, setTipoServicio] = useState('');
     const [inputNombreServicio, setNombreServicio] = useState('');
     const [inputMedico, setMedico] = useState('');
-    const [medicos, setMedicos] = useState([]);
     const [inputSede, setSede] = useState('');
     const [inputFechaDesde, setFechaDesde] = useState("");
     const [inputFechaHasta, setFechaHasta] = useState("");
-    const [inputOrden, setOrden] = useState("fechaHora-asc");    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPaginas, setTotalPaginas] = useState(1);
+    const [inputOrden, setOrden] = useState("fechaHora-asc");
     const [popupMensaje, setPopupMensaje] = useState('');
-    const [cargando, setCargando] = useState(false);
     const { toasts, agregarToast, quitarToast } = useToast();
 
-    const ITEMS_POR_PAGINA = 5;
-    useEffect(() => {
-        apiClient.get('/medicos').then(res => setMedicos(res.data));
-    }, []);
+    const {
+        medicos,
+        turnosDisponibles,
+        currentPage,
+        totalPaginas,
+        cargando,
+        buscarTurnos,
+        cambiarPagina,
+    } = usePacienteBuscar(pacienteId);
 
     const armarParametrosBusqueda = () => {
         const [ordenCampo, ordenDireccion] = inputOrden.split("-");
 
         const params = {
-            pacienteId: usuario?.perfilId || usuario?.pacienteId,
             tipoServicio: inputTipoServicio,
             nombreServicio: inputNombreServicio,
             ordenCampo,
@@ -67,25 +68,6 @@ function PacienteBuscar() {
 
         return params;
     };
-    const buscarTurnos = async (params = {}, page = 1) => {
-        setCargando(true);
-
-        try {
-            const res = await apiClient.get("/turnos/buscar", {
-                params: {
-                    ...params,
-                    page,
-                    limit: ITEMS_POR_PAGINA,
-                },
-            });
-
-            setTurnosDisponibles(res.data.resultados || []);
-            setTotalPaginas(res.data.totalPages || 1);
-            setCurrentPage(page);
-        } finally {
-            setCargando(false);
-        }
-    };
 
     const manejarBusqueda = async (e) => {
         e.preventDefault();
@@ -105,15 +87,13 @@ function PacienteBuscar() {
             return;
         }
 
-        const params = armarParametrosBusqueda();
+        buscarTurnos(armarParametrosBusqueda(), 1);
+    };
 
-        buscarTurnos(params, 1);
-    };
     const handlePageChange = (page) => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        const params = armarParametrosBusqueda();
-        buscarTurnos(params, page);
+        cambiarPagina(armarParametrosBusqueda(), page);
     };
+
     return (
         <section className="paciente-buscar-page" aria-label="Búsqueda de turnos disponibles">
             <h1>Buscar turnos</h1>

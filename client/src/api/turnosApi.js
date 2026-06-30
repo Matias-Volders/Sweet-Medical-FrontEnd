@@ -103,6 +103,11 @@ export const proponerCambioFecha = async (
     return response.data;
 };
 
+export const buscarTurnosDisponibles = async (params) => {
+    const response = await apiClient.get("/turnos/buscar", { params });
+    return response.data;
+};
+
 export const responderPropuestaCambio = async (
     turnoId,
     {
