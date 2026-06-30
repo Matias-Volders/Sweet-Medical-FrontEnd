@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Button from "../button/Button";
 import FormularioCambioFecha from "./FormularioCambioFecha";
+import FormularioCancelacion from "./FormularioCancelacion";
+import ModalConfirmacion from "../modal/ModalConfirmacion";
 
 import {
     formatearEstado,
@@ -17,6 +19,8 @@ function TurnoMedicoCard({
                              responderCambioFecha,
                          }) {
     const [mostrarFormularioCambio, setMostrarFormularioCambio] = useState(false);
+    const [mostrarFormularioCancelacion, setMostrarFormularioCancelacion] = useState(false);
+    const [mostrarConfirmacionRealizado, setMostrarConfirmacionRealizado] = useState(false);
 
     const propuestaPendiente =
         turno.propuestaCambio?.estado === "PENDIENTE";
@@ -29,40 +33,20 @@ function TurnoMedicoCard({
         propuestaPendiente &&
         turno.propuestaCambio?.propuestoPor === "MEDICO";
 
-    const handleCancelarTurno = async () => {
-        const motivo = window.prompt("Ingresá el motivo de cancelación:");
-
-        if (!motivo || !motivo.trim()) {
-            return;
-        }
-
-        const confirma = window.confirm(
-            "¿Seguro que querés cancelar este turno?"
-        );
-
-        if (!confirma) {
-            return;
-        }
-
-        const cancelado = await cancelarTurno(turno._id, motivo.trim());
+    const handleCancelarTurno = async (motivo) => {
+        const cancelado = await cancelarTurno(turno._id, motivo);
 
         if (cancelado) {
+            setMostrarFormularioCancelacion(false);
             alert("Turno cancelado correctamente.");
         }
     };
 
     const handleMarcarRealizado = async () => {
-        const confirma = window.confirm(
-            "¿Seguro que querés marcar este turno como realizado?"
-        );
-
-        if (!confirma) {
-            return;
-        }
-
         const realizado = await marcarRealizado(turno._id);
 
         if (realizado) {
+            setMostrarConfirmacionRealizado(false);
             alert("Turno marcado como realizado.");
         }
     };
@@ -153,7 +137,7 @@ function TurnoMedicoCard({
                     tipo="cancelar"
                     type="button"
                     ariaLabel="Cancelar turno"
-                    onClick={handleCancelarTurno}
+                    onClick={() => setMostrarFormularioCancelacion(true)}
                     disabled={cargandoAccion}
                 >
                     Cancelar turno
@@ -163,7 +147,7 @@ function TurnoMedicoCard({
                     tipo="confirmar"
                     type="button"
                     ariaLabel="Marcar turno como realizado"
-                    onClick={handleMarcarRealizado}
+                    onClick={() => setMostrarConfirmacionRealizado(true)}
                     disabled={cargandoAccion}
                 >
                     Marcar realizado
@@ -189,6 +173,25 @@ function TurnoMedicoCard({
                     onClose={() => setMostrarFormularioCambio(false)}
                     disabled={cargandoAccion}
                     textoBoton="Enviar propuesta"
+                />
+            )}
+
+            {mostrarFormularioCancelacion && (
+                <FormularioCancelacion
+                    onConfirmar={handleCancelarTurno}
+                    onClose={() => setMostrarFormularioCancelacion(false)}
+                    disabled={cargandoAccion}
+                />
+            )}
+
+            {mostrarConfirmacionRealizado && (
+                <ModalConfirmacion
+                    titulo="Marcar turno como realizado"
+                    mensaje="¿Seguro que querés marcar este turno como realizado?"
+                    onConfirmar={handleMarcarRealizado}
+                    onClose={() => setMostrarConfirmacionRealizado(false)}
+                    disabled={cargandoAccion}
+                    textoConfirmar="Marcar realizado"
                 />
             )}
 
