@@ -1,5 +1,4 @@
----- Frontend: React (Create React App) ----,
----- Stage 1: build ----,
+
 FROM node:20-alpine AS build
 
 WORKDIR /client
@@ -14,7 +13,7 @@ ENV REACT_APP_API_URL=$REACT_APP_API_URL
 
 RUN npm run build
 
----- Stage 2: runtime ----,
+
 FROM node:20-alpine AS runtime
 
 WORKDIR /client
