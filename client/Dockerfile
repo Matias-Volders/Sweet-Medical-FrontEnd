@@ -3,7 +3,7 @@
 # ---- Stage 1: build ----
 FROM node:20-alpine AS build
 
-WORKDIR /app
+WORKDIR /client
 
 # Copiamos primero los archivos de dependencias para aprovechar la cache de Docker
 COPY package*.json ./
@@ -22,7 +22,7 @@ RUN npm run build
 # ---- Stage 2: runtime ----
 FROM node:20-alpine AS runtime
 
-WORKDIR /app
+WORKDIR /client
 
 RUN npm install -g serve
 
