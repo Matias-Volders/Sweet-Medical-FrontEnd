@@ -18,6 +18,8 @@ El frontend incluye un `Dockerfile` multietapa y un `.dockerignore` en la carpet
 Este archivo define dos etapas:
 - **Build:** instala las dependencias, inyecta la variable `REACT_APP_API_URL` y compila el bundle de producción con `react-scripts`.
 - **Runtime:** toma el bundle compilado y lo sirve como contenido estático usando `serve`.
+> **Nota:** `REACT_APP_API_URL` se inyecta en tiempo de build. Si cambia la URL del backend, es necesario relanzar el deploy del frontend para que tome el nuevo valor.
+
 ---
 
 ## Frontend - Render
