@@ -7,7 +7,7 @@ WORKDIR /client
 
 # Copiamos primero los archivos de dependencias para aprovechar la cache de Docker
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 
 # Copiamos el resto del código fuente
 COPY . .
