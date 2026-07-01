@@ -1,17 +1,17 @@
-import {useState, useCallback, useEffect} from "react";
+import { useState, useEffect } from "react";
 
 export function useAutoClose(duracion, onClose) {
     const [visible, setVisible] = useState(true);
 
-    useEffect (() => {
+    useEffect(() => {
         const timer = setTimeout(() => {
             setVisible(false);
             onClose?.();
         }, duracion);
         return () => clearTimeout(timer);
-    }, []);
+    }, [duracion, onClose]);
 
-    const cerrar =() =>  {
+    const cerrar = () => {
         setVisible(false);
         onClose?.();
     };

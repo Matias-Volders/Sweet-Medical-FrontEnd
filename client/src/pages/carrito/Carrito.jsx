@@ -8,7 +8,6 @@ import Button from "../../components/button/Button";
 import TurnoCard from "../../components/turnoCard/TurnoCard";
 import ToastContainer from "../../components/toasts/ToastContainer";
 import {useToast} from "../../hooks/useToast";
-import {useMedicoDisponibilidad} from "../../hooks/useMedicoDisponibilidad";
 
 function Carrito() {
     const { turnosSeleccionados, eliminarTurno, vaciarCarrito } = useCarrito();

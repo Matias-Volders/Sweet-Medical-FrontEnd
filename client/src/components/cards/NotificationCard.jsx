@@ -74,7 +74,6 @@ function NotificationCard({
                     </p>
 
                     <div className="notification-footer">
-                        <span>Remitente: {remitente}</span>
                         <span aria-label={`Fecha: ${fecha}`}>{fecha}</span>
                     </div>
                 </div>
