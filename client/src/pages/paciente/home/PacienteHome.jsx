@@ -1,6 +1,7 @@
 import { useAuth } from "../../../context/AuthContext";
 import DashboardGrid from "../../../components/dashboard/DashboardGrid";
 import { usePacienteNombre } from "../../../hooks/usePacienteNombre";
+import RecordatorioBanner from "../../../components/recordatorio/RecordatorioBanner";
 import "../Paciente.css";
 
 const ITEMS_PACIENTE = [
@@ -19,6 +20,7 @@ function PacienteHome() {
 
     return (
         <section className="page-container" aria-label="Panel principal del paciente">
+            <RecordatorioBanner />
             <h1>¡Hola, {nombre || usuario?.email}!</h1>
             <DashboardGrid items={ITEMS_PACIENTE} />
         </section>

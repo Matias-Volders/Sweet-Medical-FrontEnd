@@ -5,6 +5,7 @@ import Skeleton from "../../components/skeleton/Skeleton";
 import Button from "../../components/button/Button";
 import { useAuth } from "../../context/AuthContext";
 import { useNotificaciones } from "../../hooks/useNotificaciones";
+import { useNotificacionesContext } from "../../context/NotificacionesContext";
 
 const TIPO_LABELS = {
     TURNO_RESERVADO: "Turno reservado",
@@ -20,6 +21,7 @@ const TIPO_LABELS = {
 function Notificaciones() {
     const { usuario } = useAuth();
     const { noLeidas, leidas, cargando, error, marcarComoLeida } = useNotificaciones(usuario?.id);
+    const { decrementarNoLeidas } = useNotificacionesContext();
     const [tab, setTab] = useState("no-leidas");
 
     const notificacionesAMostrar = tab === "no-leidas" ? noLeidas : leidas;
@@ -77,7 +79,10 @@ function Notificaciones() {
                                 remitente="Sistema"
                                 fechaCreacion={notificacion.createdAt}
                                 leida={notificacion.leida}
-                                onMarcarLeida={() => marcarComoLeida(notificacion._id)}
+                                onMarcarLeida={() => {
+                                    marcarComoLeida(notificacion._id);
+                                    decrementarNoLeidas();
+                                }}
                             />
                         </div>
                     ))}
