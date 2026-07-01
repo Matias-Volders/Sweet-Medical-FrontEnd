@@ -3,16 +3,20 @@ FROM node:20-alpine AS build
 
 WORKDIR /client
 
+ENV CYPRESS_INSTALL_BINARY=0
+
 COPY package*.json ./
-RUN npm ci
+
+RUN npm ci --omit=dev
 
 COPY . .
 
 ARG REACT_APP_API_URL
 ENV REACT_APP_API_URL=$REACT_APP_API_URL
 
-RUN npm run build
+ENV CI=false
 
+RUN npm run build
 
 FROM node:20-alpine AS runtime
 
