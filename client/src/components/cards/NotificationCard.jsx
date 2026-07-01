@@ -11,14 +11,18 @@ function NotificationCard({
     onMarcarLeida,
 }) {
     const [expandida, setExpandida] = useState(false);
+    const [marcando, setMarcando] = useState(false);
 
     const fecha = new Date(fechaCreacion).toLocaleString();
 
     const handleMarcarLeida = (e) => {
         e.stopPropagation();
 
-        if (!leida && onMarcarLeida) {
-            onMarcarLeida();
+        if (!leida && !marcando && onMarcarLeida) {
+            setMarcando(true);
+            setTimeout(() => {
+                onMarcarLeida();
+            }, 600);
         }
     };
 
@@ -47,13 +51,13 @@ function NotificationCard({
 
                 <button
                     type="button"
-                    className={`notification-check ${leida ? "notification-check-marcada" : ""}`}
+                    className={`notification-check ${leida || marcando ? "notification-check-marcada" : ""}`}
                     onClick={handleMarcarLeida}
-                    disabled={leida}
+                    disabled={leida || marcando}
                     aria-label={leida ? "Notificación leída" : "Marcar como leída"}
                     title={leida ? "Notificación leída" : "Marcar como leída"}
                 >
-                    {leida && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                    {(leida || marcando) && <Check size={14} strokeWidth={3} aria-hidden="true" />}
                 </button>
 
                 <ChevronDown
