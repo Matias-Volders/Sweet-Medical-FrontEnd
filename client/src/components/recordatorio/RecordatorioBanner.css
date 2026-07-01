@@ -1,0 +1,41 @@
+.recordatorio-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 900px;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #f9a825;
+    border-left: 5px solid #f9a825;
+    border-radius: 8px;
+    background-color: #fffde7;
+    color: #5f4000;
+    font-size: 15px;
+}
+
+.recordatorio-link {
+    color: #00897b;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.recordatorio-link:hover {
+    color: #00695c;
+}
+
+.recordatorio-cerrar {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #795548;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background-color 0.15s;
+}
+
+.recordatorio-cerrar:hover {
+    background-color: #ffe082;
+}
