@@ -1,4 +1,5 @@
 
+# ---- Etapa 1: Build ----
 FROM node:20-alpine AS build
 
 WORKDIR /client
@@ -7,17 +8,19 @@ ENV CYPRESS_INSTALL_BINARY=0
 
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+# Sin --omit=dev: react-scripts es devDependency y la necesitamos para el build
+RUN npm ci
 
-COPY  package*.json ./
+# Copiamos TODO el código fuente (src/, public/, etc.)
+COPY . .
 
 ARG REACT_APP_API_URL
 ENV REACT_APP_API_URL=$REACT_APP_API_URL
-
 ENV CI=false
 
 RUN npm run build
 
+# ---- Etapa 2: Runtime ----
 FROM node:20-alpine AS runtime
 
 WORKDIR /client
