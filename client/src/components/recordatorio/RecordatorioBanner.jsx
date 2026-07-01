@@ -1,23 +1,21 @@
-import { useEffect, useState } from "react";
-import { useAuth } from "../../context/AuthContext";
-import { obtenerNotificacionesNoLeidas } from "../../api/notificacionesApi";
+import { useState } from "react";
+import { useNotificacionesContext } from "../../context/NotificacionesContext";
 import Button from "../button/Button";
 import "./RecordatorioBanner.css";
 
 function RecordatorioBanner() {
-    const { usuario } = useAuth();
-    const [cantidad, setCantidad] = useState(0);
-    const [visible, setVisible] = useState(true);
+    const { noLeidas } = useNotificacionesContext();
 
-    useEffect(() => {
-        if (!usuario?.id) return;
+    const cantidad = noLeidas.filter((n) => n.tipo === "RECORDATORIO").length;
 
-        obtenerNotificacionesNoLeidas(usuario.id)
-            .then((notifs) =>
-                setCantidad(notifs.filter((n) => n.tipo === "RECORDATORIO").length)
-            )
-            .catch(() => {});
-    }, [usuario?.id]);
+    const [visible, setVisible] = useState(
+        () => sessionStorage.getItem("recordatorio-cerrado") !== "true"
+    );
+
+    const handleCerrar = () => {
+        sessionStorage.setItem("recordatorio-cerrado", "true");
+        setVisible(false);
+    };
 
     if (!visible || cantidad === 0) return null;
 
@@ -31,8 +29,8 @@ function RecordatorioBanner() {
             </span>
             <Button
                 tipo="simple"
-                onClick={() => setVisible(false)}
-                aria-label="Cerrar aviso de recordatorio"
+                onClick={handleCerrar}
+                ariaLabel="Cerrar aviso de recordatorio"
             >
                 ✕
             </Button>

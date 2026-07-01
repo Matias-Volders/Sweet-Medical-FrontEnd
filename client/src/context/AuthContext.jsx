@@ -67,6 +67,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("usuario");
+        sessionStorage.removeItem("recordatorio-cerrado");
 
         setToken(null);
         setUsuario(null);
