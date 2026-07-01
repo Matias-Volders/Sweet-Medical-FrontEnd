@@ -6,7 +6,9 @@ FROM node:20-alpine AS build
 WORKDIR /client
 
 # Copiamos primero los archivos de dependencias para aprovechar la cache de Docker
-COPY package*.json ./
+# Después (le indicás la subcarpeta):
+COPY 2026-1c-frontend-mn-grupo-12/package*.json ./
+COPY 2026-1c-frontend-mn-grupo-12/ .
 RUN npm install
 
 # Copiamos el resto del código fuente
