@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../../context/CarritoContext";
 import { useAuth } from "../../../context/AuthContext";
+import "../Paciente.css";
 import "./PacienteBuscar.css";
 
 import Paginacion from "../../../components/paginacion/Paginacion";
@@ -38,6 +39,7 @@ function PacienteBuscar() {
         currentPage,
         totalPaginas,
         cargando,
+        mensaje,
         buscarTurnos,
         cambiarPagina,
     } = usePacienteBuscar(pacienteId);
@@ -176,6 +178,12 @@ function PacienteBuscar() {
                     <Spinner />
                 </div>
             }
+
+            {mensaje && (
+                <p className="mensaje-vacio" role="status">
+                    {mensaje}
+                </p>
+            )}
 
             {turnosDisponibles.length > 0 && (
                 <div className="resultados" role="list" aria-label="Turnos disponibles">

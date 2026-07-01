@@ -14,6 +14,7 @@ export function usePacienteBuscar(pacienteId) {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [cargando, setCargando] = useState(false);
+    const [mensaje, setMensaje] = useState("");
 
     const { ejecutar } = usePeticion();
 
@@ -45,6 +46,7 @@ export function usePacienteBuscar(pacienteId) {
 
     const buscarTurnos = useCallback(async (params = {}, page = 1) => {
         setCargando(true);
+        setMensaje("");
         try {
             const data = await buscarTurnosDisponibles({
                 ...params,
@@ -52,9 +54,11 @@ export function usePacienteBuscar(pacienteId) {
                 page,
                 limit: ITEMS_POR_PAGINA,
             });
-            setTurnosDisponibles(data.resultados || []);
+            const resultados = data.resultados || [];
+            setTurnosDisponibles(resultados);
             setTotalPaginas(data.totalPages || 1);
             setCurrentPage(page);
+            setMensaje(resultados.length === 0 ? "No se encontraron turnos disponibles con los filtros seleccionados." : "");
         } finally {
             setCargando(false);
         }
@@ -73,6 +77,7 @@ export function usePacienteBuscar(pacienteId) {
         currentPage,
         totalPaginas,
         cargando,
+        mensaje,
         buscarTurnos,
         cambiarPagina,
     };
