@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ChevronDown, Check } from "lucide-react";
 import "./NotificationCard.css";
 
 function NotificationCard({
@@ -5,42 +7,77 @@ function NotificationCard({
     tipo,
     remitente,
     fechaCreacion,
-    leida
+    leida,
+    onMarcarLeida,
 }) {
+    const [expandida, setExpandida] = useState(false);
+    const [marcando, setMarcando] = useState(false);
+
+    const fecha = new Date(fechaCreacion).toLocaleString();
+
+    const handleMarcarLeida = (e) => {
+        e.stopPropagation();
+
+        if (!leida && !marcando && onMarcarLeida) {
+            setMarcando(true);
+            setTimeout(() => {
+                onMarcarLeida();
+            }, 600);
+        }
+    };
+
     return (
         <article
-            role="listitem"
             className={`notification-card ${
                 leida ? "notification-card-leida" : "notification-card-noLeida"
             }`}
             aria-label={`Notificación de ${remitente}: ${mensaje}`}
-            aria-live={!leida ? "polite" : undefined} // si la notificación no fue leída, la anuncia el lector
+            aria-live={!leida ? "polite" : undefined}
         >
-            <div className="notification-header">
+            <button
+                type="button"
+                className="notification-summary"
+                onClick={() => setExpandida((prev) => !prev)}
+                aria-expanded={expandida}
+                aria-controls={undefined}
+            >
                 <span className="notification-type" aria-hidden="true">
                     {tipo}
                 </span>
 
-                {!leida && (
-                    <span className="notification-badge" aria-label="Notificación no leída">
-                        Nueva
-                    </span>
-                )}
-            </div>
-
-            <p className="notification-message">
-                {mensaje}
-            </p>
-
-            <div className="notification-footer">
-                <span>
-                    Remitente: {remitente}
+                <span className="notification-fecha-resumen">
+                    {fecha}
                 </span>
 
-                <span aria-label={`Fecha: ${new Date(fechaCreacion).toLocaleString()}`}>
-                    {new Date(fechaCreacion).toLocaleString()}
-                </span>
-            </div>
+                <button
+                    type="button"
+                    className={`notification-check ${leida || marcando ? "notification-check-marcada" : ""}`}
+                    onClick={handleMarcarLeida}
+                    disabled={leida || marcando}
+                    aria-label={leida ? "Notificación leída" : "Marcar como leída"}
+                    title={leida ? "Notificación leída" : "Marcar como leída"}
+                >
+                    {(leida || marcando) && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                </button>
+
+                <ChevronDown
+                    size={20}
+                    className={`notification-chevron ${expandida ? "notification-chevron-abierta" : ""}`}
+                    aria-hidden="true"
+                />
+            </button>
+
+            {expandida && (
+                <div className="notification-detalle">
+                    <p className="notification-message">
+                        {mensaje}
+                    </p>
+
+                    <div className="notification-footer">
+                        <span aria-label={`Fecha: ${fecha}`}>{fecha}</span>
+                    </div>
+                </div>
+            )}
         </article>
     );
 }

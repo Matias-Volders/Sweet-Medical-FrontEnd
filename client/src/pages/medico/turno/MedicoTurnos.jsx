@@ -1,42 +1,101 @@
+import { useState } from "react";
 import "../Medico.css";
-import Button from "../../../components/button/Button";
+
+import Spinner from "../../../components/spinner/Spinner";
+import TurnoMedicoCard from "../../../components/turnos/TurnoMedicoCard";
+import ToastContainer from "../../../components/toasts/ToastContainer";
+import Paginacion from "../../../components/paginacion/Paginacion";
+import { useAuth } from "../../../context/AuthContext";
+import { useMedicoTurnos } from "../../../hooks/useMedicoTurnos";
+import { useToast } from "../../../hooks/useToast";
+
+const ITEMS_POR_PAGINA = 6;
 
 function MedicoTurnos() {
+    const { usuario } = useAuth();
+    const { toasts, agregarToast, quitarToast } = useToast();
+
+    const medicoId =
+        usuario?.perfilId ||
+        usuario?.medicoId;
+
+    const {
+        turnos,
+        cargando,
+        cargandoAccion,
+        error,
+        cancelarTurno,
+        marcarRealizado,
+        proponerCambio,
+        responderCambioFecha,
+    } = useMedicoTurnos(medicoId);
+
+    const [paginaActual, setPaginaActual] = useState(1);
+
+    const totalPaginas = Math.max(1, Math.ceil(turnos.length / ITEMS_POR_PAGINA));
+    const paginaSegura = Math.min(paginaActual, totalPaginas);
+
+    const turnosDeLaPagina = turnos.slice(
+        (paginaSegura - 1) * ITEMS_POR_PAGINA,
+        paginaSegura * ITEMS_POR_PAGINA
+    );
+
     return (
-        <section className="medico-page" aria-label="Listado de turnos del médico">
+        <section
+            className="page-container"
+            aria-label="Listado de turnos del médico"
+        >
             <h1>Mis turnos</h1>
 
-            <div className="turnos-lista" role="list" aria-label="Mis turnos">
-                <article className="turno-medico-card" role="listitem" aria-label="Turno de Consulta clínica con María González">
-                    <h2>Consulta clínica</h2>
-                    <p><strong>Paciente:</strong> María González</p>
-                    <p><strong>Fecha:</strong> 12/06/2026</p>
-                    <p><strong>Horario:</strong> 10:30 hs</p>
-                    <p><strong>Sede:</strong> Palermo</p>
-                    <p><strong>Estado:</strong> Confirmado</p>
+            <p className="page-description">
+                Acá podés ver tus turnos reservados, cancelarlos, marcarlos como
+                realizados o gestionar cambios de fecha.
+            </p>
 
-                    <div className="acciones">
-                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
-                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
+            {cargando && <Spinner />}
+
+            {error && (
+                <p className="mensaje-error" role="alert">
+                    {error}
+                </p>
+            )}
+
+            {!cargando && !error && turnos.length === 0 && (
+                <p className="mensaje-vacio" role="status">
+                    No tenés turnos reservados o confirmados.
+                </p>
+            )}
+
+            {!cargando && !error && turnos.length > 0 && (
+                <>
+                    <div
+                        className="turnos-grid-medico"
+                        role="list"
+                        aria-label="Mis turnos"
+                    >
+                        {turnosDeLaPagina.map((turno) => (
+                            <TurnoMedicoCard
+                                key={turno._id}
+                                turno={turno}
+                                cargandoAccion={cargandoAccion}
+                                cancelarTurno={cancelarTurno}
+                                marcarRealizado={marcarRealizado}
+                                proponerCambio={proponerCambio}
+                                responderCambioFecha={responderCambioFecha}
+                                agregarToast={agregarToast}
+                            />
+                        ))}
                     </div>
-                </article>
 
-                <article className="turno-medico-card" role="listitem" aria-label="Turno de Cardiología con Juan Pérez">
-                    <h2>Cardiología</h2>
-                    <p><strong>Paciente:</strong> Juan Pérez</p>
-                    <p><strong>Fecha:</strong> 14/06/2026</p>
-                    <p><strong>Horario:</strong> 15:00 hs</p>
-                    <p><strong>Sede:</strong> Recoleta</p>
-                    <p><strong>Estado:</strong> Pendiente</p>
+                    <Paginacion
+                        currentPage={paginaSegura}
+                        totalPaginas={totalPaginas}
+                        onPageChange={setPaginaActual}
+                    />
+                </>
+            )}
 
-                    <div className="acciones">
-                        <Button tipo="confirmar" ariaLabel="Marcar turno como realizado">Marcar realizado</Button>
-                        <Button tipo="simple" ariaLabel="Proponer cambio de turno">Proponer cambio</Button>
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar</Button>
-                    </div>
-                </article>
-            </div>
+            <ToastContainer toasts={toasts} onClose={quitarToast} />
         </section>
     );
 }

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
-import apiClient from "../../../api/apiClient";
 import DashboardGrid from "../../../components/dashboard/DashboardGrid";
+import { usePacienteNombre } from "../../../hooks/usePacienteNombre";
+import RecordatorioBanner from "../../../components/recordatorio/RecordatorioBanner";
 import "../Paciente.css";
 
 const ITEMS_PACIENTE = [
@@ -15,17 +15,12 @@ const ITEMS_PACIENTE = [
 
 function PacienteHome() {
     const { usuario } = useAuth();
-    const [nombre, setNombre] = useState("");
-
-    useEffect(() => {
-        if (!usuario?.perfilId) return;
-        apiClient.get(`/pacientes/${usuario.perfilId}`)
-            .then(res => setNombre(res.data.nombre))
-            .catch(() => {});
-    }, [usuario]);
+    const pacienteId = usuario?.perfilId || usuario?.pacienteId;
+    const { nombre } = usePacienteNombre(pacienteId);
 
     return (
-        <section className="paciente-page" aria-label="Panel principal del paciente">
+        <section className="page-container" aria-label="Panel principal del paciente">
+            <RecordatorioBanner />
             <h1>¡Hola, {nombre || usuario?.email}!</h1>
             <DashboardGrid items={ITEMS_PACIENTE} />
         </section>

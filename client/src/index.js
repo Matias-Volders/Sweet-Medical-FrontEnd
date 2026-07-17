@@ -5,6 +5,7 @@ import "./index.css";
 import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { CarritoProvider } from "./context/CarritoContext";
+import { NotificacionesProvider } from "./context/NotificacionesContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -13,7 +14,9 @@ root.render(
         <BrowserRouter>
             <AuthProvider>
                 <CarritoProvider>
-                    <App />
+                    <NotificacionesProvider>
+                        <App />
+                    </NotificacionesProvider>
                 </CarritoProvider>
             </AuthProvider>
         </BrowserRouter>

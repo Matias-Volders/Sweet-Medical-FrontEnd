@@ -1,42 +1,99 @@
+import { useState } from "react";
 import "../Paciente.css";
-import Button from "../../../components/button/Button";
+
+import Spinner from "../../../components/spinner/Spinner";
+import TurnoPacienteCard from "../../../components/turnos/TurnoPacienteCard";
+import ToastContainer from "../../../components/toasts/ToastContainer";
+import Paginacion from "../../../components/paginacion/Paginacion";
+import { useAuth } from "../../../context/AuthContext";
+import { usePacienteTurnos } from "../../../hooks/usePacienteTurnos";
+import { useToast } from "../../../hooks/useToast";
+
+const ITEMS_POR_PAGINA = 6;
 
 function PacienteTurnos() {
+    const { usuario } = useAuth();
+    const { toasts, agregarToast, quitarToast } = useToast();
+
+    const pacienteId =
+        usuario?.perfilId ||
+        usuario?.pacienteId;
+
+    const {
+        turnos,
+        cargando,
+        cargandoAccion,
+        error,
+        cancelarTurno,
+        solicitarCambioFecha,
+        responderCambioFecha,
+    } = usePacienteTurnos(pacienteId);
+
+    const [paginaActual, setPaginaActual] = useState(1);
+
+    const totalPaginas = Math.max(1, Math.ceil(turnos.length / ITEMS_POR_PAGINA));
+    const paginaSegura = Math.min(paginaActual, totalPaginas);
+
+    const turnosDeLaPagina = turnos.slice(
+        (paginaSegura - 1) * ITEMS_POR_PAGINA,
+        paginaSegura * ITEMS_POR_PAGINA
+    );
+
     return (
-        <section className="paciente-page" aria-label="Mis turnos reservados">
+        <section
+            className="page-container"
+            aria-label="Mis turnos futuros"
+        >
             <h1>Mis turnos</h1>
 
-            <p className="paciente-description">
-                Acá podés ver tus turnos reservados y cancelarlos si es necesario.
+            <p className="page-description">
+                Acá podés consultar tus próximos turnos, cancelarlos o solicitar
+                un cambio de fecha.
             </p>
 
-            <div className="turnos-lista" role="list" aria-label="Turnos reservados">
-                <article className="turno-paciente-card" role="listitem" aria-label="Turno de Consulta clínica con Dra. Laura Martínez - Reservado">
-                    <h2>Consulta clínica</h2>
-                    <p><strong>Médico:</strong> Dra. Laura Martínez</p>
-                    <p><strong>Fecha:</strong> 12/06/2026</p>
-                    <p><strong>Horario:</strong> 10:30 hs</p>
-                    <p><strong>Sede:</strong> Palermo</p>
-                    <p><strong>Estado:</strong> Reservado</p>
+            {cargando && <Spinner />}
 
-                    <div className="acciones">
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar turno</Button>
+            {error && (
+                <p className="mensaje-error" role="alert">
+                    {error}
+                </p>
+            )}
+
+            {!cargando && !error && turnos.length === 0 && (
+                <p className="mensaje-vacio" role="status">
+                    No tenés turnos futuros.
+                </p>
+            )}
+
+            {!cargando && !error && turnos.length > 0 && (
+                <>
+                    <div
+                        className="turnos-grid-paciente"
+                        role="list"
+                        aria-label="Turnos futuros"
+                    >
+                        {turnosDeLaPagina.map((turno) => (
+                            <TurnoPacienteCard
+                                key={turno._id}
+                                turno={turno}
+                                cargandoAccion={cargandoAccion}
+                                cancelarTurno={cancelarTurno}
+                                solicitarCambioFecha={solicitarCambioFecha}
+                                responderCambioFecha={responderCambioFecha}
+                                agregarToast={agregarToast}
+                            />
+                        ))}
                     </div>
-                </article>
 
-                <article className="turno-paciente-card" role="listitem" aria-label="Turno de Cardiología con Dr. Carlos Pérez - Confirmado">
-                    <h2>Cardiología</h2>
-                    <p><strong>Médico:</strong> Dr. Carlos Pérez</p>
-                    <p><strong>Fecha:</strong> 20/06/2026</p>
-                    <p><strong>Horario:</strong> 15:00 hs</p>
-                    <p><strong>Sede:</strong> Recoleta</p>
-                    <p><strong>Estado:</strong> Confirmado</p>
+                    <Paginacion
+                        currentPage={paginaSegura}
+                        totalPaginas={totalPaginas}
+                        onPageChange={setPaginaActual}
+                    />
+                </>
+            )}
 
-                    <div className="acciones">
-                        <Button tipo="cancelar" ariaLabel="Cancelar turno">Cancelar turno</Button>
-                    </div>
-                </article>
-            </div>
+            <ToastContainer toasts={toasts} onClose={quitarToast} />
         </section>
     );
 }

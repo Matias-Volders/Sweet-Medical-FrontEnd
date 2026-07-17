@@ -67,6 +67,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("usuario");
+        sessionStorage.removeItem("recordatorio-cerrado");
 
         setToken(null);
         setUsuario(null);
@@ -80,6 +81,7 @@ export const AuthProvider = ({ children }) => {
                 login,
                 logout,
                 cargandoSesion,
+                setUsuario,
                 estaLogueado: !!usuario,
                 esPaciente: usuario?.rol === "PACIENTE",
                 esMedico: usuario?.rol === "MEDICO",

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import Spinner from "../../components/spinner/Spinner";
-
+import apiClient from "../../api/apiClient";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -25,6 +25,10 @@ const Login = () => {
 
         try {
             const usuario = await login(email, password);
+
+            apiClient
+                .post(`/notificaciones/usuario/${usuario.id}/recordatorios`)
+                .catch(() => {});
 
             if (usuario.rol === "PACIENTE") {
                 navigate("/paciente");
@@ -68,7 +72,7 @@ const Login = () => {
 
                     {cargando && <Spinner />}
 
-                    <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando}>
+                    <Button tipo="confirmar" ariaLabel="Iniciar sesión en Sweet Medical" disabled={cargando} type="submit">
                         {cargando ? "Ingresando..." : "Ingresar"}
                     </Button>
                 </form>
